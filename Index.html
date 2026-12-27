@@ -1,835 +1,728 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="evening">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#efe6d5" media="(prefers-color-scheme: light)">
-<meta name="color-scheme" content="dark light">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>baithak — a literary salon, kept since 2006</title>
-<meta name="description" content="The complete literary baithak of temporal, Toronto — haiku, ghazals, prose poems and verse — kept since 2006. Loaded live from the blog itself.">
-<meta property="og:title" content="baithak">
-<meta property="og:description" content="Haiku, ghazals, prose poems and verse — a literary salon kept since 2006.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en_CA">
-<script>
-(function(){
-  try{
-    const stored=localStorage.getItem("baithak-theme");
-    const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"daylight":"evening";
-    document.documentElement.dataset.theme=(stored==="daylight"||stored==="evening")?stored:preferred;
-  }catch(e){}
-})();
-</script>
+<meta charset="utf-8">
+<title>baithak, poems by temporal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reading room for baithak, the poetry blog of temporal. Every post since 2001, searchable, in English and Urdu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Martel:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ember:#e0935a; --ember-soft:#c9824e; --gold:#c9a465; --mazarine:#6f8fd6;
-    --font-display:"Fraunces",Georgia,serif; --font-poem:"Spectral",Georgia,serif; --font-ui:"Inter",system-ui,sans-serif;
-    --maxw:1160px; --radius:14px; --ease:cubic-bezier(.2,.7,.2,1);
-  }
-  [data-theme="evening"]{
-    --bg:#1a1310; --bg-deep:#120c09; --surface:#241a14; --surface-2:#2c211a;
-    --line:#3a2c22; --line-soft:#2f231b; --ink:#ece1d0; --ink-soft:#c7b6a1; --ink-mute:#9a8470;
-    --glow:rgba(224,147,90,.16); --card-shadow:0 1px 0 rgba(255,255,255,.02), 0 18px 40px -24px rgba(0,0,0,.8); --cover-base:#241a14;
-  }
-  [data-theme="daylight"]{
-    --bg:#efe6d5; --bg-deep:#e7dcc7; --surface:#f7f0e2; --surface-2:#fbf6ec;
-    --line:#d8c9ad; --line-soft:#e2d6bf; --ink:#2a1f17; --ink-soft:#5b4a3a; --ink-mute:#8a7560;
-    --ember:#b66a30; --ember-soft:#a85f2a; --gold:#9c7a36; --mazarine:#34518f;
-    --glow:rgba(182,106,48,.14); --card-shadow:0 1px 0 rgba(255,255,255,.5), 0 16px 34px -26px rgba(70,45,20,.5); --cover-base:#e7dcc7;
-  }
-  *,*::before,*::after{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-ui); line-height:1.6;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    transition:background .5s var(--ease), color .5s var(--ease); overflow-x:hidden;}
-  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background:radial-gradient(820px 520px at 50% -8%, var(--glow), transparent 70%),
-               radial-gradient(620px 520px at 100% 0%, var(--glow), transparent 75%);}
-  a{color:inherit;}
-  ::selection{background:var(--ember); color:var(--bg-deep);}
-  :focus-visible{outline:2px solid var(--ember); outline-offset:3px; border-radius:4px;}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+/* Madder, brass and turquoise come from the rug; the wall is painted pistachio. */
+:root{
+  color-scheme:light dark;
+  --wall:light-dark(#dbe7d6,#210711);
+  --panel:light-dark(#edf4e9,#310c1b);
+  --ink:light-dark(#2b0b17,#f4e4c6);
+  --soft:light-dark(#5d3a44,#cfb39a);
+  --line:light-dark(#b3c6ad,#5a2434);
+  --madder:#6b1129; --madder-deep:#430a1b; --wool:#f7ead0;
+  --brass:light-dark(#8a5a0c,#e3b04b);
+  --accent:light-dark(#8f1a35,#f0bd5c);
+  --on-accent:light-dark(#fff4e0,#2b0b17);
+  --poem:1.12rem;
+  --serif:"Martel",Georgia,serif; --ui:"Hind",system-ui,sans-serif; --display:"Rozha One",Georgia,serif;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 1rem/1.55 var(--ui);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[lang=ur],.ur{font-family:var(--urdu);line-height:2.3}
+:root[lang=ur] body{font-family:var(--urdu);line-height:2.1}
 
-  .topbar{position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
-    background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line-soft);}
-  .topbar__inner{display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px;
-    max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  .brand{font-family:var(--font-display); font-weight:600; font-size:1.28rem; text-decoration:none;
-    color:var(--ink); display:inline-flex; align-items:center; gap:.55rem;}
-  .brand .ember-dot{width:.42rem; height:.42rem; border-radius:50%; background:var(--ember); box-shadow:0 0 12px 1px var(--ember);}
-  .controls{display:flex; align-items:center; gap:8px;}
-  .iconbtn{appearance:none; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
-    height:38px; width:38px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
-    transition:border-color .2s var(--ease), color .2s var(--ease);}
-  .iconbtn:hover{color:var(--ember); border-color:var(--ember-soft);}
-  .iconbtn svg{width:18px; height:18px; display:block;}
-  .theme-icon-day{display:none;}
-  [data-theme="daylight"] .theme-icon-night{display:none;}
-  [data-theme="daylight"] .theme-icon-day{display:block;}
+/* Header and rug */
+.top{background:var(--madder);color:var(--wool)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px clamp(16px,4vw,40px) 10px}
+.mark{margin:0;margin-inline-end:auto;display:flex;align-items:baseline;gap:.35em;font:400 clamp(2.1rem,9vw,3.6rem)/1.05 var(--display)}
+.mark .ur{font-size:.56em;line-height:1.7}
+.bar button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #f7ead055;border-radius:3px;background:none;color:inherit}
+.bar button svg{display:block;margin:auto}
+.lede{margin:0;padding:0 clamp(16px,4vw,40px) 16px;max-width:64ch;font-size:1.02rem}
+#rug{display:block;width:100%;touch-action:pan-y;cursor:pointer;background:var(--madder-deep)}
+.fringe{height:14px;background:repeating-linear-gradient(90deg,var(--wool) 0 2px,transparent 2px 7px);opacity:.75;mask:linear-gradient(#000 55%,transparent)}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:62px;padding:8px clamp(16px,4vw,40px) 12px}
+.cap p{margin:0;flex:1 1 230px}
+.cap button{min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--wool);color:var(--madder);font-weight:600}
 
-  .hero{position:relative; z-index:1; padding:90px 0 34px; text-align:center;}
-  .hero__name{font-family:var(--font-display); font-optical-sizing:auto; font-weight:500;
-    font-size:clamp(4rem,16vw,10.5rem); line-height:.9; letter-spacing:-.02em; margin:0;
-    background:linear-gradient(180deg, var(--ink), color-mix(in srgb, var(--ember) 55%, var(--ink)));
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
-  .hero__aura{font-family:var(--font-poem); font-style:italic; font-size:clamp(1.15rem,2.4vw,1.5rem); color:var(--ink-soft); margin:1.1rem 0 0;}
-  .hero__room{max-width:40ch; margin:.7rem auto 0; color:var(--ink-mute); font-size:.98rem; line-height:1.7;}
-  .hero__room em{color:var(--ember); font-style:italic;}
-  .hero__practice{margin-top:2rem; font-family:var(--font-ui); font-size:.74rem; font-weight:500;
-    letter-spacing:.2em; text-transform:uppercase; color:var(--ink-mute); display:inline-flex;
-    align-items:center; gap:.8rem; flex-wrap:wrap; justify-content:center;}
-  .hero__practice::before,.hero__practice::after{content:""; width:28px; height:1px; background:var(--line);}
+/* Controls */
+.tools{position:sticky;top:0;z-index:5;background:var(--wall);border-block-end:1px solid var(--line);padding:10px clamp(16px,4vw,40px) 8px}
+.row{display:flex;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+#q{flex:1;min-height:46px;padding:0 14px;border:1.5px solid var(--soft);border-radius:3px;background:var(--panel);font-size:1rem}
+#q::placeholder{color:var(--soft);opacity:1}
+.tools select{min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel)}
+.chips{overflow-x:auto;scrollbar-width:none;margin-inline:calc(clamp(16px,4vw,40px)*-1);padding-inline:clamp(16px,4vw,40px);padding-block:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:3px;background:none;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dot{flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 0 1.5px var(--panel)}
+.short{--c:#c43d4b}.verse{--c:#d9a441}.urdu{--c:#2f8c99}.prose{--c:#8b7280}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(16px,4vw,40px) 0;max-width:1500px}
+#count{margin:0;color:var(--soft)}
+#sort{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.away .tools,.away .sum,.away #any{display:none}
 
-  .toolbar{position:relative; z-index:1; margin:26px 0 8px; display:flex; flex-wrap:wrap; align-items:center; gap:14px;}
-  .search{position:relative; flex:1 1 260px; min-width:0;}
-  .search>svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--ink-mute); pointer-events:none;}
-  .search input{width:100%; height:46px; padding:0 40px 0 42px; border:1px solid var(--line); border-radius:12px;
-    background:var(--surface); color:var(--ink); font-family:var(--font-ui); font-size:.95rem;
-    transition:border-color .2s var(--ease), background .2s var(--ease);}
-  .search input::placeholder{color:var(--ink-mute);}
-  .search input:focus{outline:none; border-color:var(--ember-soft); background:var(--surface-2);}
-  .search__clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent;
-    color:var(--ink-mute); cursor:pointer; height:30px; width:30px; border-radius:8px; display:none; align-items:center; justify-content:center;}
-  .search__clear.is-on{display:flex;}
-  .search__clear:hover{color:var(--ember);}
-  .sort{display:inline-flex; border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:4px; gap:2px;}
-  .sort button{appearance:none; border:0; background:transparent; font-family:var(--font-ui); font-size:.82rem; font-weight:500;
-    color:var(--ink-mute); padding:7px 13px; border-radius:9px; cursor:pointer; transition:color .2s var(--ease), background .2s var(--ease);}
-  .sort button[aria-pressed="true"]{background:var(--surface-2); color:var(--ember);}
-  .count{font-family:var(--font-ui); font-size:.82rem; color:var(--ink-mute); white-space:nowrap; margin-left:auto;}
-  .count b{color:var(--ink-soft); font-weight:600;}
-  .status{font-family:var(--font-ui); font-size:.78rem; color:var(--ember-soft); white-space:nowrap; display:inline-flex; align-items:center; gap:7px;}
-  .status::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--ember);
-    box-shadow:0 0 8px var(--ember); animation:pulse 1.2s var(--ease) infinite;}
-  .status:empty{display:none;}
-  @keyframes pulse{0%,100%{opacity:.35;} 50%{opacity:1;}}
-  @media (prefers-reduced-motion:reduce){.status::before{animation:none;}}
+/* Poems */
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 clamp(24px,4vw,56px);padding:0 clamp(16px,4vw,40px) 40px;max-width:1500px}
+#list h2{grid-column:1/-1;margin:34px 0 6px;font:400 clamp(2.4rem,9vw,4rem)/1 var(--display);color:var(--accent)}
+.item{padding:18px 0 22px;border-top:1px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 440px}
+.item .dot{margin-inline-start:3px}
+.item h3{margin:4px 0 8px;font:400 1.3rem/1.25 var(--display);overflow-wrap:anywhere}
+.item h3 a{text-decoration:none}
+.item:hover h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.meta{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:.94rem}
+.text{margin:0;white-space:pre-wrap;overflow-wrap:break-word;font:400 1rem/1.75 var(--serif);unicode-bidi:plaintext;text-align:start}
+.hasur{font-family:"Martel","Noto Nastaliq Urdu",serif;line-height:2.2}
+h3.hasur{font-family:"Rozha One","Noto Nastaliq Urdu",serif;line-height:1.9}
+.more{color:var(--accent);font-weight:600}
+.lead{grid-column:1/-1;padding:26px 0 34px;border-top:0;contain-intrinsic-size:auto 640px}
+.lead h3{font-size:clamp(1.9rem,7vw,3rem);line-height:1.12}
+.lead h3.hasur{line-height:1.8}
+.lead .text{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.7}
+mark{background:light-dark(#f3cd74,#7a4b10);color:inherit;border-radius:2px}
+.note{grid-column:1/-1;max-width:56ch;padding:30px 0}
+.note h2{margin:0 0 10px!important;font-size:2rem!important;line-height:1.2!important}
+.note p{margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;min-height:46px;margin-inline-end:8px;padding:0 18px;border:1.5px solid var(--accent);border-radius:3px;background:none;color:var(--accent);font-weight:600;text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+footer{background:var(--madder);color:var(--wool);padding:26px clamp(16px,4vw,40px) 40px}
+footer p{margin:0 0 8px;max-width:64ch}
 
-  .filters{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 24px;}
-  .chip{appearance:none; cursor:pointer; font-family:var(--font-ui); font-size:.82rem; font-weight:500; color:var(--ink-soft);
-    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 14px;
-    transition:color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);}
-  .chip:hover{border-color:var(--ember-soft); color:var(--ember);}
-  .chip[aria-pressed="true"]{background:color-mix(in srgb, var(--ember) 16%, var(--surface)); border-color:var(--ember-soft); color:var(--ember);}
-  .chip .n{opacity:.6; margin-left:6px; font-variant-numeric:tabular-nums;}
+/* Pictures */
+canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel)}
+.item canvas.pic{margin-bottom:12px}
+.lead canvas.pic{margin-bottom:16px}
+.shelf{padding:18px clamp(16px,4vw,40px) 6px;max-width:1500px}
+.shelf h2{margin:0 0 10px;font:400 1.5rem/1.2 var(--display)}
+#subs{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+#subs button{flex:none;display:block;width:132px;padding:0;border:0;background:none;text-align:start}
+#subs canvas.pic{border:3px solid transparent;margin-bottom:6px}
+#subs button[aria-pressed=true] canvas.pic{border-color:var(--accent)}
+#subs button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
+#subs b{display:block;font-weight:600;line-height:1.3}
+#subs small{font-size:.9rem;color:var(--soft)}
+#capPic{flex:none;width:96px;border:2px solid var(--wool)}
+.away .shelf{display:none}
+@media(min-width:860px){.lead{display:grid;grid-template-columns:1.15fr 1fr;column-gap:clamp(28px,5vw,72px);grid-template-rows:auto auto auto 1fr}.lead canvas.pic{grid-row:1/5;margin:0}}
 
-  .grid{position:relative; z-index:1; display:grid; gap:20px; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); padding-bottom:28px;}
-  .post{position:relative; text-align:left; border:1px solid var(--line); border-radius:var(--radius);
-    background:linear-gradient(180deg, var(--surface-2), var(--surface)); cursor:pointer; display:flex; flex-direction:column;
-    overflow:hidden; padding:0; font:inherit; color:inherit; width:100%; box-shadow:var(--card-shadow);
-    transition:transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);}
-  .post:hover,.post:focus-visible{transform:translateY(-4px); border-color:var(--ember-soft);
-    box-shadow:0 1px 0 rgba(255,255,255,.03), 0 26px 50px -24px rgba(0,0,0,.85);}
-  .cover{position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--cover-base);}
-  .cover__art{position:absolute; inset:0;}
-  .cover__art svg{position:absolute; inset:0; width:100%; height:100%; display:block; transition:transform .6s var(--ease);}
-  .cover__photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s var(--ease), opacity .6s var(--ease);}
-  .post:hover .cover__photo,.post:hover .cover__art svg{transform:scale(1.05);}
-  .cover::after{content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(0deg, color-mix(in srgb, var(--bg-deep) 30%, transparent), transparent 55%);}
-  .badge{position:absolute; left:12px; bottom:12px; z-index:2; font-family:var(--font-ui); font-size:.68rem; font-weight:600;
-    letter-spacing:.14em; text-transform:uppercase; color:#fff;
-    background:rgba(0,0,0,.4); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.22); padding:4px 10px; border-radius:999px;}
-  .badge--year{left:auto; right:12px; background:rgba(0,0,0,.32); letter-spacing:.1em;}
-
-  .post__body{padding:18px 20px 16px; display:flex; flex-direction:column; gap:13px; flex:1;}
-  .threads{display:flex; flex-wrap:wrap; gap:7px;}
-  .thread{font-family:var(--font-ui); font-size:.73rem; font-weight:500; color:var(--ink-soft); border:1px solid var(--line);
-    background:color-mix(in srgb, var(--ember) 8%, transparent); padding:3px 9px; border-radius:999px; white-space:nowrap;}
-  .haiku{font-family:var(--font-poem); font-weight:400; font-size:1.22rem; line-height:1.5; color:var(--ink); margin:0; white-space:pre-line; letter-spacing:.005em;}
-  .post__title{font-family:var(--font-display); font-weight:500; font-size:1.3rem; line-height:1.2; color:var(--ink); margin:0;}
-  .excerpt{font-family:var(--font-poem); font-size:1.02rem; line-height:1.55; color:var(--ink-soft); margin:0; white-space:pre-line;}
-  mark.hit{background:color-mix(in srgb, var(--ember) 42%, transparent); color:var(--ink); border-radius:3px; padding:0 .12em;}
-  .post__meta{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px;
-    font-family:var(--font-ui); font-size:.78rem; color:var(--ink-mute); padding-top:12px; border-top:1px solid var(--line-soft);}
-  .post__read{color:var(--ember-soft); font-weight:500; display:inline-flex; align-items:center; gap:5px; opacity:0;
-    transform:translateX(-4px); transition:opacity .3s var(--ease), transform .3s var(--ease);}
-  .post:hover .post__read,.post:focus-visible .post__read{opacity:1; transform:none;}
-  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
-  .post.anim{animation:rise .5s var(--ease) both;}
-  @media (prefers-reduced-motion:reduce){.post.anim{animation:none;}}
-
-  .more{position:relative; z-index:1; display:grid; place-items:center; padding:8px 0 60px;}
-  .more button{background:var(--surface); border:1px solid var(--line); color:var(--ink-soft); font-family:var(--font-ui);
-    font-size:.88rem; font-weight:500; padding:11px 22px; border-radius:11px; cursor:pointer;}
-  .more button:hover{border-color:var(--ember-soft); color:var(--ember);}
-  #sentinel{height:1px;}
-
-  .empty{grid-column:1/-1; text-align:center; padding:70px 20px; color:var(--ink-mute);}
-  .empty b{color:var(--ink-soft);}
-  .empty button{margin-top:14px; background:transparent; border:1px solid var(--line); color:var(--ember);
-    font-family:var(--font-ui); font-size:.85rem; padding:8px 16px; border-radius:10px; cursor:pointer;}
-  .skeleton{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface);}
-  .skeleton .sk-cover{aspect-ratio:16/9; background:linear-gradient(100deg, var(--surface) 40%, var(--surface-2) 50%, var(--surface) 60%);
-    background-size:200% 100%; animation:shimmer 1.4s infinite;}
-  .skeleton .sk-line{height:12px; margin:14px 20px; border-radius:6px; background:var(--surface-2);}
-  @keyframes shimmer{to{background-position:-200% 0;}}
-  @media (prefers-reduced-motion:reduce){.skeleton .sk-cover{animation:none;}}
-
-  .reader{position:fixed; inset:0; z-index:50; display:none; place-items:center; padding:24px;}
-  .reader.is-open{display:grid;}
-  .reader__scrim{position:absolute; inset:0; background:color-mix(in srgb, var(--bg-deep) 80%, transparent); backdrop-filter:blur(6px); animation:fade .3s var(--ease) both;}
-  @keyframes fade{from{opacity:0;} to{opacity:1;}}
-  .reader__panel{position:relative; z-index:1; width:min(640px,100%); max-height:calc(100vh - 48px); overflow:auto;
-    border:1px solid var(--line); border-radius:20px; background:linear-gradient(180deg, var(--surface-2), var(--surface));
-    box-shadow:0 40px 90px -30px rgba(0,0,0,.8); animation:pop .4s var(--ease) both;}
-  @keyframes pop{from{opacity:0; transform:translateY(16px) scale(.985);} to{opacity:1; transform:none;}}
-  @media (prefers-reduced-motion:reduce){.reader__scrim,.reader__panel{animation:none;}}
-  .reader__cover{position:relative; aspect-ratio:21/9; overflow:hidden; background:var(--cover-base);}
-  .reader__cover .cover__art svg,.reader__cover .cover__photo{position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover;}
-  .reader__cover::after{content:""; position:absolute; inset:0;
-    background:linear-gradient(0deg, color-mix(in srgb, var(--surface) 88%, transparent), transparent 72%);}
-  .reader__close{position:absolute; top:12px; right:12px; z-index:3; border:1px solid rgba(255,255,255,.25);
-    background:rgba(0,0,0,.38); backdrop-filter:blur(6px); color:#fff; width:36px; height:36px; border-radius:10px;
-    cursor:pointer; display:grid; place-items:center;}
-  .reader__close:hover{color:var(--ember);}
-  .reader__inner{padding:24px clamp(22px,5vw,46px) 26px; text-align:center;}
-  .reader__eyebrow{font-family:var(--font-ui); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-mute);
-    margin:0 0 20px; display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;}
-  .reader__eyebrow .sep{width:4px; height:4px; border-radius:50%; background:var(--ember);}
-  .weave{display:flex; flex-direction:column; gap:6px; max-width:340px; margin:0 auto 24px;}
-  .weave__row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-family:var(--font-ui);
-    font-size:.8rem; padding:6px 2px; border-bottom:1px dotted var(--line);}
-  .weave__row:last-child{border-bottom:0;}
-  .weave__src{color:var(--ink-mute); letter-spacing:.02em;}
-  .weave__word{color:var(--ember); font-weight:600; font-size:.92rem;}
-  .reader__haiku{font-family:var(--font-poem); font-weight:300; font-size:clamp(1.5rem,4.4vw,2.05rem); line-height:1.6;
-    color:var(--ink); margin:0 0 26px; white-space:pre-line; letter-spacing:.01em;}
-  .reader__title{font-family:var(--font-display); font-weight:500; font-size:clamp(1.7rem,4.6vw,2.3rem); line-height:1.15; color:var(--ink); margin:0 0 22px;}
-  .reader__prose{font-family:var(--font-poem); font-weight:400; font-size:clamp(1.05rem,2.6vw,1.2rem); line-height:1.85;
-    color:var(--ink); margin:0 auto 18px; white-space:pre-line; max-width:44ch; text-align:left;}
-  .reader__prose.is-centered{text-align:center;}
-  .reader__note{font-family:var(--font-poem); font-style:italic; font-size:.92rem; color:var(--ink-mute); margin:0 0 26px;}
-  .reader__nav{display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--line-soft); padding-top:18px;}
-  .reader__navbtn{appearance:none; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
-    font-family:var(--font-ui); font-size:.82rem; font-weight:500; padding:9px 14px; border-radius:10px; cursor:pointer;
-    display:inline-flex; align-items:center; gap:7px; transition:color .2s var(--ease), border-color .2s var(--ease);}
-  .reader__navbtn:hover:not(:disabled){color:var(--ember); border-color:var(--ember-soft);}
-  .reader__navbtn:disabled{opacity:.35; cursor:default;}
-  .reader__origin{font-family:var(--font-ui); font-size:.76rem; color:var(--ink-mute); text-decoration:none; border-bottom:1px solid transparent;}
-  .reader__origin:hover{color:var(--ember); border-bottom-color:var(--ember-soft);}
-
-  .footer{position:relative; z-index:1; border-top:1px solid var(--line-soft); background:var(--bg-deep); padding:52px 0 60px;}
-  .footer__grid{display:grid; gap:30px; grid-template-columns:1.4fr 1fr;}
-  .footer h2{font-family:var(--font-display); font-weight:500; font-size:1.5rem; margin:0 0 10px;}
-  .footer p{color:var(--ink-mute); margin:0 0 8px; max-width:48ch; font-size:.95rem;}
-  .footer__links{display:flex; flex-direction:column; gap:4px;}
-  .footer__links h3{font-family:var(--font-ui); font-size:.74rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 10px;}
-  .footer__links a{color:var(--ink-soft); text-decoration:none; font-size:.95rem; display:inline-flex; align-items:center; gap:7px;
-    padding:3px 0; width:fit-content; border-bottom:1px solid transparent; transition:color .2s var(--ease), border-color .2s var(--ease);}
-  .footer__links a:hover{color:var(--ember); border-bottom-color:var(--ember-soft);}
-  .footer__links a svg{width:14px; height:14px; opacity:.6;}
-  .colophon{margin-top:40px; padding-top:20px; border-top:1px solid var(--line-soft); font-family:var(--font-ui); font-size:.78rem;
-    color:var(--ink-mute); display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between;}
-  @media (max-width:620px){.footer__grid{grid-template-columns:1fr;} .hero{padding-top:68px;} .count{margin-left:0;}}
-
-
-  /* Accessibility, responsive layout and progressive-enhancement refinements */
-  .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
-  .skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:10px 14px;border-radius:9px;background:var(--ink);color:var(--bg);font:600 .9rem/1 var(--font-ui);text-decoration:none;transform:translateY(-160%);transition:transform .2s var(--ease);}
-  .skip-link:focus{transform:none;}
-  .iconbtn{width:44px;height:44px;}
-  .toolbar{align-items:flex-end;}
-  .control-block{display:flex;flex-direction:column;gap:5px;}
-  .control-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);}
-  .year-select{height:46px;min-width:132px;padding:0 38px 0 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 .84rem var(--font-ui);cursor:pointer;}
-  .year-select:hover,.year-select:focus{border-color:var(--ember-soft);outline:none;}
-  .select-wrap{position:relative;}
-  .select-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink-mute);border-bottom:2px solid var(--ink-mute);transform:translateY(-70%) rotate(45deg);pointer-events:none;}
-  .select-wrap select{appearance:none;width:100%;}
-  .status{min-height:22px;}
-  .status.is-ready{color:var(--ink-mute);}
-  .status.is-ready::before{background:#70a675;box-shadow:none;animation:none;}
-  .status.is-notice{color:var(--ink-mute);}
-  .status.is-notice::before{background:var(--gold);box-shadow:none;animation:none;}
-  .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));}
-  .post{cursor:default;isolation:isolate;}
-  .post__hit{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;border-radius:inherit;background:transparent;cursor:pointer;color:transparent;}
-  .post__hit:focus-visible{outline:3px solid var(--ember);outline-offset:3px;}
-  .post:hover,.post:focus-within{transform:translateY(-4px);border-color:var(--ember-soft);box-shadow:0 1px 0 rgba(255,255,255,.03),0 26px 50px -24px rgba(0,0,0,.85);}
-  .post:hover .cover__photo,.post:hover .cover__art svg,.post:focus-within .cover__photo,.post:focus-within .cover__art svg{transform:scale(1.05);}
-  .post:hover .post__read,.post:focus-within .post__read{opacity:1;transform:none;}
-  .reader__panel{max-height:calc(100dvh - 32px);overscroll-behavior:contain;}
-  .reader__close{width:44px;height:44px;}
-  .reader__navbtn{min-height:44px;}
-  .source-note{font-size:.82rem;color:var(--ink-mute);}
-  .source-note strong{color:var(--ink-soft);}
-  .no-script{position:relative;z-index:2;margin:20px auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-soft);max-width:70ch;}
-  @media (hover:none){.post__read{opacity:1;transform:none;}.post:hover{transform:none;}}
-  @media (max-width:760px){
-    .wrap,.topbar__inner{padding-left:16px;padding-right:16px;}
-    .hero{padding-top:56px;padding-bottom:24px;}
-    .hero__name{font-size:clamp(4rem,24vw,7rem);}
-    .toolbar{gap:10px;}
-    .search{flex-basis:100%;}
-    .control-block{flex:1 1 140px;}
-    .sort{width:100%;}
-    .sort button{flex:1;min-height:38px;}
-    .year-select{width:100%;}
-    .status,.count{width:100%;margin-left:0;white-space:normal;}
-    .filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin;}
-    .chip{flex:0 0 auto;min-height:42px;}
-    .grid{gap:16px;}
-    .reader{padding:8px;}
-    .reader__panel{max-height:calc(100dvh - 16px);border-radius:16px;}
-    .reader__nav{display:grid;grid-template-columns:1fr 1fr;}
-    .reader__origin{grid-column:1/-1;grid-row:1;text-align:center;padding:8px;}
-    .reader__navbtn{justify-content:center;}
-  }
-  @media (max-width:380px){.hero__practice{letter-spacing:.12em}.post__body{padding:16px}.reader__inner{padding-left:18px;padding-right:18px;}}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
-  @media (forced-colors:active){.hero__name{-webkit-text-fill-color:CanvasText;background:none}.badge{background:Canvas;color:CanvasText}.post__hit:focus-visible{outline:3px solid Highlight;}}
-
+/* Reader: the arch */
+#reader{width:min(100%,760px);max-width:none;height:100dvh;max-height:none;margin:0 auto;padding:0;border:0;background:var(--panel);color:var(--ink);overscroll-behavior:contain}
+#reader[open]{display:grid;grid-template-rows:1fr auto}
+#reader::backdrop{background:#210711e8}
+.page{overflow-y:auto;overscroll-behavior:contain;outline:0}
+.window{position:relative;background:var(--madder)}
+.window .pic{width:100%}
+.arch{position:absolute;inset:0 0 auto;display:block;width:100%;height:clamp(74px,18vw,120px);color:var(--madder)}
+.drawn{margin:10px clamp(22px,7vw,72px) 0;font-size:.96rem;color:var(--soft)}
+.arch .trim{stroke:#d9a441;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.leaf{padding:22px clamp(22px,7vw,72px) 56px}
+.leaf h2{margin:6px 0 20px;font:400 clamp(1.8rem,7.5vw,2.9rem)/1.15 var(--display);overflow-wrap:anywhere}
+.leaf h2:focus{outline:0}
+.leaf h2.hasur{font-family:"Rozha One","Noto Nastaliq Urdu",serif;line-height:1.8}
+.leaf .text{font-size:var(--poem);line-height:1.85}
+.leaf .text .hasur{line-height:2.4}
+.leaf .text img{display:block;max-width:100%;height:auto;margin:10px 0}
+.leaf .text u{text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:5px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.words button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:3px;background:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.acts .btn{margin:0}
+.foot{display:flex;gap:4px;justify-content:space-between;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--madder);color:var(--wool)}
+.foot button{min-width:48px;min-height:48px;padding:0 10px;border:0;border-radius:3px;background:none;color:inherit;font-weight:500}
+.foot button:disabled{opacity:.35}
+[dir=rtl] .flip{transform:scaleX(-1)}
+#toast{position:fixed;inset-inline:16px;bottom:76px;z-index:20;width:fit-content;max-width:90vw;margin:0 auto;padding:10px 18px;border:0;border-radius:3px;background:var(--ink);color:var(--wall)}
+@media(min-width:760px){#reader{height:min(100dvh,960px);margin-block:auto}}
+@media(max-width:520px){#year{width:108px;padding:0 6px}}
+@media(max-height:520px){.tools{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media print{.top,.tools,footer,.foot,.acts,.words{display:none}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#archive">Skip to the writing archive</a>
-<div id="pageShell">
-
-<header class="topbar">
-  <div class="topbar__inner">
-    <a class="brand" href="#top">baithak<span class="ember-dot" aria-hidden="true"></span></a>
-    <div class="controls">
-      <button class="iconbtn" id="randomPiece" aria-label="Open a random piece" title="Open a random piece">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
-      </button>
-      <button class="iconbtn" id="searchJump" aria-label="Jump to search" title="Search (/) ">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      </button>
-      <button class="iconbtn" id="themeToggle" aria-label="Use daylight theme" title="Change colour theme">
-        <svg class="theme-icon-night" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="theme-icon-day" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-    </div>
+<a class="sr" href="#list" id="skip" data-t="skip">Skip to the poems</a>
+<header class="top">
+  <div class="bar">
+    <h1 class="mark"><span>baithak</span><span class="ur" lang="ur" dir="rtl">بیٹھک</span></h1>
+    <button id="lang" lang="ur" class="ur" style="line-height:1.4">اردو</button>
+    <button id="theme" data-l="theme" aria-label="Switch between day and night"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </div>
+  <p class="lede" data-t="lede">Poems by temporal, gathered from the blog baithak. Every knot in this rug is one post: the newest at the top, 2001 at the bottom edge.</p>
+  <canvas id="rug" role="img" data-l="rug" aria-label="A rug in which every knot is one post from the blog. The list below holds the same posts."></canvas>
+  <div class="fringe" aria-hidden="true"></div>
+  <div class="cap"><canvas class="pic" id="capPic" aria-hidden="true" hidden></canvas><p id="cap" aria-live="off"></p><button id="capGo" hidden data-t="read">Read</button><button id="any" data-t="any">Surprise me</button><button id="keep" data-t="keep" hidden>Save a complete copy</button></div>
 </header>
 
-<main id="top">
-  <div class="wrap">
-    <section class="hero">
-      <h1 class="hero__name">baithak</h1>
-      <p class="hero__aura">baithak has an aura.</p>
-      <p class="hero__room">sheesha, fireplace, bulging bookshelves, rugs, divan <em>takias</em> &mdash; and more.</p>
-      <p class="hero__practice">haiku &middot; ghazals &middot; prose &middot; verse &mdash; kept since 2006</p>
-    </section>
-
-    <div class="toolbar">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="search" type="search" placeholder="Search a word, a line, a title…" autocomplete="off" aria-label="Search the baithak">
-        <button class="search__clear" id="searchClear" aria-label="Clear search">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="control-block">
-        <span class="control-label" id="sortLabel">Order</span>
-        <div class="sort" role="group" aria-labelledby="sortLabel">
-          <button id="sortNew" aria-pressed="true" aria-controls="grid">Newest</button>
-          <button id="sortOld" aria-pressed="false" aria-controls="grid">Oldest</button>
-        </div>
-      </div>
-      <label class="control-block" for="yearFilter">
-        <span class="control-label">Year</span>
-        <span class="select-wrap"><select class="year-select" id="yearFilter" aria-controls="grid"><option value="all">All years</option></select></span>
-      </label>
-      <span class="status" id="status" role="status" aria-live="polite"></span>
-      <p class="count" id="count" aria-live="polite"></p>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="Filter by form"></div>
-    <h2 class="visually-hidden" id="archive">Writing archive</h2>
-    <section class="grid" id="grid" aria-labelledby="archive" aria-busy="true"></section>
-    <div class="more"><button id="loadMore" type="button" aria-controls="grid" hidden>Show more</button></div>
+<div class="tools" role="search">
+  <div class="row main">
+    <label class="sr" for="q" data-t="searchL">Search the poems</label>
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-p="search" placeholder="Search a word, a line, a title">
+    <label class="sr" for="year" data-t="yearL">Year</label>
+    <select id="year"><option value="" data-t="years">All years</option></select>
   </div>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__grid">
-        <div>
-          <h2>About the baithak</h2>
-          <p>A baithak is a room you are invited to sit in &mdash; for music, for talk, for poetry. This one belongs to <strong>temporal</strong>, writing from Toronto since 2006: daily haiku and senryu, transliterated Urdu ghazals, narrative prose poems, and the occasional political verse or &ldquo;poessay.&rdquo;</p>
-          <p id="sourceNote" class="source-note">The embedded selection appears immediately while the live archive is gathered from the original blog.</p>
-        </div>
-        <div class="footer__links">
-          <h3>Elsewhere</h3>
-          <a href="https://baithak.blogspot.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>Original blog (Blogspot)</a>
-          <a href="https://baithuk.wordpress.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>baithuk on WordPress</a>
-          <a href="https://www.blogger.com/profile/18142207234611472045" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>temporal &mdash; profile</a>
-        </div>
-      </div>
-      <div class="colophon"><span>baithak &mdash; a literary salon, Toronto.</span><span id="colophonCount"></span></div>
-    </div>
-  </footer>
-</main>
+  <div class="row chips" id="chips" role="group" data-l="show" aria-label="Show"></div>
 </div>
+<section class="shelf" id="shelf" aria-labelledby="sh" hidden><h2 id="sh" data-t="browse">Browse by picture</h2><div id="subs" role="group" aria-labelledby="sh"></div></section>
+<div class="sum"><p id="count" role="status"></p><button id="sort"></button></div>
+<main id="list" tabindex="-1"></main>
+<div id="end" aria-hidden="true" style="height:1px"></div>
+<footer>
+  <p data-t="rights">The poems belong to temporal. This page reads them live from the blog and links each one back to its original post.</p>
+  <p><a href="https://baithak.blogspot.com/" target="_blank" rel="noopener">baithak.blogspot.com</a></p>
+</footer>
 
-<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerDialogTitle" aria-hidden="true">
-  <div class="reader__scrim" data-close></div>
-  <div class="reader__panel" role="document" tabindex="-1">
-    <h2 class="visually-hidden" id="readerDialogTitle">Reading</h2>
-    <button class="reader__close" data-close aria-label="Close (Esc)">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <div class="reader__cover" id="rCover"></div>
-    <div class="reader__inner">
-      <p class="reader__eyebrow" id="rEyebrow"></p>
-      <div id="rContent"></div>
-      <div class="reader__nav">
-        <button class="reader__navbtn" id="rPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Newer</button>
-        <a class="reader__origin" id="rOrigin" target="_blank" rel="noopener">view original</a>
-        <button class="reader__navbtn" id="rNext">Older<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<dialog id="reader" aria-labelledby="rt">
+  <div class="page" id="page" tabindex="-1">
+    <div class="window"><canvas class="pic" id="rp" role="img"></canvas><svg class="arch" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H400V110H386Q388 84 362 82Q362 60 332 60Q330 42 296 42Q290 28 256 28Q236 26 200 8Q164 26 144 28Q110 28 104 42Q70 42 68 60Q38 60 38 82Q12 84 14 110H0Z"/><path class="trim" d="M386 110Q388 84 362 82Q362 60 332 60Q330 42 296 42Q290 28 256 28Q236 26 200 8Q164 26 144 28Q110 28 104 42Q70 42 68 60Q38 60 38 82Q12 84 14 110"/></svg></div>
+    <p class="drawn" id="rd"></p>
+    <article class="leaf">
+      <div class="meta" id="rm"></div>
+      <h2 id="rt" tabindex="-1"></h2>
+      <div class="text" id="rx"></div>
+      <div class="words" id="rw"></div>
+      <div class="acts">
+        <button class="btn solid" id="save"></button>
+        <button class="btn" id="share" data-t="share">Share</button>
+        <button class="btn" id="pic" data-t="pic">Save the picture</button>
+        <button class="btn" id="speak"></button>
+        <a class="btn" id="orig" target="_blank" rel="noopener" data-t="orig">See it on the blog</a>
       </div>
-    </div>
+    </article>
   </div>
-</div>
-<noscript><p class="no-script">JavaScript is required to search and read the archive here. The original writing remains available on the linked Blogspot site.</p></noscript>
+  <div class="foot">
+    <button id="prev" data-l="prev" aria-label="Previous poem"><svg class="flip" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <button id="less" data-l="less" aria-label="Smaller text">A−</button>
+    <button id="close" data-t="close">Close</button>
+    <button id="morebig" data-l="bigger" aria-label="Larger text" style="font-size:1.25rem">A+</button>
+    <button id="next" data-l="next" aria-label="Next poem"><svg class="flip" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
 
 <script>
-/* ============================================================
-   baithak
-   The site loads the ENTIRE blog from its own Atom/JSON feed at
-   runtime (no curation, no manual list). The pieces below are an
-   embedded fallback so the page is never empty — offline, or while
-   the feed is still loading. Each cover is generated from the
-   piece's own words: its imagery picks the motif and palette.
-   ============================================================ */
-const BLOG = "baithak.blogspot.com";   // change this to point at another Blogger blog
-const PAGE = 150;                       // posts per feed request
-const BATCH = 36;                       // cards rendered per scroll batch
+{
+const PAGE=document.documentElement.outerHTML;   /* this page as it arrived, for the complete copy */
+/* ---------- Settings ---------- */
+const BLOG='https://baithak.blogspot.com', STORE='baithak-reader', VER=1, STEP=250, WORKERS=4;
 
-const FORM_LABEL = { haiku:"haiku", ghazal:"ghazal", prose:"prose poem", verse:"verse" };
+/* ---------- Words on the page ---------- */
+const T={en:{
+  skip:'Skip to the poems',lede:'Poems by temporal, gathered from the blog baithak. Every knot in this rug is one post: the newest at the top, 2001 at the bottom edge.',
+  theme:'Switch between day and night',rug:'A rug in which every knot is one post from the blog. The list below holds the same posts.',
+  read:'Read',any:'Surprise me',searchL:'Search the poems',search:'Search a word, a line, a title',yearL:'Year',years:'All years',show:'Show',
+  newest:'Newest first',oldest:'Oldest first',poems:'All poems',short:'Short poems',verse:'Longer poems',urdu:'Urdu and bilingual',day:'On this day',saved:'Saved',prose:'Essays and articles',all:'Everything',
+  rights:'The poems belong to temporal. This page reads them live from the blog and links each one back to its original post.',
+  prev:'Previous poem',next:'Next poem',less:'Smaller text',bigger:'Larger text',close:'Close',save:'Save',unsave:'Saved',share:'Share',listen:'Listen',stop:'Stop',orig:'See it on the blog',
+  weaving:(a,b)=>`Weaving in the archive: ${a} of ${b} posts so far. You can read and search while it fills.`,opening:'Opening the archive.',
+  touch:'Touch any knot to see which poem it is.',more:'Keep reading',untitled:'Untitled',copied:'Link copied',browse:'Browse by picture',pic:'Save the picture',keep:'Save a complete copy',keeping:'Putting every post into one file.',kept:(n,mb)=>`Saved. ${fmt(n)} posts are inside the file (${mb} MB).`,
+  drawn:w=>`Drawn from this poem\u2019s words: ${w}. The rosette has a petal for each word and a ring for each line, up to eight lines.`,shape:'Drawn from the shape of this poem: a petal for each word and a ring for each line, up to eight lines.',
+  n:(a)=>a===1?'1 post':`${fmt(a)} posts`,np:(a)=>a===1?'1 poem':`${fmt(a)} poems`,
+  none:'Nothing here yet',noneT:'No poem matches this search. Try fewer words, or look through everything.',noneS:'Open a poem and choose Save. It will be kept here, on this device.',clear:'Clear the search',
+  off:'Open this page in your web browser',offT:'The poems come straight from temporal\u2019s blog, and this preview is not able to reach it. Save the file, then open it in Chrome, Safari, Firefox or Edge with an internet connection.',retry:'Try again',visit:'Go to the blog',
+  part:(a,b)=>`${a} of ${b} posts are here. The rest did not arrive.`,sayWord:'Find poems with this word'
+},ur:{
+  skip:'سیدھا نظموں پر جائیں',lede:'ٹیمپورل کی نظمیں، ان کے بلاگ سے۔ اس قالین کی ہر گرہ ایک تحریر ہے۔ سب سے نئی اوپر، 2001 نیچے۔',
+  theme:'دن اور رات کا رنگ بدلیں',rug:'ایک قالین جس کی ہر گرہ بلاگ کی ایک تحریر ہے۔ یہی تحریریں نیچے فہرست میں ہیں۔',
+  read:'پڑھیں',any:'کوئی بھی نظم',searchL:'نظموں میں تلاش',search:'لفظ، مصرع یا عنوان تلاش کریں',yearL:'سال',years:'تمام سال',show:'دکھائیں',
+  newest:'نئی پہلے',oldest:'پرانی پہلے',poems:'تمام نظمیں',short:'مختصر نظمیں',verse:'طویل نظمیں',urdu:'اردو اور دو زبانی',day:'آج کی تاریخ',saved:'محفوظ',prose:'مضامین',all:'سب کچھ',
+  rights:'نظموں کے حقوق ٹیمپورل کے ہیں۔ یہ صفحہ انھیں براہِ راست ان کے بلاگ سے پڑھتا ہے اور ہر نظم اصل تحریر سے جڑی ہے۔',
+  prev:'پچھلی نظم',next:'اگلی نظم',less:'چھوٹے حروف',bigger:'بڑے حروف',close:'بند کریں',save:'محفوظ کریں',unsave:'محفوظ ہے',share:'بھیجیں',listen:'سنیں',stop:'روکیں',orig:'بلاگ پر دیکھیں',
+  weaving:(a,b)=>`قالین بُنا جا رہا ہے: ${b} میں سے ${a} تحریریں آ چکی ہیں۔ اس دوران آپ پڑھ اور تلاش کر سکتے ہیں۔`,opening:'ذخیرہ کھل رہا ہے۔',
+  touch:'کسی بھی گرہ کو چھو کر نظم دیکھیں۔',more:'مزید پڑھیں',untitled:'بلا عنوان',copied:'لنک نقل ہو گیا',browse:'تصویر سے تلاش',pic:'تصویر محفوظ کریں',keep:'مکمل نقل محفوظ کریں',keeping:'تمام تحریریں ایک فائل میں رکھی جا رہی ہیں۔',kept:(n,mb)=>`محفوظ ہو گیا۔ فائل میں ${fmt(n)} تحریریں ہیں (${mb} MB)۔`,
+  drawn:w=>`اس نظم کے الفاظ سے بنی تصویر: ${w}۔ ہر مصرع ایک دائرہ ہے اور ہر لفظ ایک پنکھڑی۔`,shape:'اس نظم کی شکل سے بنی تصویر: ہر مصرع ایک دائرہ ہے اور ہر لفظ ایک پنکھڑی۔',
+  n:(a)=>`${fmt(a)} تحریریں`,np:(a)=>`${fmt(a)} نظمیں`,
+  none:'یہاں ابھی کچھ نہیں',noneT:'اس تلاش سے کوئی نظم نہیں ملی۔ کم الفاظ آزمائیں یا سب کچھ دیکھیں۔',noneS:'کوئی نظم کھولیں اور محفوظ کریں۔ وہ اسی آلے پر یہاں رہے گی۔',clear:'تلاش صاف کریں',
+  off:'یہ صفحہ اپنے براؤزر میں کھولیں',offT:'نظمیں براہِ راست ٹیمپورل کے بلاگ سے آتی ہیں اور یہ پیش منظر وہاں تک نہیں پہنچ سکتا۔ فائل محفوظ کریں، پھر انٹرنیٹ کے ساتھ کروم، سفاری، فائرفاکس یا ایج میں کھولیں۔',retry:'دوبارہ کوشش',visit:'بلاگ پر جائیں',
+  part:(a,b)=>`${b} میں سے ${a} تحریریں موجود ہیں۔ باقی نہیں پہنچ سکیں۔`,sayWord:'اس لفظ والی نظمیں'
+}};
 
-/* ---- embedded set: the full recent run (verbatim) + older varied work.
-   the live loader replaces this with the entire archive in a browser;
-   offline / in preview, this is what shows. ---- */
-const B="https://baithak.blogspot.com/";
-const FALLBACK = [
-  {date:"2026-04-02",type:"haiku",words:["heartstrings","mazarine","eject"],lines:["cassette ejected","but the music kept playing","mazarine heartstrings"],url:B+"2026/04/heartstrings-mazarine-eject-apr-02.html"},
-  {date:"2026-04-01",type:"haiku",words:["harmony","halcyon","fail"],lines:["half hearted steps fail","halcyon harmony wins","not once but always"],url:B+"2026/04/harmony-halcyon-fail-apr-01.html"},
-  {date:"2026-03-31",type:"haiku",words:["hallmark","opalescent","start"],lines:["start but do not stop","pearls opalescent hallmark","ushers in calmness"],url:B+"2026/03/hallmark-opalescent-start-mar-31.html"},
-  {date:"2026-03-30",type:"haiku",words:["glow","hummingbird","zero"],lines:["with zero worry","seemingly hummingbird glows","ushers in fondness"],url:B+"2026/03/glow-hummingbird-zero-mar-30.html"},
-  {date:"2026-03-29",type:"haiku",words:["glimmer","solemn","yield"],lines:["solemn glimmer yields","serenity by the lake","cascading music"],url:B+"2026/03/glimmer-solemn-yield-mar-29.html"},
-  {date:"2026-03-28",type:"haiku",words:["garden","orphic","wire"],lines:["cool in the garden","nusrat fatehali khan","wired orphic music"],url:B+"2026/03/garden-orphic-wire-mar-28.html"},
-  {date:"2026-03-27",type:"haiku",words:["fervor","globe trotter","whistle"],lines:["whistling on the trail","with his globe-trotter fervor","he surprised them all"],url:B+"2026/03/fervor-globe-trotter-whistle-mar-27.html"},
-  {date:"2026-03-26",type:"haiku",words:["feature","irenic","breathe"],lines:["breathe in irenic","make it a lasting feature","breathe out violence"],url:B+"2026/03/feature-irenic-breathe-mar-26.html"},
-  {date:"2026-03-25",type:"haiku",words:["fawn","piccolo","coast"],lines:["picnic by the coast","fawning over piccolo","ignoring war clouds"],url:B+"2026/03/fawn-piccolo-coast-mar-25.html"},
-  {date:"2026-03-24",type:"haiku",words:["echo","citreous","appeal"],lines:["to cease and desist","crimson and citreous flames","echoes of appeals"],url:B+"2026/03/echo-citreous-appeal-mar-24.html"},
-  {date:"2026-03-23",type:"haiku",words:["east","windsock","direct"],lines:["windsock direction","indicates winds from the east","a new world order"],url:B+"2026/03/east-windsock-direct-mar-23.html"},
-  {date:"2026-03-22",type:"haiku",words:["earth","training wheels","rush"],lines:["flight simulators","training wheels for beyond earth","adrenaline rush"],url:B+"2026/03/earth-training-wheels-rush-mar-22.html"},
-  {date:"2026-03-21",type:"haiku",words:["daisy","tin can","loop"],lines:["white, yellow and pink","loop of daisies in tin can","eccentric concept"],url:B+"2026/03/daisy-tin-can-loop-mar-21.html"},
-  {date:"2026-03-20",type:"haiku",words:["dahlia","rapidity","erase"],lines:["dahlia blooms erase","with rapidity, cold blues","heralds peace and love"],url:B+"2026/03/dahlia-rapidity-erase-mar-20.html"},
-  {date:"2026-03-19",type:"haiku",words:["daffodil","cherry blossom","rule"],lines:["come spring daffodils","followed by cherry blossom","lastly tulips rule"],url:B+"2026/03/daffodil-cherry-blossom-rule-mar-19.html"},
-  {date:"2026-03-18",type:"haiku",words:["console","tousle","peel"],lines:["when peeling onion","console tousled appearances","tears are good for ducts"],url:B+"2026/03/console-tousle-peel-mar-18.html"},
-  {date:"2026-03-17",type:"haiku",words:["comfort","coma","pave"],lines:["pave plan for comfort","coma can be short or long","hope is eternal"],url:B+"2026/03/comfort-coma-pave-mar-17.html"},
-  {date:"2026-03-16",type:"haiku",words:["cherry","brick wall","joke"],lines:["cherry picking jokes","to crack cultural brick wall","catching frowns and smiles"],url:B+"2026/03/cherry-brick-wall-joke-mar-16.html"},
-  {date:"2026-03-15",type:"haiku",words:["banquet","plushie","endure"],lines:["plushies to be won","if boredom can be endured","certain banquet woes"],url:B+"2026/03/banquet-plushie-endure-mar-15.html"},
-  {date:"2026-03-14",type:"haiku",words:["bagpipe","coffee","filter"],lines:["sipping dark coffee","filtering bagpipe music","far, far from the war"],url:B+"2026/03/bagpipe-coffee-filter-mar-14.html"},
-  {date:"2026-03-13",type:"haiku",words:["bacchus","topiary","rely"],lines:["rely on bacchus","on panther topiary","revel and inspire"],url:B+"2026/03/bacchus-topiary-rely-mar-13.html"},
-  {date:"2026-03-12",type:"haiku",words:["aesthetic","converting","offer"],lines:["converting offer","to alter the aesthetics","dull and distasteful"],url:B+"2026/03/aesthetic-converting-offer-mar-12.html"},
-  {date:"2026-03-11",type:"haiku",words:["aegis","bellicose","change"],lines:["neath ego's aegis","change is under the radar","bellicosity"],url:B+"2026/03/aegis-bellicose-change-mar-11.html"},
-  {date:"2026-03-10",type:"haiku",words:["advent","chintzy","advance"],lines:["advent of world war","advance of chintzy blackmail","mad men in power"],url:B+"2026/03/advent-chintzy-advance-mar-10.html"},
-  {date:"2026-03-09",type:"haiku",words:["zoetic","motif","decode"],lines:["in the imposed war","adopt a zoetic motif","ghazi or shaheed"],url:B+"2026/03/zoetic-motif-decode-mar-09.html"},
-  {date:"2026-03-08",type:"haiku",words:["zephyr","gesture","adopt"],lines:["zephyr wind gestures","adopt equilibrium","success will descend"],url:B+"2026/03/zoetic-motif-adopt-mar-09.html"},
-  {date:"2026-03-07",type:"haiku",words:["zenith","allude","bank"],lines:["zenith or nadir","banks of River Time allude","the tidings ordained"],url:B+"2026/03/zenith-allude-bank-mar-07.html"},
-  {date:"2026-03-06",type:"haiku",words:["yours","foment","handle"],lines:["foment a crisis","handle with care and caution","yours for gain or loss"],url:B+"2026/03/yours-foment-handle-mar-06.html"},
-  {date:"2025-04-22",type:"haiku",words:["warbler","con","intend"],lines:["the marquee display","featured con warbler's image","intend to attract"],url:B+"2025/04/warbler-con-intend-apr-22.html"},
-  {date:"2023-06-01",type:"haiku",words:["zariba"],lines:["against viruses","cyber or bacterial","zariba flounders"],url:B+"2023/06/zariba.html"},
-  {date:"2023-03-30",type:"haiku",words:["emollient"],lines:["qawwali music","emollient, soothing","whirling dervishes"],url:"https://baithak.blogspot.com/2023/03/emollient.html"},
-  {date:"2018-01-17",type:"ghazal",title:"wujood",body:"beh'r e tazabzoob maiN\nhaiN youN ghota zun\nn'janay kis saharay kay mutlaashi haiN\nb'juz kay wujood se hum munharif haiN",note:"transliterated Urdu",centered:true,url:B+"2018/01/wujood.html"},
-  {date:"2010-10-23",type:"prose",title:"Bajan Claire Collins",body:"bajan claire collins, lithe\nsmiling eyes, pouted lips\nassured, single parent\nin T.O. by way of\nthe st. lawrence gap,\nisland of barbados\nmother of ashley\nnow six and my colleague\n\nashley was cuddly, cute\nwith a short afro and\ninfectious dimpled smile\neveryone loved him\n\nten years later\n\na dark wintry night returning late from work\nwalking towards home saw some dark shadows lurking\naround the corner variety store ahead\nbaggy pants, white joggers, over-sized tops with hoods\ninstinctively i crossed the street and kept walking\npast the store i heard foot steps approaching me\ni ran a mental checklist to ward off trouble\n\n'hello uncle t, how are you?' said ashley\nrelieved i inquired about him and claire",note:"names changed",url:"https://baithak.blogspot.com/2010/10/bajan-claire-collins.html"},
-];
+/* ---------- Small helpers ---------- */
+const $=id=>document.getElementById(id);
+const pref={get(k,d){try{const v=localStorage.getItem('baithak.'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('baithak.'+k,JSON.stringify(v))}catch{}}};
+let lang=pref.get('lang','en'); if(!T[lang])lang='en';
+const t=k=>T[lang][k];
+const fmt=n=>Number(n).toLocaleString('en-CA');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>h.replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[’‘`]/g,"'").toLowerCase();
+const AR=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/;
+const dayOf=d=>new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));
+const dates={en:new Intl.DateTimeFormat('en-CA',{day:'numeric',month:'long',year:'numeric'}),ur:new Intl.DateTimeFormat('ur-PK-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
+const dateText=r=>dates[lang].format(dayOf(r.d));
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let toastT; const toast=m=>{const e=$('toast');e.textContent=m;($('reader').open?$('reader'):document.body).append(e);e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)};
 
-/* ============================================================ helpers */
-const $ = (s, c=document) => c.querySelector(s);
-const fmtLong  = new Intl.DateTimeFormat("en-CA",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-const fmtShort = new Intl.DateTimeFormat("en-CA",{month:"short",day:"numeric",year:"numeric"});
-const dateObj = iso => { const d=new Date((iso||"")+"T12:00:00"); return Number.isNaN(d.getTime())?new Date(0):d; };
-const yearOf  = iso => (iso||"").slice(0,4);
-const esc = s => String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const escAttr = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c]));
-const fold = s => { try{return String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}catch(e){return String(s).toLowerCase();} };
-function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function highlight(text,q){const safe=esc(text);if(!q)return safe;const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");return safe.replace(re,"<mark class='hit'>$1</mark>");}
-
-/* ============================================================ covers
-   imagery comes from the words: pick a theme by keyword, then draw a
-   unique composition seeded by the piece's title+date. */
-const THEMES = {
-  music:   {kw:["music","song","qawwali","melody","cassette","note","sound","sing","orphic","piccolo","bagpipe","whistle","harmony","rhythm","tune","sa re ga","raag","ghazal","sufi"], pal:["#2c1c44","#523a73"], ink:"#d7baff", motif:"arcs"},
-  dance:   {kw:["dance","dervish","whirl","spin","sway","twirl","ballet"], pal:["#3d1336","#6e2a5e"], ink:"#ffb3ea", motif:"whirl"},
-  war:     {kw:["war","violence","bomb","blackmail","crisis","fight","battle","blood","conflict","bellicose","ghazi","shaheed","muslimban","tyrant","order","detention","barbs"], pal:["#2a1212","#4a1f1c"], ink:"#e88a7a", motif:"shards"},
-  love:    {kw:["love","heart","heartstrings","fond","beloved","kiss","embrace","dear","yaar","tender","longing","ishq"], pal:["#42121f","#7a2536"], ink:"#ffb4bd", motif:"hearts"},
-  flora:   {kw:["flower","bloom","daisy","dahlia","daffodil","tulip","rose","petal","garden","blossom","cherry","lotus","jasmine","marigold","opalescent","pearl"], pal:["#4a1f33","#7c3a52"], ink:"#ffc2d6", motif:"petals"},
-  tree:    {kw:["tree","forest","leaf","branch","wood","topiary","vine","tendril","foliage","grove","bough","root"], pal:["#1f3322","#365a37"], ink:"#bfe6b8", motif:"foliage"},
-  bird:    {kw:["bird","warbler","hummingbird","wing","feather","sparrow","owl","crane","gull","fly","flight","nest","swallow"], pal:["#1d3a4d","#356b86"], ink:"#bfe3f0", motif:"birds"},
-  fire:    {kw:["fire","flame","ember","burn","spark","blaze","smoke","sheesha","candle","glow","molten","crimson","citreous","scorch"], pal:["#3a1505","#7c2f10"], ink:"#ffb061", motif:"flames"},
-  water:   {kw:["sea","ocean","lake","river","wave","tide","water","coast","shore","drown","stream","monsoon","flood","ghota","cascade","mazarine","aqua"], pal:["#16313d","#2b5d6e"], ink:"#8fd0d6", motif:"waves"},
-  rain:    {kw:["rain","drizzle","storm","petrichor","wet","downpour","cloudburst","shower"], pal:["#2a3340","#3f4d5e"], ink:"#aebfd0", motif:"drops"},
-  winter:  {kw:["snow","winter","frost","ice","cold","chill","blizzard","icicle","glacial"], pal:["#39505f","#5b7689"], ink:"#e6f1f6", motif:"drops"},
-  sun:     {kw:["sun","light","dawn","daylight","bright","gold","shine","halcyon","radiance","sunrise","noon"], pal:["#5a3514","#9c6a1f"], ink:"#ffd27a", motif:"rays"},
-  night:   {kw:["moon","night","dark","star","dusk","midnight","nadir","lunar","nocturne","sleep","dream","morpheus"], pal:["#1b1f3a","#2f3566"], ink:"#cdd2ff", motif:"crescent"},
-  mountain:{kw:["mountain","peak","zenith","hill","cliff","summit","everest","ridge","alps"], pal:["#2e2f38","#4a4d5e"], ink:"#c7ccd8", motif:"peaks"},
-  journey: {kw:["road","journey","path","travel","globe","trail","wander","voyage","train","walk","trotter","pilgrim","migrate"], pal:["#3a2e1c","#6b5532"], ink:"#f0d39a", motif:"path"},
-  city:    {kw:["city","street","building","urban","marquee","store","town","skyline","toronto","traffic","subway"], pal:["#222a33","#3c4a59"], ink:"#bcd0e0", motif:"skyline"},
-  word:    {kw:["word","book","poem","verse","write","alfaaz","decode","page","ink","letter","converse","story","haiku","read","print"], pal:["#322617","#574326"], ink:"#e8cfa0", motif:"textbars"},
-  drink:   {kw:["coffee","tea","chai","banquet","sip","cup","wine","bacchus","brew","espresso","feast"], pal:["#2e1d12","#54331f"], ink:"#e6b489", motif:"cup"},
-  time:    {kw:["time","clock","hour","yield","advent","eternal","zoetic","age","moment","decade","season","year"], pal:["#1f2d2e","#37514f"], ink:"#bfe0d8", motif:"rings"},
-  abstract:{kw:[], pal:["#262029","#443a4a"], ink:"#d8c7d8", motif:"rings"},
-};
-function pickTheme(text){
-  let best="abstract",n=-1;
-  for(const k in THEMES){let c=0;for(const w of THEMES[k].kw){if(text.indexOf(w)>=0)c++;}if(c>n&&c>0){n=c;best=k;}}
-  return best;
-}
-const MOTIF = {
-  waves:(r,W,H,ink)=>{let s="";for(let i=0;i<4;i++){const y=H*0.42+i*16+r()*8;let d=`M0 ${y}`;for(let x=0;x<=W;x+=24)d+=` Q ${x+12} ${y-12+r()*24} ${x+24} ${y}`;s+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="2" opacity="${(0.5-i*0.08).toFixed(2)}"/>`;}return s;},
-  drops:(r,W,H,ink)=>{let s="";for(let i=0;i<28;i++){const x=r()*W,y=r()*H,l=6+r()*10;s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x-3).toFixed(1)}" y2="${(y+l).toFixed(1)}" stroke="${ink}" stroke-width="1.6" opacity="${(0.3+r()*0.4).toFixed(2)}"/>`;}return s;},
-  rays:(r,W,H,ink)=>{const cx=W*0.5,cy=H*0.42;let s=`<circle cx="${cx}" cy="${cy}" r="${(20+r()*8).toFixed(1)}" fill="${ink}" opacity="0.85"/>`;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r2=58+r()*30;s+=`<line x1="${(cx+Math.cos(a)*30).toFixed(1)}" y1="${(cy+Math.sin(a)*30).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" stroke="${ink}" stroke-width="2" opacity="0.45"/>`;}return s;},
-  crescent:(r,W,H,ink)=>{const cx=W*0.68,cy=H*0.4;let s=`<circle cx="${cx}" cy="${cy}" r="26" fill="${ink}" opacity="0.9"/><circle cx="${cx+10}" cy="${cy-6}" r="22" fill="#00000055"/>`;for(let i=0;i<16;i++){s+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H*0.85).toFixed(1)}" r="${(0.6+r()*1.6).toFixed(1)}" fill="${ink}" opacity="${(0.4+r()*0.5).toFixed(2)}"/>`;}return s;},
-  peaks:(r,W,H,ink)=>{const base=H*0.96;let p=[[0,base]];for(let x=0;x<=W;x+=W/5)p.push([x,base-(20+r()*72)]);p.push([W,base]);return `<polygon points="${p.map(q=>q[0].toFixed(0)+","+q[1].toFixed(0)).join(" ")}" fill="${ink}" opacity="0.5"/>`;},
-  petals:(r,W,H,ink)=>{let s="";const n=3+Math.floor(r()*3);for(let f=0;f<n;f++){const cx=40+r()*(W-80),cy=36+r()*(H-72);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,px=cx+Math.cos(a)*10,py=cy+Math.sin(a)*10;s+=`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="5" ry="11" transform="rotate(${(a*180/Math.PI).toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${ink}" opacity="0.5"/>`;}s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${ink}" opacity="0.85"/>`;}return s;},
-  foliage:(r,W,H,ink)=>{let s="";for(let i=0;i<5;i++){const x=20+r()*(W-40),h=40+r()*70;s+=`<line x1="${x.toFixed(1)}" y1="${H}" x2="${x.toFixed(1)}" y2="${(H-h).toFixed(1)}" stroke="${ink}" stroke-width="2" opacity="0.5"/>`;for(let j=0;j<4;j++){const ly=H-h*0.4-j*12,sd=j%2?1:-1;s+=`<ellipse cx="${(x+sd*8).toFixed(1)}" cy="${ly.toFixed(1)}" rx="9" ry="4" transform="rotate(${sd*30} ${(x+sd*8).toFixed(1)} ${ly.toFixed(1)})" fill="${ink}" opacity="0.45"/>`;}}return s;},
-  birds:(r,W,H,ink)=>{let s="";for(let i=0;i<9;i++){const x=r()*W,y=r()*H*0.7,w=8+r()*8;s+=`<path d="M ${(x-w).toFixed(1)} ${y.toFixed(1)} Q ${x.toFixed(1)} ${(y-w*0.7).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} Q ${x.toFixed(1)} ${(y-w*0.7).toFixed(1)} ${(x+w).toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${ink}" stroke-width="2" opacity="${(0.5+r()*0.4).toFixed(2)}"/>`;}return s;},
-  flames:(r,W,H,ink)=>{let s="";for(let i=0;i<20;i++){s+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(H-r()*H*0.7).toFixed(1)}" r="${(2+r()*5).toFixed(1)}" fill="${ink}" opacity="${(0.3+r()*0.5).toFixed(2)}"/>`;}return s;},
-  arcs:(r,W,H,ink)=>{const cx=W*0.3,cy=H*0.62;let s="";for(let i=1;i<=5;i++){const rr=i*15;s+=`<path d="M ${cx} ${(cy-rr).toFixed(1)} A ${rr} ${rr} 0 0 1 ${(cx+rr).toFixed(1)} ${cy}" fill="none" stroke="${ink}" stroke-width="2" opacity="${(0.62-i*0.08).toFixed(2)}"/>`;}return s;},
-  whirl:(r,W,H,ink)=>{const cx=W/2,cy=H/2;let d=`M ${cx} ${cy}`;for(let a=0;a<Math.PI*6;a+=0.28){const rr=a*4;d+=` L ${(cx+Math.cos(a)*rr).toFixed(1)} ${(cy+Math.sin(a)*rr).toFixed(1)}`;}return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="2" opacity="0.55"/>`;},
-  shards:(r,W,H,ink)=>{let s="";for(let i=0;i<8;i++){const x=r()*W,y=r()*H;s+=`<polygon points="${x.toFixed(0)},${y.toFixed(0)} ${(x+10+r()*22).toFixed(0)},${(y+5).toFixed(0)} ${(x+5).toFixed(0)},${(y+20+r()*22).toFixed(0)}" fill="${ink}" opacity="${(0.3+r()*0.4).toFixed(2)}"/>`;}return s;},
-  hearts:(r,W,H,ink)=>{let s="";const n=2+Math.floor(r()*3);for(let i=0;i<n;i++){const x=30+r()*(W-60),y=24+r()*(H-48),k=(0.6+r()*0.8).toFixed(2);s+=`<path transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k})" d="M0 6 C -10 -6 -22 4 0 20 C 22 4 10 -6 0 6 Z" fill="${ink}" opacity="0.5"/>`;}return s;},
-  path:(r,W,H,ink)=>{let d=`M ${W*0.5} ${H}`,x=W*0.5;for(let y=H;y>0;y-=20){x+=(r()-0.5)*40;d+=` L ${x.toFixed(1)} ${y.toFixed(1)}`;}return `<line x1="0" y1="${(H*0.34).toFixed(1)}" x2="${W}" y2="${(H*0.34).toFixed(1)}" stroke="${ink}" stroke-width="1" opacity="0.3"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="2.5" opacity="0.55" stroke-dasharray="2 7"/>`;},
-  skyline:(r,W,H,ink)=>{let s="",x=0;while(x<W){const w=14+r()*22,h=28+r()*92;s+=`<rect x="${x.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(w-3).toFixed(1)}" height="${h.toFixed(1)}" fill="${ink}" opacity="0.42"/>`;x+=w;}return s;},
-  textbars:(r,W,H,ink)=>{let s="";for(let i=0;i<7;i++){const y=22+i*20,w=W*(0.35+r()*0.55);s+=`<rect x="28" y="${y}" width="${w.toFixed(1)}" height="4" rx="2" fill="${ink}" opacity="0.4"/>`;}return s;},
-  cup:(r,W,H,ink)=>{const cx=W/2,cy=H*0.58;let s=`<rect x="${(cx-26).toFixed(1)}" y="${cy}" width="52" height="34" rx="6" fill="${ink}" opacity="0.55"/><path d="M ${(cx+26).toFixed(1)} ${(cy+6).toFixed(1)} q 14 4 0 22" fill="none" stroke="${ink}" stroke-width="3" opacity="0.55"/>`;for(let i=0;i<3;i++){s+=`<path d="M ${(cx-12+i*12).toFixed(1)} ${(cy-6).toFixed(1)} q 6 -8 0 -16" fill="none" stroke="${ink}" stroke-width="2" opacity="0.4"/>`;}return s;},
-  rings:(r,W,H,ink)=>{const cx=W*(0.4+r()*0.2),cy=H*(0.4+r()*0.2);let s="";for(let i=1;i<=5;i++){s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${i*14}" fill="none" stroke="${ink}" stroke-width="1.6" opacity="${(0.5-i*0.06).toFixed(2)}"/>`;}return s;},
-};
-function coverSVG(p){
-  const t=THEMES[p.theme]||THEMES.abstract;
-  const seed=hash((p.title||"")+(p.date||""));
-  const rng=mulberry32(seed||1);
-  const id="g"+seed.toString(36);
-  const W=320,H=180;
-  const motif=(MOTIF[t.motif]||MOTIF.rings)(rng,W,H,t.ink);
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.pal[0]}"/><stop offset="1" stop-color="${t.pal[1]}"/></linearGradient>
-    <radialGradient id="${id}v" cx="50%" cy="28%" r="85%"><stop offset="0" stop-color="rgba(255,255,255,.10)"/><stop offset="1" stop-color="rgba(0,0,0,.30)"/></radialGradient></defs>
-    <rect width="${W}" height="${H}" fill="url(#${id})"/>${motif}<rect width="${W}" height="${H}" fill="url(#${id}v)"/></svg>`;
-}
-/* Covers are generated locally. An explicit p.img may still be supplied for a specific piece. */
-function coverMarkup(p){
-  const art=`<div class="cover__art">${coverSVG(p)}</div>`;
-  if(!p.img) return art;
-  return art+`<img class="cover__photo" loading="lazy" decoding="async" alt="" src="${escAttr(p.img)}" onerror="this.remove()">`;
-}
-
-/* ============================================================ normalise */
-function normalize(raw){
-  const p = {...raw};
-  if(p.url) p.url=String(p.url).replace(/^http:\/\//i,"https://");
-  p.year = yearOf(p.date);
-  if(p.type === "haiku"){
-    p.words = p.words || [];
-    p.lines = p.lines || [];
-    p.displayTitle = p.words.join(" / ");
-    p.text = p.lines.join("\n");
-  } else {
-    p.displayTitle = p.title || "untitled";
-    p.text = p.body || "";
-  }
-  p.theme = pickTheme(((p.displayTitle||"")+" "+(p.text||"")+" "+(p.labels||[]).join(" ")).toLowerCase());
-  p.search = fold((p.displayTitle||"")+"\n"+(p.text||"")+"\n"+(p.labels||[]).join(" "));
-  return p;
-}
-
-/* ============================================================ feed parse */
-function htmlToText(html){
-  const d=document.createElement("div");
-  d.innerHTML=String(html).replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|li|h[1-6])>/gi,"\n");
-  return (d.textContent||"").replace(/\u00a0/g," ");
-}
-const isHaikuTitle = t => (String(t).match(/\//g)||[]).length>=2;
-function haikuWordsFromTitle(t){
-  let parts=String(t).split("/").map(s=>s.trim()).filter(Boolean);
-  if(parts.length){const last=parts[parts.length-1];if(/^[A-Za-z]{3,9}\.?\s*\d{1,2}$/.test(last)||/^\d{1,2}[/.\-]\d/.test(last))parts.pop();}
-  return parts;
-}
-function parseEntry(e){
-  const rawTitle=((e.title&&e.title.$t)||"").trim();
-  const date=((e.published&&e.published.$t)||"").slice(0,10);
-  const linkObj=((e.link||[]).find(l=>l.rel==="alternate"))||{};
-  const url=linkObj.href||"";
-  const labels=(e.category||[]).map(c=>c.term);
-  const text=htmlToText((e.content&&e.content.$t)||(e.summary&&e.summary.$t)||"");
-  const pairs=[...text.matchAll(/#([A-Za-z]\w+)\s*\(([^)]+)\)/g)].map(m=>({src:"#"+m[1],word:m[2].trim()}));
-  const haiku = /#haiku|#thaiku|#senryu|#micropoetry|#tpoem/i.test(text) || isHaikuTitle(rawTitle);
-  let lines=text.split("\n").map(s=>s.trim()).filter(Boolean)
-    .filter(l=>!/^#/.test(l))
-    .filter(l=>!/^https?:\/\//i.test(l))
-    .filter(l=>!/^[\w.-]*(wordpress|blogspot)\.com\/?$/i.test(l))
-    .filter(l=>!/^posted by/i.test(l))
-    .filter(l=>!/^\s*[‹›«»]\s*$/.test(l));
-  const norm=s=>s.replace(/\s+/g," ").replace(/[*_]/g,"").trim().toLowerCase();
-  if(lines.length && rawTitle && norm(lines[0])===norm(rawTitle)) lines.shift();
-
-  if(haiku){
-    const words = pairs.length ? pairs.map(p=>p.word) : haikuWordsFromTitle(rawTitle);
-    return {url,date,type:"haiku",words,sources:pairs.map(p=>p.src),lines,labels};
-  }
-  let title=rawTitle;
-  if(!title && lines.length){ title=lines[0]; lines=lines.slice(1); }
-  const body=lines.join("\n");
-  const descriptor=fold(rawTitle+" "+labels.join(" ")+" "+text);
-  const type = /\bghazal\b|transliterated urdu/.test(descriptor) ? "ghazal" : (body.length>240 ? "prose" : "verse");
-  return {url,date,type,title:title||"untitled",body,labels};
-}
-
-/* ============================================================ state */
-const state = { all:[], view:[], query:"", order:"new", form:"all", year:"all", shown:BATCH, live:false };
-const fallbackNormalized=FALLBACK.map(normalize);
-function dedupePosts(posts){const m=new Map();for(const p of posts){const key=p.url||`${p.date}|${p.displayTitle}`;if(key&&!m.has(key))m.set(key,p);}return [...m.values()];}
-
-/* ============================================================ feed loading (JSONP — works cross-origin) */
-function jsonp(url,timeout=14000){
-  return new Promise((resolve,reject)=>{
-    const cb="bk_"+Date.now()+"_"+Math.floor(Math.random()*1e6);
-    const s=document.createElement("script");
-    let done=false;
-    window[cb]=d=>{done=true;cleanup();resolve(d);};
-    function cleanup(){try{delete window[cb];}catch(e){window[cb]=undefined;}s.remove();clearTimeout(tm);}
-    const tm=setTimeout(()=>{if(!done){cleanup();reject(new Error("timeout"));}},timeout);
-    s.onerror=()=>{cleanup();reject(new Error("script error"));};
-    s.src=url+(url.indexOf("?")>=0?"&":"?")+"callback="+cb;
-    document.body.appendChild(s);
-  });
-}
-async function loadArchive(){
-  const base=`https://${BLOG}/feeds/posts/default?alt=json-in-script&max-results=${PAGE}`;
-  let start=1,total=Infinity,guard=0;
-  const collected=new Map();
-  setStatus("Gathering live archive…","loading");
-  try{
-    while(start<=total && guard<45){
-      const data=await jsonp(`${base}&start-index=${start}`);
-      const f=data&&data.feed;
-      if(!f) throw new Error("Invalid feed response");
-      total=parseInt(f.openSearch$totalResults&&f.openSearch$totalResults.$t,10)||0;
-      const entries=f.entry||[];
-      if(!entries.length) break;
-      for(const e of entries){const p=normalize(parseEntry(e));if(p.url)collected.set(p.url,p);}
-      state.all=dedupePosts([...collected.values(),...fallbackNormalized]);
-      buildFilters();buildYears();render();
-      setStatus(`Gathering ${Math.min(collected.size,total||collected.size)}${total?` of ${total}`:""}…`,"loading");
-      start+=PAGE;guard++;
+/* ---------- Turning a blog post into clean lines ----------
+   Only text, italics, bold, links and pictures survive, so nothing in a post can run as code. */
+const BLOCK=/^(P|DIV|LI|UL|OL|BLOCKQUOTE|H[1-6]|TR|TABLE|PRE|HR|SECTION|ARTICLE|CENTER)$/;
+const safeUrl=u=>{try{const x=new URL(u,BLOG);return /^https?:$/.test(x.protocol)?x.href:''}catch{return ''}};
+function toLines(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('.blogger-post-footer,script,style,noscript,form,object').forEach(e=>e.remove());
+  const breaks=doc.querySelectorAll('br,p,div,li').length;
+  const loose=(doc.body.textContent.trim().match(/\S[ \t]*\r?\n/g)||[]).length;
+  const keep=loose>breaks;               /* some posts use bare line breaks and no tags at all */
+  const walk=(n,pre)=>{let out='';for(const c of n.childNodes){
+    if(c.nodeType===3){const s=c.data.replace(/\r\n?/g,'\n');out+=esc(pre?s:s.replace(/[ \t\n]+/g,' '));continue}
+    if(c.nodeType!==1)continue;
+    const g=c.tagName;
+    if(g==='BR'){out+='\n';continue}
+    if(g==='IMG'){const u=safeUrl(c.getAttribute('src')||'').replace(/^http:/,'https:');if(u&&c.getAttribute('width')!=='1')out+=`\n<img loading="lazy" alt="${esc(c.getAttribute('alt')||'')}" src="${esc(u)}">\n`;continue}
+    if(g==='IFRAME'||g==='EMBED'){const u=safeUrl(c.getAttribute('src')||'');if(u)out+=`\n<a target="_blank" rel="noopener" href="${esc(u)}">Video</a>\n`;continue}
+    let s=walk(c,pre||g==='PRE');
+    const st=c.getAttribute('style')||'';
+    if(s.trim()){
+      if(g==='A'){const u=safeUrl(c.getAttribute('href')||'');if(c.hasAttribute('href')&&u)s=`<a target="_blank" rel="noopener" href="${esc(u)}">${s}</a>`}
+      else if(g==='I'||g==='EM'||/font-style:\s*italic/i.test(st))s=`<i>${s}</i>`;
+      else if(g==='B'||g==='STRONG'||/font-weight:\s*(bold|[6-9]00)/i.test(st))s=`<b>${s}</b>`;
     }
-    if(collected.size){state.all=[...collected.values()];state.live=true;}
-    state.all=dedupePosts(state.all);
-    setStatus(state.live?"Live archive":"Embedded selection",state.live?"ready":"notice");
-    $("#sourceNote").innerHTML=state.live
-      ? `<strong>Live archive connected.</strong> ${state.all.length} pieces were gathered from the original blog.`
-      : `The embedded selection is being shown.`;
-    buildFilters();buildYears();render();
-  }catch(err){
-    state.all=dedupePosts(state.all.length?state.all:fallbackNormalized);
-    const partial=collected.size>0;
-    setStatus(partial?"Partial live archive":"Embedded selection","notice");
-    $("#sourceNote").innerHTML=partial
-      ? `<strong>Part of the live archive loaded.</strong> ${collected.size} pieces were gathered before the connection stopped; the embedded selection remains available.`
-      : `<strong>Live archive unavailable.</strong> The embedded selection remains available, and every card links to the original blog.`;
-    buildFilters();buildYears();render();
-  }finally{$("#grid").setAttribute("aria-busy","false");}
+    if(g==='LI')s='• '+s.trimStart();
+    if(BLOCK.test(g))s=(/^(P|BLOCKQUOTE|H[1-6])$/.test(g)?'\n\n':'\n')+s+(/^(P|BLOCKQUOTE|H[1-6])$/.test(g)?'\n\n':'\n');
+    out+=s}
+    return out};
+  return walk(doc.body,keep).replace(/[ \t]*\n[ \t]*/g,'\n').split('\n');
 }
-function setStatus(t,kind="loading"){
-  const el=$("#status");
-  el.textContent=t;
-  el.className="status"+(t?` is-${kind}`:"");
+const ROMAN=new Set('hai hay hain haiN kay ka ko kou mein maiN nahin nahiN nahi tum hum aur yeh woh dil kya kuch meri mera meray teri tera teray ik aik phir jou magar lekin kahan yahan kaheeN hoti hota raha rahi rahay gaya gayi apnay apni apna koi bhi tou kaisay sab zindagi muhabbat ishq khuda sukoon raat khwaab'.toLowerCase().split(' '));
+const MONTH='jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december';
+const only=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function toRecord(e){
+  const id=(e.id.$t.match(/post-(\d+)/)||[])[1]||e.id.$t;
+  const alt=(e.link||[]).find(l=>l.rel==='alternate');
+  const raw=((e.title&&e.title.$t)||'').trim();
+  let title=raw.replace(new RegExp(`\\s*/\\s*(${MONTH})\\.?\\s*\\d{1,2}\\s*$`,'i'),'').trim();
+  const prompts=[];let haiku=false;
+  let rows=toLines((e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'').map(h=>({h,p:plain(h).replace(/\u00a0/g,' ').trim()}));
+  const first=rows.findIndex(r=>r.p);
+  if(first>=0&&raw&&only(rows[first].p)===only(raw)&&rows.filter(r=>r.p).length>1)rows.splice(first,1);
+  rows=rows.filter(r=>{
+    if(/^(https?:\/\/)?(www\.)?(baithuk\.wordpress|baithak\.blogspot)\.com\/?$/i.test(r.p))return false;
+    if(/^#[\p{L}\p{N}_]+/u.test(r.p)&&!r.p.replace(/#[\p{L}\p{N}_]+/gu,'').replace(/\([^)]*\)/g,'').replace(/[\s,.;:|/]/g,'')){
+      for(const m of r.p.matchAll(/#[\p{L}\p{N}_]+\s*\(([^)]+)\)/gu))prompts.push(m[1].trim());
+      if(/#(\w*ku(challenge|feels)?|senryu|micropoetry|bravewrite|tpoem)\b/i.test(r.p))haiku=true;
+      return false}
+    return true});
+  if(!prompts.length&&/\S \/ \S/.test(title)){const w=title.split(/\s+\/\s+/);if(w.length<=5&&w.every(x=>x.length<26))prompts.push(...w)}
+  const h=rows.map(r=>r.h).join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
+  const x=rows.map(r=>r.p).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(!title)title=(x.split('\n').find(Boolean)||'').slice(0,60);
+  return{i:id,t:title,u:safeUrl((alt&&alt.href)||BLOG),d:e.published.$t.slice(0,10),s:e.published.$t,h,x,p:[...new Set(prompts)],k:kindOf(rows,x,haiku)};
 }
-
-/* ============================================================ filters */
-const filtersEl=$("#filters");
-function buildFilters(){
-  const counts={all:state.all.length};
-  state.all.forEach(p=>counts[p.type]=(counts[p.type]||0)+1);
-  const order=["all",...Object.keys(FORM_LABEL).filter(t=>counts[t])];
-  filtersEl.innerHTML=order.map(t=>{
-    const label=t==="all"?"All":FORM_LABEL[t];
-    return `<button class="chip" data-form="${t}" aria-pressed="${t===state.form}">${label}<span class="n">${counts[t]||0}</span></button>`;
-  }).join("");
-  filtersEl.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>setForm(b.dataset.form)));
-}
-function setForm(f){ state.form=f; state.shown=BATCH;
-  filtersEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.form===f)); render(); }
-const yearFilter=$("#yearFilter");
-function buildYears(){
-  const years=[...new Set(state.all.map(p=>p.year).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
-  const current=state.year;
-  yearFilter.innerHTML=`<option value="all">All years</option>`+years.map(y=>`<option value="${escAttr(y)}">${esc(y)}</option>`).join("");
-  state.year=years.includes(current)?current:"all";
-  yearFilter.value=state.year;
-}
-function setYear(y){state.year=y;state.shown=BATCH;render();}
-
-/* ============================================================ rendering */
-const grid=$("#grid");
-function computeView(){
-  const q=fold(state.query.trim());
-  const tokens=q.split(/\s+/).filter(Boolean);
-  let list=state.all.filter(p=>{
-    if(state.form!=="all" && p.type!==state.form) return false;
-    if(state.year!=="all" && p.year!==state.year) return false;
-    if(!tokens.length) return true;
-    return tokens.every(token=>p.search.includes(token));
-  });
-  list.sort((a,b)=> state.order==="new" ? dateObj(b.date)-dateObj(a.date) : dateObj(a.date)-dateObj(b.date));
-  state.view=list;
-}
-function cardHTML(p,q,id){
-  const body = p.type==="haiku"
-    ? `<h3 class="visually-hidden" id="${id}">${highlight(p.displayTitle||"Untitled haiku",q)}</h3><div class="threads">${(p.words||[]).map(w=>`<span class="thread">${highlight(w,q)}</span>`).join("")}</div>
-       <p class="haiku">${(p.lines||[]).map(l=>highlight(l,q)).join("\n")}</p>`
-    : `<h3 class="post__title" id="${id}">${highlight(p.displayTitle,q)}</h3>
-       <p class="excerpt">${highlight(excerpt(p),q)}</p>`;
-  return `<div class="cover">${coverMarkup(p)}<span class="badge">${FORM_LABEL[p.type]||p.type}</span><span class="badge badge--year">${p.year}</span></div>
-    <div class="post__body">${body}
-      <div class="post__meta"><span>${p.date?fmtShort.format(dateObj(p.date)):""}</span>
-        <span class="post__read">Read <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
-      </div></div>`;
-}
-function excerpt(p){const ls=(p.body||"").split("\n").filter(l=>l.trim()!=="");const t=ls.slice(0,4).join("\n");return ls.length>4?t+"\n…":t;}
-let renderedKey="\u0000", renderedCount=0;
-function render(append=false){
-  computeView();
-  const q=state.query.trim();
-  const key=state.form+"|"+state.year+"|"+state.order+"|"+q;
-  const target=Math.min(state.shown,state.view.length);
-  const canAppend=append&&key===renderedKey&&renderedCount<target&&!grid.querySelector(".empty");
-  if(!canAppend){grid.innerHTML="";renderedCount=0;}
-
-  if(state.view.length===0){
-    const filters=[];
-    if(q)filters.push(`search “${esc(q)}”`);
-    if(state.form!=="all")filters.push(FORM_LABEL[state.form]);
-    if(state.year!=="all")filters.push(state.year);
-    grid.innerHTML=`<div class="empty"><p>Nothing in the room matches ${filters.length?`<b>${filters.join(" · ")}</b>`:"the current filters"}.</p><button id="emptyReset" type="button">Clear filters</button></div>`;
-    $("#emptyReset").addEventListener("click",resetAll);
-    renderedKey=key;updateCount();$("#loadMore").hidden=true;return;
+/* Poem or prose: poems are mostly short lines. Prose that holds a run of verse counts as a poem, so none are lost. */
+function kindOf(rows,x,haiku){
+  const L=rows.filter(r=>r.p);
+  if(!L.length)return'prose';
+  const linky=r=>/^(https?:|www\.)/i.test(r.p)||/^\s*(<[ib]>)*<a [^>]*>[^<]*<\/a>(<\/[ib]>)*\W*$/.test(r.h);
+  const short=(r,n)=>r.p.length<=n&&!linky(r)&&!/^[•\-*\d]+[.)]?\s/.test(r.p);
+  let poem=haiku;
+  if(!poem&&L.filter(linky).length<L.length/2){
+    const share=L.filter(r=>short(r,72)).length/L.length;
+    if(L.length>=2&&share>=.7)poem=true;
+    else if(L.length===1&&L[0].p.length<60&&!/<img/.test(L[0].h))poem=true;
+    else{let run=0;for(const r of L){run=short(r,52)?run+1:0;if(run>=5){poem=true;break}}}
   }
-  for(let i=canAppend?renderedCount:0;i<target;i++){
-    const p=state.view[i];
-    const card=document.createElement("article");
-    const titleId=`post-title-${hash((p.url||"")+i).toString(36)}`;
-    const label=`Read ${p.displayTitle||FORM_LABEL[p.type]||"piece"}${p.date?`, ${fmtLong.format(dateObj(p.date))}`:""}`;
-    card.className="post anim";
-    card.style.animationDelay=Math.min((i-(canAppend?renderedCount:0))%BATCH*18,240)+"ms";
-    card.innerHTML=`<button class="post__hit" type="button" aria-label="${escAttr(label)}"></button>`+cardHTML(p,q,titleId);
-    card.querySelector(".post__hit").addEventListener("click",()=>openReader(p.url));
-    grid.appendChild(card);
-  }
-  renderedCount=target;renderedKey=key;
-  const more=$("#loadMore");
-  more.hidden=state.shown>=state.view.length;
-  more.textContent=`Show ${Math.min(BATCH,state.view.length-state.shown)} more`;
-  updateCount();
-}
-function updateCount(){
-  const n=state.view.length, total=state.all.length;
-  const years=state.all.map(p=>+p.year).filter(Boolean);
-  const span=years.length?`${Math.min(...years)}–${Math.max(...years)}`:"";
-  const filtered=state.query.trim()||state.form!=="all"||state.year!=="all";
-  $("#count").innerHTML = filtered ? `<b>${n}</b> of ${total}` : `<b>${total}</b> pieces${span?` &middot; ${span}`:""}`;
-  $("#colophonCount").textContent = total?`${total} pieces${span?", "+span:""}.`:"";
+  if(!poem)return'prose';
+  const letters=x.replace(/[^\p{L}]/gu,''),ar=(letters.match(new RegExp(AR.source,'g'))||[]).length;
+  const words=x.toLowerCase().match(/[a-z']+/g)||[],ro=words.filter(w=>ROMAN.has(w)).length;
+  if(ar>letters.length*.2||(ro>=3&&ro/words.length>.07))return'urdu';
+  return L.length<=7?'short':'verse';
 }
 
-/* ============================================================ reader */
-const reader=$("#reader");
-let readerPos=-1, lastFocused=null;
-function openReader(url){
-  readerPos=state.view.findIndex(p=>p.url===url);
-  if(readerPos<0) return;
-  lastFocused=document.activeElement;
-  fillReader();
-  reader.classList.add("is-open");reader.setAttribute("aria-hidden","false");
-  $("#pageShell").inert=true;
-  document.body.style.overflow="hidden";$(".reader__close").focus();
+/* ---------- Keeping a copy on this device, so later visits open at once ---------- */
+const db={open(){return this.p||=new Promise((ok,no)=>{const r=indexedDB.open(STORE,VER);r.onupgradeneeded=()=>{const d=r.result;for(const n of[...d.objectStoreNames])d.deleteObjectStore(n);d.createObjectStore('posts',{keyPath:'i'});d.createObjectStore('meta')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  async run(store,mode,f){try{const d=await this.open();return await new Promise((ok,no)=>{const x=d.transaction(store,mode),q=f(x.objectStore(store));x.oncomplete=()=>ok(q&&q.result);x.onerror=x.onabort=()=>no(x.error)})}catch{return undefined}},
+  all(){return this.run('posts','readonly',s=>s.getAll())},
+  put(rs){return this.run('posts','readwrite',s=>{for(const r of rs)s.put({i:r.i,t:r.t,u:r.u,d:r.d,s:r.s,h:r.h,x:r.x,p:r.p,k:r.k})})},
+  drop(ids){return this.run('posts','readwrite',s=>{for(const i of ids)s.delete(i)})},
+  meta(k,v){return v===undefined?this.run('meta','readonly',s=>s.get(k)):this.run('meta','readwrite',s=>{s.put(v,k)})}};
+
+/* ---------- Reading the blog's own feed ---------- */
+let cbN=0;
+function ask(start,n,extra=''){return new Promise((ok,no)=>{
+  const name='baithakFeed'+(++cbN),s=document.createElement('script');
+  const done=()=>{clearTimeout(timer);s.remove();window[name]=()=>{}};
+  const timer=setTimeout(()=>{done();no(Error('slow'))},45000);
+  window[name]=d=>{done();ok({total:+d.feed.openSearch$totalResults.$t,posts:d.feed.entry||[]})};
+  s.onerror=()=>{done();no(Error('blocked'))};
+  s.src=`${BLOG}/feeds/posts/default?alt=json-in-script&callback=${name}&start-index=${start}&max-results=${n}${extra}`;
+  document.head.append(s)})}
+async function askAgain(start,n,tries=3){for(let a=1;;a++){try{return await ask(start,n)}catch(e){if(a>=tries)throw e;await new Promise(r=>setTimeout(r,700*a*a));}}}
+
+const recs=new Map();
+/* ---------- A picture for every poem ----------
+   Each picture is drawn from the poem's own words. Words such as moon, river or lamp choose what appears.
+   The rosette is the shape of the poem itself: one ring for each line, one petal for each word. */
+const SUBJ={
+moon:['Moon','چاند','moon moonlight moonlit fullmoon crescent lunar chaand chand mahtab','چاند چاندنی ماہتاب'],
+sun:['Sun','سورج','sun sunlight sunrise sunset dawn sunshine morning daylight solstice suraj aftab subah sahar','سورج آفتاب صبح سحر دھوپ'],
+stars:['Stars','ستارے','star stars starlight constellation galaxy andromeda cosmos universe sitara sitaray taray tare','ستارہ ستارے تارے کہکشاں'],
+bird:['Birds','پرندے','bird birds sparrow crow dove doves swallow nightingale parrot robin geese goose owl hawk eagle wings wing feather feathers nest bulbul parinda parinday kabootar','پرندہ پرندے بلبل کبوتر پر'],
+rain:['Rain','بارش','rain rains raindrop raindrops rainy monsoon drizzle downpour deluge storm thunder puddle umbrella barish barsaat sawan','بارش برسات ساون'],
+snow:['Snow','برف','snow snows snowflake snowflakes snowy winter frost frosty ice icy blizzard frozen baraf barf','برف سردی'],
+cloud:['Clouds','بادل','cloud clouds cloudy fog foggy mist misty haze badal','بادل دھند'],
+wind:['Wind','ہوا','wind winds windy breeze gust gale hawa sabaa','ہوا صبا آندھی'],
+sea:['Sea','سمندر','sea seas ocean oceans wave waves tide tides beach shore coast coastal island lighthouse samundar samandar saahil lehrain mauj','سمندر ساحل لہریں موج دریا'],
+river:['Rivers','ندی','river rivers stream streams creek brook lake pond waterfall water waters bridge darya nadi pani','ندی پانی جھیل'],
+mountain:['Mountains','پہاڑ','mountain mountains hill hills peak peaks summit valley cliff alpine pahar','پہاڑ وادی'],
+desert:['Desert','صحرا','desert deserts dune dunes sand sands oasis mirage caravan sehra registan','صحرا ریت کارواں'],
+city:['City','شہر','city cities street streets town bazaar karachi lahore delhi toronto mosque masjid temple minaret church downtown skyline shehar shehr gali','شہر گلی بازار کراچی لاہور مسجد'],
+road:['Roads','راستہ','road roads path paths journey travel traveller traveler wander footsteps footprints walk walking highway trail safar musafir raah raasta rasta','راستہ سفر مسافر راہ'],
+tree:['Trees','درخت','tree trees maple oak pine cedar forest woods branch branches evergreen willow banyan cypress orchard sapling roots darakht','درخت پیڑ جنگل شاخ'],
+leaf:['Autumn leaves','پتے','leaf leaves autumn foliage october patta pattay khizaan','پتا پتے خزاں'],
+flower:['Flowers','پھول','flower flowers rose roses blossom blossoms petal petals lotus jasmine tulip lily dahlia zinnia peony bloom blooms garden gardens spring meadow bouquet daisy sunflower phool gulab gul bahar chaman','پھول گلاب گل بہار چمن باغ'],
+lamp:['Lamps','چراغ','lamp lamps candle candles lantern lanterns diya diwali flicker glow chiragh charagh diye shama','چراغ شمع دیا دیے'],
+fire:['Fire','آگ','fire fires flame flames ember embers fireplace bonfire hearth burning ash ashes aag shola raakh','آگ شعلہ راکھ'],
+boat:['Boats','کشتی','boat boats ship ships sail sails sailing sailor ferry harbour harbor anchor canoe raft fishing kashti','کشتی ناؤ جہاز'],
+house:['Home','گھر','home homes house houses roof room family village cottage haveli courtyard mother father grandmother neighbour ghar makaan maaN abba amma','گھر مکان ماں آنگن'],
+door:['Doors and windows','دروازہ','door doors window windows gate threshold knock knocking keyhole key lock unlock curtain curtains darwaza khirki khidki dar','دروازہ کھڑکی در دستک'],
+cup:['Tea','چائے','tea coffee cup cups chai mug kettle samovar brew sip saucer qahwa','چائے پیالی قہوہ'],
+book:['Words and books','کتاب','book books word words poem poems poet poets poetry verse ode pen ink page pages write writes writing written writer letter letters scribe library story stories lexicographer haiku ghazal kitaab kitab qalam lafz alfaaz shair nazm','کتاب قلم لفظ الفاظ شاعر نظم غزل کہانی'],
+music:['Music','موسیقی','music song songs sing singing melody tune sitar guitar piano violin drum drums tabla flute raga rhythm note notes timbre cadence lullaby symphony geet raag naghma saaz','گیت نغمہ راگ ساز سر'],
+clock:['Time','وقت','time clock hour hours minute minutes moment moments yesterday tomorrow forever eternity ephemeral memory memories waqt lamha lamhay lamhe yaad yaadaiN yaadein','وقت لمحہ لمحے یاد یادیں'],
+thread:['Thread and cloth','دھاگا','thread threads weave weaving woven wool yarn knit stitch sew silk quilt shawl fabric cloth tapestry loom needle rug carpet scarf stocking velvet corduroy dhaga','دھاگا دھاگہ کپڑا چادر ریشم'],
+heart:['Love','محبت','heart hearts love loves lover lovers beloved kiss embrace hug hugs romance valentine dil muhabbat mohabbat ishq pyar pyaar','دل محبت عشق پیار'],
+fish:['Fish','مچھلی','fish fishes salmon trout koi whale dolphin machli','مچھلی'],
+cat:['Cats','بلی','cat cats kitten kittens feline paw paws purr meow billi','بلی'],
+fruit:['Fruit and harvest','پھل','fruit fruits apple apples mango mangoes pomegranate orange oranges berry berries grapes harvest feast bread honey nectar sugar anaar','پھل آم انار'],
+kite:['Kites','پتنگ','kite kites patang','پتنگ'],
+gift:['Gifts','تحفہ','gift gifts present presents ribbon wrap wrapped wrapping birthday celebrate celebration festive festoon christmas santa offering tohfa','تحفہ سالگرہ']};
+const WORDMAP=new Map();for(const k in SUBJ){for(const w of(SUBJ[k][2]+' '+SUBJ[k][3]).split(' '))WORDMAP.set(norm(w),k)}
+function subjects(r){const m=new Map();for(const w of norm(r.t+' '+r.x).match(/[\p{L}']+/gu)||[]){const k=WORDMAP.get(w);if(k&&!m.has(k))m.set(k,w)}return m}
+const seedOf=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const dice=a=>()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+/* sky top, sky low, disc, far, mid, near, dark line, accent, second accent, pale */
+const LIGHT={
+night:['#131c45','#3a3b7c','#f6e7bd','#2a2f66','#1d3d5c','#132a3d','#0b1328','#e8b04a','#d5607a','#fbf1d6'],
+dawn:['#f0a58f','#fbdcae','#c8324a','#c98397','#8b6a93','#4c4a74','#33244a','#c8324a','#f3b63f','#fff3dc'],
+day:['#69b9bd','#cfe9da','#e9a62d','#7fb7a0','#3f8f7a','#22635c','#123c40','#d8443f','#f2b632','#fff6e0'],
+dusk:['#7d1c3f','#ef8a4c','#fbd27a','#a53a55','#6c2148','#42143a','#270a24','#f3b63f','#2f8c99','#fdeccb'],
+monsoon:['#2e5562','#8fb2ac','#e6dfc0','#4f7f80','#2f6460','#1d4645','#0f2a2e','#e3a83c','#c9506a','#f1f1dc'],
+winter:['#8fb0ca','#e8edf0','#c8324a','#b5c8d8','#f2f5f5','#ffffff','#2c3e5b','#b8263f','#d79a2e','#ffffff'],
+spring:['#f3c9c9','#f8ecd2','#d8443f','#a9c79b','#6da06f','#3f7a58','#1f4a3c','#c2305a','#e9a62d','#fff8ea'],
+lapis:['#1c4a86','#5fa3bd','#f4d27a','#2f6f9e','#1f5478','#163b57','#0c2338','#e3a83c','#d9574f','#fbf1d6']};
+const TAU=Math.PI*2;
+function paint(cv,r,W=300,H=200){
+  const c=cv.getContext('2d'),q=cv.width/W;c.setTransform(q,0,0,cv.height/H,0,0);c.lineCap=c.lineJoin='round';c.globalAlpha=1;
+  const rnd=dice(seedOf(r.i+r.t)),has=k=>r.m.has(k),pick=a=>a[rnd()*a.length|0],R=(a,b)=>a+rnd()*(b-a);
+  const time=has('snow')?'winter':has('rain')?'monsoon':has('moon')||has('stars')?'night':has('sun')?'dawn':has('lamp')||has('fire')?pick(['night','dusk']):has('leaf')?'dusk':has('flower')?pick(['spring','day']):has('desert')?pick(['dusk','dawn']):has('sea')||has('boat')||has('fish')?pick(['lapis','day','dusk']):pick(Object.keys(LIGHT));
+  const[top,low,disc,far,mid,near,ink,acc,acc2,pale]=LIGHT[time],dark=!/day|spring|winter|dawn/.test(time);
+  const G=(f,d,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.fill(new Path2D(d));c.globalAlpha=1};
+  const S=(f,w,d,a=1)=>{c.globalAlpha=a;c.strokeStyle=f;c.lineWidth=w;c.stroke(new Path2D(d));c.globalAlpha=1};
+  const O=(f,x,y,s,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.arc(x,y,s,0,TAU);c.fill();c.globalAlpha=1};
+  const at=(x,y,s,f,turn=0)=>{c.save();c.translate(x,y);c.rotate(turn);c.scale(s,Math.abs(s));f();c.restore()};
+  const petal=(l,w)=>`M0 0C${w} ${-l*.35} ${w} ${-l*.75} 0 ${-l}C${-w} ${-l*.75} ${-w} ${-l*.35} 0 0Z`;
+  const bloom=(x,y,s,f=acc,g=acc2,n=6)=>at(x,y,s,()=>{for(let i=0;i<n;i++)at(0,0,1,()=>{G(f,petal(9,5));S(pale,.5,'M0 -2V-6',.6)},i/n*TAU);O(g,0,0,2.6);O(ink,0,0,1)});
+  const star=(x,y,s,f=pale)=>at(x,y,s,()=>G(f,'M0 -5L1.2 -1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2 -1.2Z'));
+  /* the poem's own rosette */
+  const lines=r.x.split('\n').map(l=>l.match(/[\p{L}\p{N}'’]+/gu)||[]).filter(l=>l.length).slice(0,8);
+  const rosette=(x,y,rad,cols)=>{const n=Math.max(1,lines.length),core=rad*.16,step=(rad-core)/n;
+    O(cols[0],x,y,rad*1.06);S(cols[1],rad*.018,`M${x-rad*1.13} ${y}a${rad*1.13} ${rad*1.13} 0 1 0 ${rad*2.26} 0a${rad*1.13} ${rad*1.13} 0 1 0 ${-rad*2.26} 0`,.8);
+    for(let j=n-1;j>=0;j--){const w=lines[j]||['o'],m=Math.min(28,w.length),end=core+step*(j+1);
+      for(let i=0;i<m;i++){const l=end*(.8+.2*Math.min(9,w[i].length)/9),wd=Math.min(l*.62,Math.tan(Math.min(1.2,Math.PI/m))*l*.62);
+        at(x,y,1,()=>{G(cols[1+j%3],petal(l,wd));S(cols[4],Math.max(.35,rad*.012),petal(l,wd),.55);S(cols[4],Math.max(.3,rad*.01),`M0 ${-l*.62}V${-l*.86}`,.6)},(i+j*.5)/m*TAU)}}
+    O(cols[4],x,y,core);O(cols[2],x,y,core*.62)};
+  const g=c.createLinearGradient(0,0,0,H*.8);g.addColorStop(0,top);g.addColorStop(1,low);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const GROUND=['sea','desert','mountain','city','river','road'].filter(has),THINGS=['boat','tree','leaf','house','door','lamp','fire','flower','cup','book','music','clock','thread','heart','fish','cat','fruit','gift'].filter(has);
+  const AIR=['moon','sun','stars','bird','rain','snow','cloud','wind','kite'].filter(has);
+
+  if(!GROUND.length&&!THINGS.length&&!AIR.length){                 /* no picture words: the rosette takes the whole page */
+    c.fillStyle=near;c.fillRect(0,0,W,H);const kind=rnd()*3|0,u=pick([25,30]);
+    for(let y=0;y<=H+u;y+=u)for(let x=0;x<=W+u;x+=u){const o=kind===1&&(y/u)%2?u/2:0;at(x+o,y,u/30,()=>{
+      if(kind===0){S(mid,1.6,'M-10 -10H10V10H-10Z');S(mid,1.6,'M0 -14.2L14.2 0L0 14.2L-14.2 0Z');O(far,0,0,2.4)}
+      else if(kind===1){S(mid,1.8,'M0 -15C10 -8 14 -4 15 0C14 4 10 8 0 15C-10 8 -14 4 -15 0C-14 -4 -10 -8 0 -15Z');for(let i=0;i<5;i++)at(0,1,1,()=>G(far,petal(6,2.6)),i/5*TAU)}
+      else{for(let i=0;i<8;i++)at(0,0,1,()=>S(mid,1.4,'M0 -4L3 -9L0 -14L-3 -9Z'),i/8*TAU)}})}
+    for(const[x,y]of[[0,0],[W,0],[0,H],[W,H]]){O(top,x,y,44);O(acc,x,y,40);O(near,x,y,36);for(let i=0;i<16;i++)at(x,y,1,()=>G(i%2?acc:acc2,petal(32,5)),i/16*TAU);O(pale,x,y,8)}
+    rosette(W/2,H/2,78,[top,acc,pale,acc2,ink]);return}
+
+  /* sky */
+  for(let i=0;i<3;i++)G(pale,`M0 ${70+i*24}Q${W*R(.2,.5)} ${50+i*24} ${W*.6} ${68+i*24}T${W} ${60+i*24}V200H0Z`,.07);
+  if(dark||has('stars'))for(let i=0;i<(has('stars')?46:14);i++)star(R(4,W-4),R(4,104),R(.18,has('stars')?.95:.45),i%5?pale:acc);
+  const side=rnd()<.5?-1:1,dx=W/2+side*R(38,78),dy=has('moon')||has('sun')?R(52,62):R(48,58),dr=has('moon')||has('sun')?42:32;
+  O(disc,dx,dy,dr*1.5,.16);O(disc,dx,dy,dr*1.28,.2);
+  rosette(dx,dy,dr,[disc,has('moon')||time==='night'?'#e9cf8c':acc,pale,has('moon')?'#d9b970':acc2,ink]);
+  const cloud=(x,y,s,f=pale,a=.92)=>at(x,y,s,()=>{G(f,'M-34 8C-44 8 -44 -5 -33 -5C-33 -17 -17 -20 -12 -11C-7 -22 12 -21 13 -9C22 -15 33 -7 29 0C40 0 40 8 32 8Z',a);S(ink,.9,'M-27 3C-32 1 -29 -5 -24 -2M-7 -2C-13 -6 -7 -13 -1 -8M18 2C13 0 16 -6 21 -4',.45)});
+  if(has('cloud')||has('rain')||has('snow')){cloud(dx-side*86,34,1.15);cloud(dx+side*6,dy+dr*.72,.95);cloud(dx-side*138,62,.75)}else if(rnd()<.5)cloud(dx-side*96,R(30,52),.7,pale,.75);
+  if(has('wind'))for(let i=0;i<5;i++){const y=26+i*19,x=R(-10,90);S(i%2?pale:acc2,1.6,`M${x} ${y}c40 -12 70 12 ${R(90,130)} 0c14 -5 10 -19 0 -16c-7 2 -5 11 2 9`,.85)}
+
+  /* land and water */
+  const base=138,hill=(y,a,f)=>G(f,`M0 ${y}C${W*.16} ${y-a} ${W*.3} ${y-a*.9} ${W*.46} ${y-2}S${W*.8} ${y-a*1.1} ${W} ${y-a*.3}V200H0Z`);
+  const wet=has('sea')||has('boat')||has('fish');
+  if(has('mountain')){[[40,64,54],[112,88,70],[196,72,62],[266,94,66]].forEach(([x,h,w],i)=>{const f=time==='winter'?(i%2?'#7f98b5':'#9db3ca'):i%2?mid:far;G(f,`M${x-w} 160L${x-w*.35} ${150-h*.62}L${x} ${150-h}L${x+w*.3} ${150-h*.7}L${x+w} 160Z`);G(pale,`M${x-w*.2} ${150-h*.79}L${x} ${150-h}L${x+w*.17} ${150-h*.84}L${x+w*.06} ${150-h*.78}L${x-w*.03} ${150-h*.7}Z`);for(let j=0;j<4;j++)S(ink,.7,`M${x+j*7-6} ${150-h*.6+j*9}l${10} 16`,.3)})}
+  else if(!wet){hill(base-8,34,far)}
+  if(has('city')){let x=-6;while(x<W){const w=R(20,38),h=R(26,58),f=rnd()<.5?mid:far,y=150;
+      if(rnd()<.42){G(f,`M${x} ${y}V${y-h*.6}H${x+w}V${y}Z`);G(f,`M${x+w*.1} ${y-h*.6}C${x-w*.05} ${y-h} ${x+w*.36} ${y-h*1.05} ${x+w*.5} ${y-h*1.38}C${x+w*.64} ${y-h*1.05} ${x+w*1.05} ${y-h} ${x+w*.9} ${y-h*.6}Z`);S(acc,1.2,`M${x+w*.5} ${y-h*1.36}v-7`);const tx=x+w+2;G(f,`M${tx} ${y}V${y-h*1.5}l3 -8l3 8V${y}Z`);x+=8}
+      else{G(f,`M${x} ${y}V${y-h}h${w}V${y}Z`);S(pale,.8,`M${x-1} ${y-h}h${w+2}`,.6)}
+      for(let j=0;j<3;j++)G(rnd()<.6?acc:pale,`M${x+4+j*(w-8)/3} ${y-6}v-6a2.4 3 0 0 1 4.8 0v6Z`,.9);x+=w+1}}
+  if(has('desert')){hill(146,30,acc2);G(far,`M0 160Q90 118 176 158T300 150V200H0Z`);G(acc,`M0 178Q120 138 200 172T300 168V200H0Z`,.92);for(let i=0;i<5;i++)S(ink,.6,`M${12+i*14} ${186-i*4}q50 -16 96 0`,.28)}
+  else if(wet){c.fillStyle=mid;c.fillRect(0,base-10,W,80);for(let y=0;y<6;y++){const yy=base-6+y*12,s=11+y*2;for(let x=-s;x<W+s;x+=s*2){const xx=x+(y%2?s:0);O(y%2?near:mid,xx,yy+s,s);S(pale,.8,`M${xx-s*.94} ${yy+s*.7}A${s} ${s} 0 0 1 ${xx+s*.94} ${yy+s*.7}`,.7);S(pale,.6,`M${xx-s*.5} ${yy+s*.92}A${s*.55} ${s*.55} 0 0 1 ${xx+s*.5} ${yy+s*.92}`,.4)}}}
+  else{hill(base+16,18,mid);G(near,`M0 168Q80 152 160 164T300 158V200H0Z`);
+    if(has('river')){G(time==='winter'?'#9cc3d6':'#5fb0bf','M150 136C176 144 116 152 142 162C176 174 92 182 78 200H214C206 184 232 172 190 160C164 152 190 144 162 136Z');for(let i=0;i<6;i++)S('#ffffff',.9,`M${138+R(-14,14)} ${152+i*8}q7 -4 14 0t14 0`,.75)}
+    if(has('road')){G(time==='winter'?'#d9c9ae':low,'M156 137C146 145 190 150 168 160C142 172 170 184 132 200H196C214 184 186 172 200 160C212 148 158 146 164 137Z');for(let i=0;i<4;i++)S(ink,.8,`M${168-i*2} ${160+i*10}q8 2 14 0`,.3)}
+    if(time!=='winter')for(let i=0;i<(has('flower')?22:11);i++){const x=R(6,294),y=R(170,196);S(ink,.7,`M${x} ${y}q-1 -5 -3 -7M${x} ${y}v-8M${x} ${y}q1 -5 3 -7`,.6);O(i%2?acc:acc2,x,y-9,1.7);if(has('flower')){O(pale,x-3,y-7,1.2);O(i%2?acc2:acc,x+3,y-7,1.4)}}}
+
+  /* things the poem names, up to three */
+  const draw={
+  tree(){const n=rnd()<.4;if(n){for(const[x,s]of[[-14,.86],[12,1.08]])at(x,0,s,()=>{S(ink,4,'M0 0V-14');G(near===pale||time==='winter'?'#3d6b5c':'#1f5a48','M0 -6C-20 -16 -17 -70 0 -104C17 -70 20 -16 0 -6Z');for(let i=0;i<9;i++)S('#7fb08a',1,`M${-9+i%3*7} ${-20-i*8}q4 -5 8 -1`,.75)})}
+    else crown(time==='winter'?['#ffffff','#d7e4ea','#b9ccd8']:['#2f7a5a','#4a9668','#1f5d4b'],time==='winter'?acc:acc2)},
+  leaf(){crown(['#c8452f','#e58a2c','#a02a35'],'#f6c75a');for(let i=0;i<9;i++)at(R(-58,58),R(-46,8),R(.5,.9),()=>{G(i%2?'#e58a2c':'#c8452f',petal(12,5));S(pale,.6,'M0 0V-9',.7)},R(0,6))},
+  flower(){[[-26,-54,.95,-10],[0,-76,1.35,4],[27,-50,1,12]].forEach(([x,y,s,b],i)=>{S(time==='winter'?ink:'#2c6b4c',2,`M${x*.3} 0Q${b} ${y*.5} ${x} ${y}`);at(x*.6,y*.45,1,()=>{G('#4a9668',petal(18,5))},i%2?.9:-.9);bloom(x,y,s*1.35,i===1?acc:acc2,i===1?acc2:acc,i===1?8:6)})},
+  lamp(){O('#ffd76e',0,-34,44,.16);O('#ffd76e',0,-34,30,.22);O('#fff0b8',0,-34,18,.3);G('#b4502f','M-32 -14Q-24 8 0 8Q24 8 34 -16Q14 -9 0 -10Q-16 -9 -32 -14Z');S('#f0c069',1.4,'M-26 -7Q0 3 27 -9');for(let i=-2;i<3;i++)O('#f0c069',i*8,2-Math.abs(i)*1.5,1.4);G('#f08a2c','M0 -12C-13 -24 -4 -38 1 -58C5 -40 14 -26 0 -12Z');G('#ffe9a0','M0 -14C-6 -22 -2 -30 1 -42C3 -31 7 -22 0 -14Z')},
+  fire(){O('#ffb347',0,-26,48,.18);S('#5b3322',7,'M-26 -2L24 -10M-24 -11L26 -1');for(const[x,s,f]of[[-13,.8,'#d9442c'],[13,.86,'#d9442c'],[0,1.25,'#f08a2c'],[0,.75,'#ffe08a']])at(x,-6,s,()=>G(f,'M0 0C-18 -10 -12 -28 -5 -38C-5 -30 0 -30 2 -52C14 -36 18 -10 0 0Z'));for(let i=0;i<7;i++)O('#ffd76e',R(-26,26),R(-88,-56),R(.8,1.8))},
+  boat(){G('#6d2b22','M-46 -14Q0 2 48 -18Q38 10 0 11Q-34 10 -46 -14Z');S(acc2,2,'M-41 -6Q0 8 43 -9');S('#4a2119',2.4,'M0 -4V-78');G(pale,'M3 -76C30 -60 34 -36 34 -18Q18 -12 3 -14Z');G(acc,'M-3 -70C-22 -54 -27 -34 -28 -17Q-14 -12 -3 -14Z');S(acc2,1.2,'M9 -58Q24 -46 27 -26M-9 -52Q-19 -40 -21 -24',.9);G(acc2,'M0 -78l14 4l-14 5Z');S(pale,1,'M-50 15q10 -5 20 0t20 0t20 0t20 0t20 0',.8)},
+  house(){G('#e7d3ae','M-38 0V-46H38V0Z');G(acc,'M-42 -46H42V-52H-42Z');for(const x of[-24,0,24]){G('#e7d3ae',`M${x-9} -52V-60H${x+9}V-52Z`);G(x?acc2:acc,`M${x-10} -60C${x-12} -72 ${x-4} -74 ${x} -82C${x+4} -74 ${x+12} -72 ${x+10} -60Z`);S(ink,1,`M${x} -82v-5`)}G(ink,'M-9 0V-22Q-9 -32 0 -36Q9 -32 9 -22V0Z');G('#ffd76e','M-6 0V-21Q-6 -28 0 -31Q6 -28 6 -21V0Z');for(const x of[-25,25]){G(ink,`M${x-7} -14V-28Q${x-7} -34 ${x} -37Q${x+7} -34 ${x+7} -28V-14Z`);G('#ffd76e',`M${x-4.5} -16V-27Q${x-4.5} -31 ${x} -33.500Q${x+4.500} -31 ${x+4.500} -27V-16Z`)}},
+  door(){G(acc2,'M-36 0V-62Q-36 -78 -22 -80Q-14 -92 0 -98Q14 -92 22 -80Q36 -78 36 -62V0Z');G('#e7d3ae','M-30 0V-60Q-30 -72 -18 -74Q-11 -84 0 -90Q11 -84 18 -74Q30 -72 30 -60V0Z');G('#1f6d73','M-23 0V-56Q-23 -65 -13 -67Q-8 -75 0 -79V0Z');G('#ffd76e','M0 0V-79Q8 -75 13 -67Q23 -65 23 -56V0Z');G('#2f8c99','M0 0V-79L10 -68V6Z');for(let i=0;i<4;i++){O(acc2,-16,-12-i*13,1.6);O(acc2,-7,-12-i*13,1.6)}O(acc2,6,-32,2);for(let i=0;i<7;i++)bloom(-27+i*9,-98+Math.abs(i-3)*8,.42,acc,pale,5)},
+  cup(){for(const x of[-10,2,13])S(pale,2,`M${x} -50c-9 -10 8 -15 0 -26c-5 -8 4 -11 3 -17`,.75);G(acc2,'M-42 0Q0 14 42 0Q30 -6 0 -6Q-30 -6 -42 0Z');G(pale,'M-27 -44H27Q27 -4 8 -3H-8Q-27 -4 -27 -44Z');S(pale,5,'M26 -36Q44 -38 40 -23Q36 -13 21 -14');G('#a4502a','M-27 -44Q0 -36 27 -44Q0 -51 -27 -44Z');S(acc,2,'M-25 -31Q0 -23 25 -31');for(let i=-1;i<2;i++)bloom(i*14,-18+Math.abs(i)*-3,.55,acc,acc2,6)},
+  book(){G('#6d1230','M-52 -4Q-26 -12 0 -2Q26 -12 52 -4V-46Q26 -54 0 -43Q-26 -54 -52 -46Z');G('#fff6e0','M-48 -9Q-24 -16 0 -6V-44Q-24 -54 -48 -46Z');G('#f4e4c1','M48 -9Q24 -16 0 -6V-44Q24 -54 48 -46Z');for(let i=0;i<5;i++){S('#53303a',1.1,`M-42 ${-40+i*6}q16 -5 ${i%2?28:36} 3`,.75);S('#53303a',1.1,`M7 ${-37+i*6}q18 -7 ${i%2?26:34} -3`,.75)}S('#b4742c',3,'M20 -20L52 -76');G('#2b0b17','M20 -20l1 -8l5 3Z');G(acc,'M50 -72Q66 -84 62 -100Q46 -92 46 -76Z')},
+  music(){at(0,0,1,()=>{S('#5a2a1c',7,'M0 -22L0 -106');O('#b4602f',0,-18,21);O('#e2a357',0,-18,16.500);O('#5a2a1c',0,-22,4.500);G('#5a2a1c','M-5 -106H5L8 -120Q0 -127 -8 -120Z');for(let i=0;i<5;i++)S(acc2,1.8,`M-7 ${-98+i*13}H7`);for(const x of[-2,0,2])S(pale,.7,`M${x} -112V-8`,.95);S(acc,2,'M-13 -10Q0 -2 13 -10')},.42);for(let i=0;i<5;i++)at(-44+i*9,-52-i%2*13-i*6,.9,()=>{O(i%2?acc2:pale,0,0,3.6);S(i%2?acc2:pale,1.5,'M3.300 0V-14q6 1 7 7')})},
+  clock(){G('#7b3a22','M-26 0H26V-7H-26ZM-26 -84H26V-91H-26Z');S('#7b3a22',3,'M-21 -6V-85M21 -6V-85');G(pale,'M-16 -83H16C16 -62 4 -52 3 -45C4 -38 16 -28 16 -8H-16C-16 -28 -4 -38 -3 -45C-4 -52 -16 -62 -16 -83Z',.85);G(acc2,'M-12 -70Q0 -66 12 -70C9 -58 3 -52 0 -46C-3 -52 -9 -58 -12 -70ZM-14 -9Q-8 -22 0 -27Q8 -22 14 -9Z');S(acc2,1.3,'M0 -46V-22');for(let i=0;i<4;i++)O(acc,-18+i*12,-87.500,1.6)},
+  thread(){S(acc,2.4,'M-24 -34C-70 -60 -64 -4 -36 -6C-10 -8 -18 12 24 4C62 -4 70 -40 44 -52C28 -58 22 -34 42 -30');for(const[x,f]of[[-8,acc],[18,acc2]]){G('#a8683a',`M${x-13} 0h26v-6h-26ZM${x-13} -50h26v-6h-26Z`);G(f,`M${x-10} -6h20v-44h-20Z`);for(let i=0;i<8;i++)S(pale,.8,`M${x-10} ${-9-i*5}l20 -3`,.55)}S('#eef0ea',2,'M44 -30L62 -6')},
+  heart(){const h='M0 -4C-46 -34 -44 -72 -20 -74C-8 -75 -2 -66 0 -60C2 -66 8 -75 20 -74C44 -72 46 -34 0 -4Z';G(acc2,h);at(0,-6,.86,()=>G(acc,h));at(0,-13,.62,()=>G(pale,h));at(0,-18,.44,()=>G(acc,h));bloom(0,-38,.62,acc2,pale,8);for(const s of[-1,1]){S('#3f8a62',2,`M${s*30} -18Q${s*56} -30 ${s*52} -58`);for(let i=0;i<4;i++)at(s*(44+i*3),-26-i*9,1,()=>G('#3f8a62',petal(11,3.500)),s*(i%2?1.2:.2));bloom(s*52,-62,.7,acc,acc2,6)}},
+  fish(){for(const[s,f,g]of[[1,acc,acc2],[-1,acc2,acc]])at(s*6,-30-s*15,s,()=>{G(f,'M-34 0C-18 -20 14 -18 32 0C14 16 -18 16 -34 0Z');G(g,'M-30 0L-52 -14Q-46 0 -52 14Z');G(g,'M-6 -13Q6 -26 16 -12Z');O(pale,22,-3,3.4);O(ink,23,-3,1.6);for(let i=0;i<8;i++)S(pale,.9,`M${8-i%4*9} ${-6+(i>>2)*7}a4 4 0 0 0 0 7`,.8)})},
+  cat(){G(dark?'#0d1020':'#2b1a24','M-20 0C-24 -30 -14 -42 -11 -50C-16 -58 -15 -70 -14 -78L-5 -70H6L15 -78C17 -68 17 -56 11 -49C22 -36 24 -14 21 0Z');S(dark?'#0d1020':'#2b1a24',6,'M18 -4C44 0 46 -26 33 -30');O('#f2c14e',-5,-62,2.6);O('#f2c14e',6,-62,2.6);O('#111',-5,-62,1);O('#111',6,-62,1);S(acc,3,'M-10 -49Q0 -44 11 -49');O(acc2,0,-44,2.8)},
+  fruit(){for(const[x,y,f]of[[-19,-30,'#b8263f'],[17,-31,'#e58a2c'],[-1,-45,'#c8324a']]){O(f,x,y,15);O('#ffffff',x-5,y-5,3.4,.4);G('#6d1230',`M${x-4} ${y-13}l-2 -7l4 3l2 -5l2 5l4 -3l-2 7Z`)}G('#1f6d73','M-42 -26H42Q36 0 12 0H-12Q-36 0 -42 -26Z');S(pale,1.5,'M-38 -19H38');for(let i=-2;i<3;i++)bloom(i*13,-10,.5,acc2,pale,6);S('#3f8a62',2,'M4 -58Q14 -68 24 -62')},
+  gift(){G(acc,'M-32 0V-38H32V0Z');G(acc,'M-36 -38H36V-50H-36Z');G(ink,'M-32 -38H32V-35H-32Z',.3);G(acc2,'M-6 0V-50H6V0Z');G(acc2,'M0 -50C-30 -48 -34 -76 -16 -74C-6 -72 -2 -58 0 -50C2 -58 6 -72 16 -74C34 -76 30 -48 0 -50Z');O(pale,0,-52,4);for(const x of[-20,20])for(const y of[-24,-10])star(x,y,.9,pale)}};
+  function crown(f,dot){S('#4e2c22',7,'M0 2C-4 -18 5 -26 0 -46');S('#4e2c22',3.4,'M0 -30Q-14 -40 -22 -52M1 -36Q14 -44 22 -56');[[-24,-56,19],[23,-60,20],[-2,-50,17],[-12,-78,20],[13,-82,19],[0,-66,20]].forEach(([x,y,s],i)=>O(f[i%3],x,y,s));for(let i=0;i<34;i++){const a=R(0,TAU),d=R(0,36);const x=Math.cos(a)*d,y=-67+Math.sin(a)*d*.72;if(i%3)S(f[1],1.5,`M${x} ${y}q3 -4 6 0`,.9);else O(dot,x,y,1.8)}}
+  const show=THINGS.filter(k=>!(k==='leaf'&&THINGS.includes('tree')&&THINGS.length>2)).slice(0,3).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),x0=W/2-side*R(34,52);
+  const spots=show.length===1?[[x0,188,1.12]]:show.length===2?[[W/2-72,184,.98],[W/2+68,188,1]]:[[54,180,.84],[150,190,.92],[246,182,.84]];
+  show.forEach((k,i)=>{const[x,y,s]=spots[i];if(wet&&k!=='boat'&&k!=='fish'){G('#c9a66b',`M${x-58*s} ${y+5}Q${x-40*s} ${y-13} ${x} ${y-13}T${x+58*s} ${y+5}Q${x} ${y+15} ${x-58*s} ${y+5}Z`);G('#3f7a58',`M${x-50*s} ${y+1}Q${x-34*s} ${y-13} ${x} ${y-14}T${x+50*s} ${y+1}Q${x} ${y+8} ${x-50*s} ${y+1}Z`)}at(x,k==='boat'?y-8:y,s,draw[k])});
+  if(!show.length&&!GROUND.length&&time!=='winter')at(W/2-side*82,186,.8,draw.tree);
+  if(has('bird'))for(let i=0;i<5;i++)at(W/2-side*(R(20,60)+i*14),R(24,40)+i*12,(.95-i*.11)*side,()=>{G(i%2?pale:acc2,'M0 0C-8 -13 -21 -15 -30 -9C-18 -7 -12 -1 -8 4C-15 6 -19 10 -21 13C-11 14 0 11 7 4C12 4 15 2 18 0C14 -1 12 -3 9 -3C15 -9 21 -20 19 -28C10 -22 3 -12 0 0Z');O(ink,11,-.500,.9)});
+  if(has('kite')){const x=W/2-side*70;S(pale,.8,`M${x} 44Q${x+side*30} 110 ${W/2} 190`,.8);at(x,42,1.2,()=>{G(acc,'M0 -26L19 0L0 24L-19 0Z');G(acc2,'M0 -26L19 0H0ZM0 24L-19 0H0Z');S(ink,1,'M0 -26V24M-19 0Q0 -12 19 0');for(let i=0;i<4;i++)G(i%2?acc:acc2,`M0 ${27+i*7}l-5 6h10Z`)},.3)}
+  if(has('rain'))for(let i=0;i<95;i++){const x=R(-10,W+20),y=R(-10,H);S('#eaf6f4',.9,`M${x} ${y}l-3.500 11`,.62)}
+  if(has('snow'))for(let i=0;i<95;i++)O('#ffffff',R(0,W),R(0,H),R(.7,2.300),.95);
 }
-function fillReader(){
-  const p=state.view[readerPos];
-  $("#readerDialogTitle").textContent=`Reading: ${p.displayTitle||FORM_LABEL[p.type]||"piece"}`;
-  $("#rCover").innerHTML=coverMarkup(p);
-  $("#rEyebrow").innerHTML=`<span>${FORM_LABEL[p.type]||p.type}</span><span class="sep"></span><span>${p.date?fmtLong.format(dateObj(p.date)):""}</span>`;
-  let html="";
-  if(p.type==="haiku"){
-    const ws=p.words||[];
-    const sources=p.sources||[];
-    if(ws.length)html+=`<div class="weave">`+ws.map((w,i)=>sources[i]?`<div class="weave__row"><span class="weave__src">${esc(sources[i])}</span><span class="weave__word">${esc(w)}</span></div>`:`<div class="weave__row"><span class="weave__word">${esc(w)}</span></div>`).join("")+`</div>`;
-    html+=`<p class="reader__haiku">${esc((p.lines||[]).join("\n"))}</p>`;
-  }else{
-    html+=`<h2 class="reader__title">${esc(p.displayTitle)}</h2>`;
-    html+=`<p class="reader__prose${p.centered?" is-centered":""}">${esc(p.body||"")}</p>`;
-    if(p.note) html+=`<p class="reader__note">*${esc(p.note)}</p>`;
-  }
-  $("#rContent").innerHTML=html;
-  $("#rOrigin").href=p.url||"#";
-  $("#rPrev").disabled=readerPos<=0;
-  $("#rNext").disabled=readerPos>=state.view.length-1;
-  reader.querySelector(".reader__panel").scrollTop=0;
+/* paint pictures only while they are near the screen, to keep phones quick */
+const canvasSize=(cv,w)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*q);cv.height=Math.round(w*q*2/3)};
+const nearby=new IntersectionObserver(es=>{for(const e of es){const cv=e.target,r=cv.poem||recs.get(cv.dataset.p);if(!r||!r.m)continue;
+  if(e.isIntersecting){if(!cv.done){canvasSize(cv,cv.clientWidth||300);paint(cv,r);cv.done=true}}else if(cv.done){cv.width=cv.height=1;cv.done=false}}},{rootMargin:'500px'});
+
+let order=[],total=0,state='opening',busy=false;
+const live=r=>{r.n=norm(r.t+'\n'+r.x+'\n'+r.p.join(' '));r.a=AR.test(r.t+r.x);r.at=AR.test(r.t);r.m=r.k==='prose'?null:subjects(r);return r};
+function take(posts,start){const got=[];posts.forEach((e,j)=>{try{const r=live(toRecord(e));if(start)r.f=start+j;recs.set(r.i,r);got.push(r)}catch(err){console.warn('Skipped a post',err)}});db.put(got);return got}
+function settle(){order=[...recs.values()].sort((a,b)=>a.s<b.s?1:a.s>b.s?-1:0)}
+let refreshT; const later=()=>{refreshT||=setTimeout(()=>{refreshT=0;settle();years();refresh()},250)};
+
+async function loadAll(){
+  if(busy)return;busy=true;state=recs.size?state:'opening';status();
+  let head;
+  try{head=await askAgain(1,40,2)}
+  catch{busy=false;state=recs.size?'ready':'off';status();refresh();return}
+  total=head.total;state='weaving';
+  const seen=new Set(take(head.posts,1).map(r=>r.i));later();shelf();
+  const todo=[];for(let s=1+head.posts.length;s<=total;s+=STEP)todo.push([s,Math.min(STEP,total-s+1)]);
+  let lost=0;
+  const work=async()=>{while(todo.length){const[s,n]=todo.shift();try{
+      const r=await askAgain(s,n);take(r.posts,s).forEach(p=>seen.add(p.i));total=Math.max(total,r.total);
+      if(r.posts.length&&r.posts.length<n&&s+r.posts.length<=total)todo.unshift([s+r.posts.length,n-r.posts.length]);
+    }catch{if(n>50){const h=n>>1;todo.push([s,h],[s+h,n-h])}else lost+=n}
+    status();later()}};
+  await Promise.all(Array.from({length:WORKERS},work));
+  if(!lost&&seen.size>=total*.98){const gone=[...recs.keys()].filter(i=>!seen.has(i));gone.forEach(i=>recs.delete(i));if(gone.length)db.drop(gone);db.meta('full',{at:Date.now(),total})}
+  busy=false;state=lost?'part':'ready';settle();years();refresh();status();shelf();
 }
-function closeReader(){reader.classList.remove("is-open");reader.setAttribute("aria-hidden","true");$("#pageShell").inert=false;document.body.style.overflow="";if(lastFocused&&document.contains(lastFocused))lastFocused.focus();}
-function step(d){const n=readerPos+d;if(n<0||n>=state.view.length)return;readerPos=n;
-  if(n>=state.shown){state.shown=Math.min(state.view.length,n+BATCH);render();}
-  fillReader();}
-reader.addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))closeReader();});
-$("#rPrev").addEventListener("click",()=>step(-1));
-$("#rNext").addEventListener("click",()=>step(1));
-document.addEventListener("keydown",e=>{
-  if(!reader.classList.contains("is-open"))return;
-  if(e.key==="Escape"){e.preventDefault();closeReader();return;}
-  if(e.key==="ArrowLeft"){e.preventDefault();step(-1);return;}
-  if(e.key==="ArrowRight"){e.preventDefault();step(1);return;}
-  if(e.key==="Tab"){
-    const focusable=[...reader.querySelectorAll('button:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden);
-    if(!focusable.length)return;
-    const first=focusable[0],last=focusable[focusable.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-  }
-});
+async function start(){
+  const own=await inside(),kept=await db.all();let full=await db.meta('full');
+  if(own){own.posts.forEach(r=>recs.set(r.i,live(r)));if(!full||own.full.at>full.at)full=own.full}
+  if(kept)kept.forEach(r=>recs.set(r.i,live(r)));
+  if(recs.size){total=recs.size;settle();state='ready';years();refresh();status();shelf();route()}
+  if(!full){await loadAll();route();return}
+  try{                                     /* returning visit: fetch only what is new or edited */
+    for(let s=1;s<2000;s+=50){const r=await ask(s,50,'&orderby=updated');total=r.total;
+      const fresh=r.posts.filter(e=>{const i=(e.id.$t.match(/post-(\d+)/)||[])[1];return!recs.has(i)||e.updated.$t>new Date(full.at-864e5).toISOString()});
+      take(fresh);if(fresh.length<50)break}
+    settle();years();refresh();status();
+    if(total!==recs.size&&(total!==full.total||Date.now()-full.at>6048e5))loadAll();
+  }catch{}
+}
 
-/* ============================================================ search + sort */
-const searchInput=$("#search"), searchClear=$("#searchClear");
-function onSearch(){state.query=searchInput.value;state.shown=BATCH;searchClear.classList.toggle("is-on",state.query.length>0);render();}
-function clearSearch(){searchInput.value="";state.query="";state.shown=BATCH;searchClear.classList.remove("is-on");render();searchInput.focus();}
-function resetAll(){searchInput.value="";state.query="";state.form="all";state.year="all";state.shown=BATCH;searchClear.classList.remove("is-on");
-  filtersEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.form==="all"));yearFilter.value="all";render();}
-searchInput.addEventListener("input",onSearch);
-searchClear.addEventListener("click",clearSearch);
-yearFilter.addEventListener("change",()=>setYear(yearFilter.value));
-$("#searchJump").addEventListener("click",()=>{searchInput.focus();searchInput.scrollIntoView({block:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
-$("#randomPiece").addEventListener("click",()=>{computeView();const pool=state.view.length?state.view:state.all;if(!pool.length)return;openReader(pool[Math.floor(Math.random()*pool.length)].url);});
-function setOrder(o){state.order=o;state.shown=BATCH;$("#sortNew").setAttribute("aria-pressed",o==="new");$("#sortOld").setAttribute("aria-pressed",o==="old");render();}
-$("#sortNew").addEventListener("click",()=>setOrder("new"));
-$("#sortOld").addEventListener("click",()=>setOrder("old"));
-document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==searchInput&&!reader.classList.contains("is-open")){e.preventDefault();searchInput.focus();}});
+/* ---------- The rug ---------- */
+const rug=$('rug'),cx=rug.getContext('2d');
+const DYE={short:['#a3203a','#cf4a55','#7a1530'],verse:['#d9a441','#f2d48e','#ab7420'],urdu:['#2f8c99','#6fc0c2','#1d6273'],prose:['#614855','#7a606d','#4c3441'],off:['#551026','#65172f','#4a0d20']};
+let R={cell:4,cols:90,rows:1,pad:0},lit=null,held=-1;
+function tone(x,y){
+  const c=R.cols-1,ax=Math.abs(x-c/2)|0,bx=Math.min(x,c-x),by=Math.min(y,R.rows-1-y),b=Math.min(bx,by);
+  if(b===0)return 2;if(b<4)return((bx<=by?y:ax)+b)%6<2?1:(b===2?0:2);if(b===4)return 1;
+  const d=Math.abs(ax%26-13)+Math.abs((y+4)%26-13);
+  return d<3?1:d<5?2:d<8?0:d===8?1:d<12?0:d<14?2:(ax+y)%9===0?1:0}
+function sizeRug(){
+  const w=rug.clientWidth||360,cell=w<600?4:w<1000?5:w<1500?7:8,n=Math.max(total,recs.size,6000);
+  R={cell,cols:Math.floor(w/cell)};R.pad=(w-R.cols*cell)/2;R.rows=Math.ceil(n/R.cols);
+  const h=R.rows*cell+8,q=Math.min(devicePixelRatio||1,3);
+  rug.style.height=h+'px';rug.width=Math.round(w*q);rug.height=Math.round(h*q);cx.setTransform(q,0,0,q,0,0);drawRug()}
+function slot(k){return busy?(byF.get(k+1)||null):order[k]||null}
+let byF=new Map(),drawT;
+function drawRug(){cancelAnimationFrame(drawT);drawT=requestAnimationFrame(()=>{
+  if(busy){byF=new Map();for(const r of recs.values())if(r.f)byF.set(r.f,r)}
+  const{cell,cols,rows,pad}=R;cx.clearRect(0,0,rug.width,rug.height);
+  const g=cell>5?1:.6;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const k=y*cols+x,r=slot(k),on=r&&(!lit||lit.has(r.i));
+    cx.globalAlpha=r&&!on?.16:1;cx.fillStyle=(r?DYE[r.k]:DYE.off)[tone(x,y)];
+    cx.fillRect(pad+x*cell,4+y*cell,cell-g,cell-g)}
+  cx.globalAlpha=1;
+  if(held>=0){const x=held%cols,y=held/cols|0,s=cell+8;cx.fillStyle='#fff8e6';cx.fillRect(pad+x*cell-4,4+y*cell-4,s,s);const r=slot(held);if(r){cx.fillStyle=DYE[r.k][0];cx.fillRect(pad+x*cell-1.5,4+y*cell-1.5,s-5,s-5)}}
+})}
+function point(ev){const b=rug.getBoundingClientRect(),x=Math.floor((ev.clientX-b.left-R.pad)/R.cell),y=Math.floor((ev.clientY-b.top-4)/R.cell);
+  if(x<0||y<0||x>=R.cols||y>=R.rows)return;const k=y*R.cols+x;if(k===held)return;if(!slot(k))return;held=k;drawRug();caption()}
+rug.addEventListener('pointermove',point);rug.addEventListener('pointerdown',point);
+rug.addEventListener('click',e=>{point(e);if(e.pointerType==='mouse'&&slot(held))open(slot(held).i)});
+$('capGo').onclick=()=>{const r=slot(held);if(r)open(r.i)};
+function caption(){const r=held>=0&&slot(held),c=$('cap');$('capGo').hidden=!r;const cp=$('capPic');cp.hidden=!(r&&r.m);if(r&&r.m&&cp.poem!==r){cp.poem=r;canvasSize(cp,96);paint(cp,r)}$('keep').hidden=!recs.size||busy||state==='opening';
+  if(r){c.innerHTML=`<bdi>${esc(r.t||t('untitled'))}</bdi><br>${esc(dateText(r))}`;return}
+  c.textContent=state==='weaving'?T[lang].weaving(fmt(recs.size),fmt(total)):state==='opening'?t('opening'):state==='off'?'':t('touch')}
+new ResizeObserver(()=>{if(Math.abs(rug.clientWidth-(R.w||0))>1){held=-1;sizeRug();R.w=rug.clientWidth;caption()}}).observe(rug);
 
-/* ---- load more / infinite scroll ---- */
-$("#loadMore").addEventListener("click",()=>{state.shown+=BATCH;render(true);});
+/* ---------- Finding poems ---------- */
+const F={q:'',kind:'poems',year:'',old:false,sub:''};
+const saved=new Set(pref.get('saved',[]));
+const KINDS=['poems','short','verse','urdu','day','saved','prose','all'];
+const today=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let view=[],shown=0,lastYear='',keys=[];
+function match(){
+  const words=[];norm(F.q).replace(/"([^"]+)"|(\S+)/g,(_,a,b)=>words.push(a||b));keys=words;
+  const md=today();
+  let v=order.filter(r=>{
+    if(F.kind==='saved'){if(!saved.has(r.i))return false}
+    else if(F.kind==='day'){if(r.k==='prose'||r.d.slice(5)!==md)return false}
+    else if(F.kind==='poems'){if(r.k==='prose')return false}
+    else if(F.kind!=='all'&&r.k!==F.kind)return false;
+    if(F.sub&&!(r.m&&r.m.has(F.sub)))return false;
+    if(F.year&&r.d.slice(0,4)!==F.year)return false;
+    return words.every(w=>r.n.includes(w))});
+  if(F.old)v=v.reverse();
+  return v}
+const filtered=()=>F.q||F.year||F.sub||F.kind!=='poems';
+function refresh(force){
+  const v=match(),same=!force&&shown&&v.length>=shown&&view.slice(0,shown).every((r,i)=>r.i===v[i].i);
+  view=v;lit=filtered()?new Set(v.map(r=>r.i)):null;
+  if(R.rows!==Math.ceil(Math.max(total,recs.size,6000)/R.cols))sizeRug();else drawRug();
+  $('count').textContent=!recs.size?'':(F.kind==='all'||F.kind==='prose'||F.kind==='saved'?t('n'):t('np'))(v.length);
+  if(!same){const keep=force?0:shown;shown=0;lastYear='';$('list').querySelectorAll('canvas').forEach(cv=>nearby.unobserve(cv));$('list').textContent='';if(v.length)more(Math.max(30,keep));else empty()}
+  else if(shown<30)more(30-shown);
+  caption()}
+function hl(s){let h=esc(s);if(!keys.length)return h;
+  const re=new RegExp('('+keys.map(k=>esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![^&]{0,5};)','giu');return h.replace(re,'<mark>$1</mark>')}
+function snippet(r,max){let L=r.x.split('\n');
+  if(r.k==='prose'){const s=r.x.replace(/\n+/g,' ');return[s.slice(0,220),s.length>220]}
+  if(keys.length){const at=L.findIndex(l=>keys.some(k=>norm(l).includes(k)));if(at>max-2)L=L.slice(Math.max(0,at-2))}
+  const cut=L.length>max;return[L.slice(0,max).join('\n').trim(),cut||L.length<r.x.split('\n').length]}
+function card(r,lead){const[s,cut]=snippet(r,lead?14:8);
+  return`<article class="item${lead?' lead':''}" data-i="${esc(r.i)}">${r.m?`<canvas class="pic" data-p="${esc(r.i)}" aria-hidden="true"></canvas>`:''}<div class="meta"><span class="dot ${r.k}"></span><time datetime="${esc(r.d)}">${esc(dateText(r))}</time></div><h3 dir="auto"${r.at?' class="hasur"':''}><a href="#p${esc(r.i)}">${hl(r.t||t('untitled'))}</a></h3><p class="text${r.a?' hasur':''}" dir="auto">${hl(s)}</p>${cut?`<span class="more">${esc(t('more'))}</span>`:''}</article>`}
+function more(n){let h='';const end=Math.min(view.length,shown+n);
+  for(;shown<end;shown++){const r=view[shown],y=r.d.slice(0,4),lead=shown===0&&!filtered()&&!F.old;
+    if(!lead&&y!==lastYear){h+=`<h2>${esc(y)}</h2>`;lastYear=y}h+=card(r,lead)}
+  $('list').insertAdjacentHTML('beforeend',h);$('list').querySelectorAll('canvas.pic:not([data-w])').forEach(cv=>{cv.dataset.w=1;nearby.observe(cv)})}
+function empty(){const L=$('list');
+  if(state==='opening'||(state==='weaving'&&busy&&!F.q))return;
+  const off=state==='off';
+  L.innerHTML=off?`<div class="note"><h2>${esc(t('off'))}</h2><p>${esc(t('offT'))}</p><button class="btn solid" data-do="retry">${esc(t('retry'))}</button><a class="btn" href="${BLOG}/" target="_blank" rel="noopener">${esc(t('visit'))}</a></div>`
+   :`<div class="note"><h2>${esc(t('none'))}</h2><p>${esc(F.kind==='saved'&&!F.q?t('noneS'):t('noneT'))}</p><button class="btn solid" data-do="clear">${esc(t('clear'))}</button></div>`}
+function status(){document.body.classList.toggle('away',state==='off'&&!recs.size);caption();if(state==='part'){$('count').innerHTML=`${esc(T[lang].part(fmt(recs.size),fmt(total)))} <button class="btn" data-do="retry">${esc(t('retry'))}</button>`}}
+function years(){const s=$('year'),ys=[...new Set(order.map(r=>r.d.slice(0,4)))];if(s.options.length-1===ys.length)return;
+  s.length=1;for(const y of ys)s.add(new Option(y,y));s.value=F.year}
+const swap=f=>document.startViewTransition&&!calm()?document.startViewTransition(f):f();
+const toList=()=>{const y=$('count').getBoundingClientRect().top+scrollY-document.querySelector('.tools').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+function chips(){$('chips').innerHTML=KINDS.map(k=>`<button data-k="${k}" aria-pressed="${F.kind===k}">${DYE[k]?`<span class="dot ${k}"></span>`:''}${esc(t(k))}</button>`).join('');$('sort').textContent=t(F.old?'oldest':'newest')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.kind=b.dataset.k;if(F.kind==='prose')F.sub='';for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);refresh(true);toList()};
+let qT;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=$('q').value.trim();refresh(true);toList()},160)};
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('year').onchange=e=>{F.year=e.target.value;refresh(true);toList()};
+$('sort').onclick=()=>{F.old=!F.old;chips();refresh(true);toList()};
+$('any').onclick=()=>{const p=view.length?view:order.filter(r=>r.k!=='prose');if(p.length)open(p[Math.random()*p.length|0].i)};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-do]');if(!d)return;
+  if(d.dataset.do==='retry'){state='opening';$('list').textContent='';loadAll()}
+  else{F.q='';F.year='';F.sub='';F.kind='poems';$('q').value='';$('year').value='';chips();refresh(true)}});
+$('list').addEventListener('click',e=>{const a=e.target.closest('.item');if(!a||e.ctrlKey||e.metaKey)return;if(String(getSelection()))return;e.preventDefault();open(a.dataset.i)});
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<view.length)more(36)},{rootMargin:'1200px'}).observe($('end'));
 
-/* ============================================================ theme */
-const root=document.documentElement;
-function getStored(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-function setStored(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-function syncThemeControl(){const evening=root.getAttribute("data-theme")==="evening";const b=$("#themeToggle");b.setAttribute("aria-label",evening?"Use daylight theme":"Use evening theme");b.title=evening?"Use daylight theme":"Use evening theme";}
-syncThemeControl();
-$("#themeToggle").addEventListener("click",()=>{const n=root.getAttribute("data-theme")==="evening"?"daylight":"evening";root.setAttribute("data-theme",n);setStored("baithak-theme",n);syncThemeControl();});
+/* ---------- Reading one poem ---------- */
+const dlg=$('reader');let now=null,size=pref.get('size',1.12),back=null;
+function markWords(root,words){                       /* underline the day's prompt words inside the poem */
+  const w=words.filter(x=>x.length>2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!w.length)return;
+  const re=new RegExp('(?<![\\p{L}])('+w.join('|')+')(?![\\p{L}])','giu'),tw=document.createTreeWalker(root,4),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  for(const n of nodes){if(!re.test(n.data)){re.lastIndex=0;continue}re.lastIndex=0;const f=document.createDocumentFragment();n.data.split(re).forEach((s,i)=>{if(i%2){const u=document.createElement('u');u.textContent=s;f.append(u)}else f.append(s)});n.replaceWith(f)}}
+function fill(r){now=r;hush();
+  const w=document.querySelector('.window'),pv=$('rp');pv.hidden=$('rd').hidden=$('pic').hidden=!r.m;w.style.minHeight=r.m?'':'clamp(74px,18vw,120px)';w.style.background=r.m?'':'var(--panel)';
+  if(r.m){canvasSize(pv,Math.min(innerWidth,760));paint(pv,r);const says=r.m.size?T[lang].drawn([...r.m.values()].slice(0,8).join(lang==='ur'?'، ':', ')):t('shape');$('rd').textContent=says;pv.setAttribute('aria-label',r.m.size?[...r.m.keys()].map(k=>SUBJ[k][lang==='ur'?1:0]).join(', '):t('shape'))}
+  $('rm').innerHTML=`<span class="dot ${r.k}"></span><time datetime="${esc(r.d)}">${esc(dateText(r))}</time>`;
+  $('rt').textContent=r.t||t('untitled');$('rt').dir='auto';$('rt').className=r.at?'hasur':'';
+  const x=$('rx');x.className='text';x.replaceChildren();
+  for(const part of r.h.split(/\n\n+/)){const p=document.createElement('p');p.dir='auto';p.style.cssText='margin:0 0 1.3em;unicode-bidi:plaintext';p.innerHTML=part;if(AR.test(p.textContent))p.className='hasur';if(p.textContent.trim()||p.querySelector('img'))x.append(p)}
+  x.querySelectorAll('img').forEach(i=>i.onerror=()=>i.remove());
+  markWords(x,r.p);
+  $('rw').innerHTML=r.p.map(w=>`<button title="${esc(t('sayWord'))}"><bdi>${esc(w)}</bdi></button>`).join('');
+  $('orig').href=r.u;$('page').scrollTop=0;marks();
+  const at=view.indexOf(r);$('prev').disabled=at<=0;$('next').disabled=at<0||at>=view.length-1}
+const marks=()=>{const on=saved.has(now?.i);$('save').textContent=t(on?'unsave':'save');$('save').setAttribute('aria-pressed',on);$('speak').textContent=t(speaking?'stop':'listen');$('speak').hidden=!('speechSynthesis'in window)};
+function open(i){const r=recs.get(i);if(!r)return;if(!dlg.open)back=document.activeElement;
+  swap(()=>{fill(r);if(!dlg.open)dlg.showModal();$('rt').focus({preventScroll:true})});
+  try{history.replaceState(null,'','#p'+i)}catch{}}
+function step(n){const at=view.indexOf(now)+n;if(view[at])open(view[at].i)}
+dlg.addEventListener('close',()=>{hush();now=null;document.body.append($('toast'));try{history.replaceState(null,'','#')}catch{}back?.focus?.({preventScroll:true})});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('close').onclick=()=>dlg.close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const big=n=>{size=Math.min(2,Math.max(.95,size+n));document.documentElement.style.setProperty('--poem',size+'rem');pref.set('size',size)};big(0);
+$('less').onclick=()=>big(-.12);$('morebig').onclick=()=>big(.12);
+$('save').onclick=()=>{saved.has(now.i)?saved.delete(now.i):saved.add(now.i);pref.set('saved',[...saved]);marks();if(F.kind==='saved')refresh(true)};
+$('share').onclick=async()=>{const d={title:now.t,text:`${now.t}, temporal`,url:now.u};
+  try{if(navigator.share)return await navigator.share(d)}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(now.u);toast(t('copied'))}catch{toast(now.u)}};
+$('pic').onclick=()=>{const cv=document.createElement('canvas');cv.width=1800;cv.height=1200;paint(cv,now);cv.toBlob(b=>give(b,(now.t.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'poem')+'.png'),'image/png')};
+$('rw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent;dlg.close();F.q=w.includes(' ')?`"${w}"`:w;F.year='';F.sub='';F.kind='poems';$('year').value='';$('q').value=F.q;chips();refresh(true);toList()};
+let speaking=false;
+function hush(){if(speaking){speaking=false;speechSynthesis.cancel()}if(now)marks()}
+$('speak').onclick=()=>{if(speaking)return hush();speechSynthesis.cancel();
+  const stanzas=now.x.split(/\n\n+/).filter(s=>/\p{L}/u.test(s));if(!stanzas.length)return;speaking=true;marks();
+  stanzas.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s.replace(/\n/g,',\n'));u.lang=AR.test(s)?'ur-PK':'en-CA';u.rate=.88;if(i===stanzas.length-1)u.onend=()=>{speaking=false;if(now)marks()};speechSynthesis.speak(u)})};
+let sx=0,sy=0;$('page').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('page').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2.2&&!String(getSelection()))step((dx<0?1:-1)*(document.dir==='rtl'?-1:1))},{passive:true});
+document.addEventListener('keydown',e=>{const typing=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if(dlg.open&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();step((e.key==='ArrowRight'?1:-1)*(document.dir==='rtl'?-1:1))}
+  else if(!typing&&!dlg.open&&e.key==='/'){e.preventDefault();$('q').focus()}});
+const route=()=>{const m=location.hash.match(/^#p(\d+)$/);if(m&&recs.has(m[1])&&now?.i!==m[1])open(m[1])};
+addEventListener('hashchange',route);
 
-/* ============================================================ go */
-state.all=fallbackNormalized;
-buildFilters();buildYears();render();
-loadArchive();
+/* ---------- Browse by picture ---------- */
+function shelf(){const n={};for(const r of recs.values())if(r.m)for(const k of r.m.keys())n[k]=(n[k]||0)+1;
+  const ks=Object.keys(n).sort((a,b)=>n[b]-n[a]);$('shelf').hidden=!ks.length;const box=$('subs'),had=box.scrollLeft;
+  box.querySelectorAll('canvas').forEach(c=>nearby.unobserve(c));
+  box.innerHTML=ks.map(k=>`<button data-s="${k}" aria-pressed="${F.sub===k}"><canvas class="pic" aria-hidden="true"></canvas><b>${esc(SUBJ[k][lang==='ur'?1:0])}</b><small>${esc(T[lang].np(n[k]))}</small></button>`).join('');
+  box.querySelectorAll('button').forEach(b=>{const k=b.dataset.s,cv=b.firstChild;cv.poem={i:k,t:k,x:SUBJ[k][2],m:new Map([[k,k]])};cv.poem.x=SUBJ[k][2].split(' ').slice(0,12).join(' ').replace(/((?:\S+ ){4})/g,'$1\n');nearby.observe(cv)});box.scrollLeft=had}
+$('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.sub=F.sub===b.dataset.s?'':b.dataset.s;if(F.kind==='prose')F.kind='poems';for(const c of $('subs').children)c.setAttribute('aria-pressed',c.dataset.s===F.sub);chips();refresh(true)};
+
+/* ---------- One file with everything inside ---------- */
+const give=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const base64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.slice(f.result.indexOf(',')+1));f.onerror=no;f.readAsDataURL(b)});
+$('keep').onclick=async()=>{const b=$('keep');b.disabled=true;toast(t('keeping'));await new Promise(r=>setTimeout(r,60));
+  try{const full=(await db.meta('full'))||{at:Date.now(),total:recs.size};
+    const data=JSON.stringify({full,posts:order.map(r=>({i:r.i,t:r.t,u:r.u,d:r.d,s:r.s,h:r.h,x:r.x,p:r.p,k:r.k}))});
+    const zip=await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    const page=PAGE.replace(/<script type="text\/plain" id="inside">[^<]*<\/script>/,'').replace('<div id="toast"',()=>'<div id="toast"'),cut=page.lastIndexOf('<script>\n{');
+    const out=new Blob(['<!DOCTYPE html>\n',page.slice(0,cut),'<script type="text/plain" id="inside">',await base64(zip),'<\/script>\n',page.slice(cut)],{type:'text/html'});
+    give(out,'baithak-complete.html');toast(T[lang].kept(order.length,(out.size/1048576).toFixed(1)))}
+  catch(e){console.warn('Copy failed',e);toast(String(e.message||e))}b.disabled=false};
+async function inside(){const e=$('inside');if(!e)return null;try{const raw=atob(e.textContent.trim()),u=Uint8Array.from(raw,c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(err){console.warn('Could not read the posts inside this file',err);return null}}
+
+/* ---------- Language and light ---------- */
+function speakPage(){const h=document.documentElement;h.lang=lang;h.dir=document.dir=lang==='ur'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.l)));
+  $('q').placeholder=t('search');const b=$('lang');b.textContent=lang==='ur'?'English':'اردو';b.lang=lang==='ur'?'en':'ur';b.className=lang==='ur'?'':'ur';
+  chips();refresh(true);status();if(recs.size)shelf()}
+$('lang').onclick=()=>{lang=lang==='en'?'ur':'en';pref.set('lang',lang);speakPage()};
+const th=pref.get('theme','');if(th)document.documentElement.dataset.theme=th;
+$('theme').onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;const n=dark?'light':'dark';swap(()=>{h.dataset.theme=n});pref.set('theme',n)};
+
+sizeRug();speakPage();start();
+}
 </script>
 </body>
 </html>
