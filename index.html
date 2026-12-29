@@ -214,8 +214,8 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
     <button id="lang" lang="ur" class="ur" style="line-height:1.4">اردو</button>
     <button id="theme" data-l="theme" aria-label="Switch between day and night"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </div>
-  <p class="welcome">Come in, sit a while <span class="ur" lang="ur" dir="rtl">— تشریف رکھیے، کچھ دیر بیٹھیے</span></p>
-  <p class="lede" data-t="lede">Poems by temporal, gathered from the blog baithak. Every knot in this rug is one post: the newest at the top, 2001 at the bottom edge.</p>
+  <p class="welcome">Come in, sit a while <span class="ur" lang="ur" dir="rtl">— تشریف رکھیے</span></p>
+  <p class="lede" data-t="lede">Poems by temporal, since 2001. Every knot in the rug is one post.</p>
   <svg class="scene" viewBox="0 0 1200 340" role="img" aria-label="An old baithak sitting room at night: cusped arches, jaali lattice screens, hanging brass lamps, cushions and bolsters on a patterned carpet, a low table with chai and books, and the moon through the central arch." preserveAspectRatio="xMidYMax slice">
     <defs>
       <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1c3f"/><stop offset=".62" stop-color="#5c1230"/><stop offset="1" stop-color="#430a1b"/></linearGradient>
@@ -367,7 +367,7 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
 <main id="list" tabindex="-1"></main>
 <div id="end" aria-hidden="true" style="height:1px"></div>
 <footer>
-  <p data-t="rights">The poems belong to temporal. This page reads them live from the blog and links each one back to its original post.</p>
+  <p data-t="rights">Poems © temporal.</p>
   <p><a href="https://baithak.blogspot.com/" target="_blank" rel="noopener">baithak.blogspot.com</a></p>
 </footer>
 
@@ -417,8 +417,8 @@ const T={en:{
   rights:'The poems belong to temporal. This page reads them live from the blog and links each one back to its original post.',
   prev:'Previous poem',next:'Next poem',less:'Smaller text',bigger:'Larger text',close:'Close',save:'Save',unsave:'Saved',share:'Share',listen:'Listen',stop:'Stop',orig:'See it on the blog',
   weaving:(a,b)=>`Weaving in the archive: ${a} of ${b} posts so far. You can read and search while it fills.`,opening:'Opening the archive.',
-  touch:'Touch any knot to see which poem it is.',more:'Keep reading',untitled:'Untitled',copied:'Link copied',browse:'Browse by picture',pic:'Save the picture',keep:'Save a complete copy',keeping:'Putting every post into one file.',kept:(n,mb)=>`Saved. ${fmt(n)} posts are inside the file (${mb} MB).`,
-  drawn:w=>`Painted from this poem\u2019s words: ${w}. Painted as if in 1800s India \u2014 Mughal, Rajput, Pahari, Deccan, Company School or Tanjore, with the baithak carpet in front.`,shape:'Painted for this poem as if in 1800s India, with the baithak carpet in front.',
+  touch:'Touch a knot.',more:'Keep reading',untitled:'Untitled',copied:'Link copied',browse:'Browse by picture',pic:'Save the picture',keep:'Save a complete copy',keeping:'Putting every post into one file.',kept:(n,mb)=>`Saved. ${fmt(n)} posts are inside the file (${mb} MB).`,
+  drawn:w=>`From this poem\u2019s words: ${w}.`,shape:'Painted for this poem, 1800s India.',
   n:(a)=>a===1?'1 post':`${fmt(a)} posts`,np:(a)=>a===1?'1 poem':`${fmt(a)} poems`,
   none:'Nothing here yet',noneT:'No poem matches this search. Try fewer words, or look through everything.',noneS:'Open a poem and choose Save. It will be kept here, on this device.',clear:'Clear the search',
   off:'Open this page in your web browser',offT:'The poems come straight from temporal\u2019s blog, and this preview is not able to reach it. Save the file, then open it in Chrome, Safari, Firefox or Edge with an internet connection.',retry:'Try again',visit:'Go to the blog',
@@ -627,27 +627,18 @@ function paint(cv,r,W=300,H=200){
      The poem's rosette stays only as a faint watermark, except in miniature style where it is the medallion. */
   const orb=(x,y,rad)=>{
     const moon=has('moon')||time==='night';
-    const glow=c.createRadialGradient(x,y,rad*.4,x,y,rad*2.6);
-    glow.addColorStop(0,moon?'#f6e7bd55':'#ffd76e66');glow.addColorStop(1,'#ffd76e00');
-    c.fillStyle=glow;c.fillRect(x-rad*2.6,y-rad*2.6,rad*5.2,rad*5.2);
-    if(!moon)for(let i=0;i<12;i++){const a=i/12*TAU+R(-.06,.06),l=rad*R(1.35,1.75);
-      S('#ffdf8e',rad*.09,`M${x+Math.cos(a)*rad*1.08} ${y+Math.sin(a)*rad*1.08}L${x+Math.cos(a)*l} ${y+Math.sin(a)*l}`,.35)}
-    const discG=c.createRadialGradient(x-rad*.38,y-rad*.42,rad*.15,x,y,rad*1.05);
-    if(moon){discG.addColorStop(0,'#fff8e2');discG.addColorStop(.65,'#f0dfae');discG.addColorStop(1,'#cdb37e')}
-    else{discG.addColorStop(0,'#fff3c4');discG.addColorStop(.55,disc);discG.addColorStop(1,acc)}
-    c.fillStyle=discG;c.beginPath();c.arc(x,y,rad,0,TAU);c.fill();
+    if(!moon)for(let i=0;i<16;i++){const a=i/16*TAU,l=rad*(i%2?1.32:1.55);
+      G('#e8a83c',`M${x+Math.cos(a-.09)*rad} ${y+Math.sin(a-.09)*rad}L${x+Math.cos(a)*l} ${y+Math.sin(a)*l}L${x+Math.cos(a+.09)*rad} ${y+Math.sin(a+.09)*rad}Z`,.9)}
+    O(moon?'#f2e2b8':'#f0b63f',x,y,rad);
+    S('#4a2c14',1.8,`M${x-rad} ${y}a${rad} ${rad} 0 1 0 ${rad*2} 0a${rad} ${rad} 0 1 0 ${-rad*2} 0`,.85);
     if(moon){const cr=dice(seedOf(r.i+'moon'));
-      for(let i=0;i<9;i++){const a=cr()*TAU,d=cr()*rad*.68,cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d,s=rad*(.06+cr()*.13);
-        ellipse('#b89b62',cx,cy,s,s*.82,.4);ellipse('#fff8e2',cx-s*.25,cy-s*.3,s*.55,s*.42,.5)}
+      for(let i=0;i<7;i++){const a=cr()*TAU,d=cr()*rad*.62,cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d,ss=rad*(.07+cr()*.11);
+        S('#a8843e',1.2,`M${cx-ss} ${cy}a${ss} ${ss*.8} 0 1 0 ${ss*2} 0a${ss} ${ss*.8} 0 1 0 ${-ss*2} 0`,.8)}
       if(cr()<.45){c.save();c.beginPath();c.arc(x,y,rad,0,TAU);c.clip();
-        const sh=c.createRadialGradient(x+rad*.62,y-rad*.24,rad*.2,x+rad*.62,y-rad*.24,rad*1.1);
-        sh.addColorStop(0,top);sh.addColorStop(.8,top);sh.addColorStop(1,top+'00');
-        c.globalAlpha=.94;c.fillStyle=sh;c.fillRect(x-rad,y-rad,rad*2,rad*2);c.restore()}}
-    /* a halo of gold leaf, the way the court painters ringed a sun or moon */
-    S('#d9a441',2.2,`M${x-rad*1.14} ${y}a${rad*1.14} ${rad*1.14} 0 1 0 ${rad*2.28} 0a${rad*1.14} ${rad*1.14} 0 1 0 ${-rad*2.28} 0`,.85);
-    for(let i=0;i<24;i++){const a=i/24*TAU;O('#d9a441',x+Math.cos(a)*rad*1.14,y+Math.sin(a)*rad*1.14,1.5,.9)}
-    c.save();c.globalAlpha=.14;
-    rosette(x,y,rad*.94,[disc,moon?'#e9cf8c':acc,pale,moon?'#d9b970':acc2,ink]);c.restore()};
+        O(top,x+rad*.58,y-rad*.22,rad*.92);c.restore();
+        S('#4a2c14',1.6,`M${x-rad} ${y}a${rad} ${rad} 0 1 0 ${rad*2} 0a${rad} ${rad} 0 1 0 ${-rad*2} 0`,.8)}}
+    S('#c9962e',2.4,`M${x-rad*1.16} ${y}a${rad*1.16} ${rad*1.16} 0 1 0 ${rad*2.32} 0a${rad*1.16} ${rad*1.16} 0 1 0 ${-rad*2.32} 0`,.9);
+    for(let i=0;i<28;i++){const a=i/28*TAU;O('#c9962e',x+Math.cos(a)*rad*1.16,y+Math.sin(a)*rad*1.16,1.4,.95)}};
   /* finishing pass: aged paper, mineral colour and gold, in the manner of each 1800s school */
   const finish=()=>{
     const fr=dice(seedOf(r.i+'|finish'));
@@ -662,7 +653,7 @@ function paint(cv,r,W=300,H=200){
       G(bf,`M${bx-32} ${H-22}h64a9 9 0 0 1 0 18h-64a9 9 0 0 1 0-18Z`);
       O(bf==='#1f6d73'?'#2f8c99':'#8f1a35',bx-32,H-13,9);O(bf==='#1f6d73'?'#2f8c99':'#8f1a35',bx+32,H-13,9);
       for(let i=-2;i<3;i++)S('#f3d9a4',1,`M${bx+i*13} ${H-21}v16`,.5)}
-    ellipse('#ffb347',W/2,sitY+2,30,20,.28);                        /* lamp glow on the carpet */
+    ellipse('#e8a83c',W/2,sitY+4,24,10,.35);
     G('#b4502f',`M${W/2-13} ${sitY+8}Q${W/2} ${sitY+15} ${W/2+13} ${sitY+8}L${W/2+8} ${sitY+16}Q${W/2} ${sitY+20} ${W/2-8} ${sitY+16}Z`);
     G('#ffb347',`M${W/2} ${sitY-12}C${W/2-6} ${sitY-2} ${W/2-3} ${sitY+4} ${W/2} ${sitY+8}C${W/2+3} ${sitY+4} ${W/2+6} ${sitY-2} ${W/2} ${sitY-12}Z`);
     G('#ffe9a0',`M${W/2} ${sitY-4}C${W/2-3} ${sitY+1} ${W/2-1.5} ${sitY+5} ${W/2} ${sitY+7}C${W/2+1.5} ${sitY+5} ${W/2+3} ${sitY+1} ${W/2} ${sitY-4}Z`);
@@ -706,9 +697,14 @@ function paint(cv,r,W=300,H=200){
       S('#d9a441',1.6,`M13 ${H}V64Q13 34 ${W*.2} 30Q${W*.32} 8 ${W/2} 5Q${W*.68} 8 ${W*.8} 30Q${W-13} 34 ${W-13} 64V${H}`,.55);
       c.fillStyle='#6b1129';c.globalAlpha=.5;c.fillRect(13,H-13,W-26,13);c.globalAlpha=1;
       for(let x=24;x<W-18;x+=18){O('#d9a441',x,H-6.5,2.1,.9);O('#2f8c99',x+9,H-6.5,1.5,.9)}}
-    const vg=c.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);
-    vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#14060fbb');
-    c.fillStyle=vg;c.fillRect(0,0,W,H)};
+    /* the hand of the painter: paper fibre, dry pigment, an ink line that wobbles */
+    for(let i=0;i<900;i++){const x=fr()*W,y=fr()*H;
+      S(fr()<.6?'#fff6e0':'#6b4a1e',.6,`M${x} ${y}l${2+fr()*5} ${fr()*2-1}`,.1)}
+    for(let i=0;i<260;i++){const x=fr()*W,y=fr()*H,l=4+fr()*13;
+      S(fr()<.5?'#ffffff':'#2b1a10',1.6,`M${x} ${y}l${l} ${fr()*3-1.5}`,.05)}
+    const wob=(x1,y1,x2,y2)=>{let d=`M${x1} ${y1}`;for(let i=1;i<=8;i++)d+=`L${x1+(x2-x1)*i/8+(fr()*2-1)} ${y1+(y2-y1)*i/8+(fr()*2-1)}`;return d};
+    S('#3a2410',2,wob(2,2,W-2,2),.8);S('#3a2410',2,wob(W-2,2,W-2,H-2),.8);
+    S('#3a2410',2,wob(W-2,H-2,2,H-2),.8);S('#3a2410',2,wob(2,H-2,2,2),.8)};
   /* the poem's own rosette */
   const lines=r.x.split('\n').map(l=>l.match(/[\p{L}\p{N}'’]+/gu)||[]).filter(l=>l.length).slice(0,8);
   const rosette=(x,y,rad,cols)=>{const n=Math.max(1,lines.length),core=rad*.16,step=(rad-core)/n;
@@ -717,7 +713,7 @@ function paint(cv,r,W=300,H=200){
       for(let i=0;i<m;i++){const l=end*(.8+.2*Math.min(9,w[i].length)/9),wd=Math.min(l*.62,Math.tan(Math.min(1.2,Math.PI/m))*l*.62);
         at(x,y,1,()=>{G(cols[1+j%3],petal(l,wd));S(cols[4],Math.max(.35,rad*.012),petal(l,wd),.55);S(cols[4],Math.max(.3,rad*.01),`M0 ${-l*.62}V${-l*.86}`,.6)},(i+j*.5)/m*TAU)}}
     O(cols[4],x,y,core);O(cols[2],x,y,core*.62)};
-  const g=c.createLinearGradient(0,0,0,H*.8);g.addColorStop(0,top);g.addColorStop(1,low);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle=top;c.fillRect(0,0,W,H*.42);c.fillStyle=low;c.fillRect(0,H*.42,W,H*.58);c.globalAlpha=.45;c.fillStyle=top;c.fillRect(0,H*.36,W,H*.1);c.globalAlpha=1;S(ink,.7,`M0 ${H*.42}q${W*.3} 3 ${W*.55} 0t${W*.45} 1`,.35);
   const GROUND=['sea','desert','mountain','city','river','road'].filter(has),THINGS=['boat','tree','leaf','house','door','lamp','fire','flower','cup','book','music','clock','thread','heart','fish','cat','fruit','gift'].filter(has);
   const AIR=['moon','sun','stars','bird','rain','snow','cloud','wind','kite'].filter(has);
 
@@ -733,12 +729,10 @@ function paint(cv,r,W=300,H=200){
   if(dark||has('stars'))for(let i=0;i<(has('stars')?46:14);i++)star(R(4,W-4),R(4,104),R(.18,has('stars')?.95:.45),i%5?pale:acc);
   const side=rnd()<.5?-1:1,dx=W/2+side*R(38,78),dy=has('moon')||has('sun')?R(52,62):R(48,58),dr=has('moon')||has('sun')?42:32;
   orb(dx,dy,dr);
-  const cloud=(x,y,s,f=pale,a=.92)=>at(x,y,s,()=>{
-    ellipse('#5a6a7a',2,7,34,9,a*.34);                                   /* shaded underside */
-    for(const[cx,cy,rx,ry]of[[-24,2,17,10],[-8,-6,20,13],[10,-8,19,12],[24,1,16,9],[0,3,30,10]])
-      ellipse(f,cx,cy,rx,ry,a);
-    for(const[cx,cy,rx,ry]of[[-14,-10,13,7],[6,-13,14,7]])ellipse('#ffffff',cx,cy,rx,ry,a*.75);
-    ellipse('#8a9aa8',4,7,27,6,a*.4)});
+  const cloud=(x,y,s,f=pale,a=.95)=>at(x,y,s,()=>{
+    const body='M-36 8C-44 8 -46 -4 -36 -6C-34 -16 -20 -19 -14 -11C-9 -21 8 -22 12 -12C20 -18 32 -11 29 -2C40 -2 41 8 32 8Z';
+    G(f,body,a);S('#4a2c14',1.3,body,.55);
+    S('#4a2c14',.9,'M-28 2q6 -6 12 0M-6 -4q7 -7 14 0M14 2q6 -5 11 0',.45)});
   if(has('cloud')||has('rain')||has('snow')){cloud(dx-side*86,34,1.15);cloud(dx+side*6,dy+dr*.72,.95);cloud(dx-side*138,62,.75)}else if(rnd()<.5)cloud(dx-side*96,R(30,52),.7,pale,.75);
   if(has('wind'))for(let i=0;i<5;i++){const y=26+i*19,x=R(-10,90);S(i%2?pale:acc2,1.6,`M${x} ${y}c40 -12 70 12 ${R(90,130)} 0c14 -5 10 -19 0 -16c-7 2 -5 11 2 9`,.85)}
 
@@ -804,7 +798,7 @@ function paint(cv,r,W=300,H=200){
   const show=THINGS.filter(k=>!(k==='leaf'&&THINGS.includes('tree')&&THINGS.length>2)).slice(0,3).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),x0=W/2-side*R(34,52);
   const spots=show.length===1?[[x0,188,1.12]]:show.length===2?[[W/2-72,184,.98],[W/2+68,188,1]]:[[54,180,.84],[150,190,.92],[246,182,.84]];
   show.forEach((k,i)=>{const[x,y,s]=spots[i];if(wet&&k!=='boat'&&k!=='fish'){G('#c9a66b',`M${x-58*s} ${y+5}Q${x-40*s} ${y-13} ${x} ${y-13}T${x+58*s} ${y+5}Q${x} ${y+15} ${x-58*s} ${y+5}Z`);G('#3f7a58',`M${x-50*s} ${y+1}Q${x-34*s} ${y-13} ${x} ${y-14}T${x+50*s} ${y+1}Q${x} ${y+8} ${x-50*s} ${y+1}Z`)}
-    if(k!=='fish')ellipse('#14060f',x+(wet?0:7*s),y+3,44*s,6.5*s,wet?.2:.3);   /* contact shadow / reflection */
+    ellipse('#4a2c14',x,y+3,40*s,4.5*s,.28);
     if(wet&&(k==='boat'))for(let j=0;j<5;j++)S(pale,1.1,`M${x-34*s+j*5} ${y+8+j*4}q16 3 34 0t34 0`,.4);
     at(x,k==='boat'?y-8:y,s,draw[k])});
   if(!show.length&&!GROUND.length&&time!=='winter')at(W/2-side*82,186,.8,draw.tree);
