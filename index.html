@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>baithak, poems by temporal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reading room for baithak, the poetry blog of temporal. Every post since 2001, searchable, in English and Urdu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Martel:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+/* Madder, brass and turquoise come from the rug; the wall is painted pistachio. */
+:root{
+  color-scheme:light dark;
+  --wall:light-dark(#dbe7d6,#210711);
+  --panel:light-dark(#edf4e9,#310c1b);
+  --ink:light-dark(#2b0b17,#f4e4c6);
+  --soft:light-dark(#5d3a44,#cfb39a);
+  --line:light-dark(#b3c6ad,#5a2434);
+  --madder:#6b1129; --madder-deep:#430a1b; --wool:#f7ead0;
+  --brass:light-dark(#8a5a0c,#e3b04b);
+  --accent:light-dark(#8f1a35,#f0bd5c);
+  --on-accent:light-dark(#fff4e0,#2b0b17);
+  --poem:1.12rem;
+  --serif:"Martel",Georgia,serif; --ui:"Hind",system-ui,sans-serif; --display:"Rozha One",Georgia,serif;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 1rem/1.55 var(--ui);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[lang=ur],.ur{font-family:var(--urdu);line-height:2.3}
+:root[lang=ur] body{font-family:var(--urdu);line-height:2.1}
+
+/* Header and rug */
+.top{background:var(--madder);color:var(--wool)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px clamp(16px,4vw,40px) 10px}
+.mark{margin:0;margin-inline-end:auto;display:flex;align-items:baseline;gap:.35em;font:400 clamp(2.1rem,9vw,3.6rem)/1.05 var(--display)}
+.mark .ur{font-size:.56em;line-height:1.7}
+.bar button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #f7ead055;border-radius:3px;background:none;color:inherit}
+.bar button svg{display:block;margin:auto}
+.lede{margin:0;padding:0 clamp(16px,4vw,40px) 16px;max-width:64ch;font-size:1.02rem}
+#rug{display:block;width:100%;touch-action:pan-y;cursor:pointer;background:var(--madder-deep)}
+.fringe{height:14px;background:repeating-linear-gradient(90deg,var(--wool) 0 2px,transparent 2px 7px);opacity:.75;mask:linear-gradient(#000 55%,transparent)}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:62px;padding:8px clamp(16px,4vw,40px) 12px}
+.cap p{margin:0;flex:1 1 230px}
+.cap button{min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--wool);color:var(--madder);font-weight:600}
+
+/* Controls */
+.tools{position:sticky;top:0;z-index:5;background:var(--wall);border-block-end:1px solid var(--line);padding:10px clamp(16px,4vw,40px) 8px}
+.row{display:flex;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+#q{flex:1;min-height:46px;padding:0 14px;border:1.5px solid var(--soft);border-radius:3px;background:var(--panel);font-size:1rem}
+#q::placeholder{color:var(--soft);opacity:1}
+.tools select{min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel)}
+.chips{overflow-x:auto;scrollbar-width:none;margin-inline:calc(clamp(16px,4vw,40px)*-1);padding-inline:clamp(16px,4vw,40px);padding-block:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:3px;background:none;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dot{flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 0 1.5px var(--panel)}
+.short{--c:#c43d4b}.verse{--c:#d9a441}.urdu{--c:#2f8c99}.prose{--c:#8b7280}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(16px,4vw,40px) 0;max-width:1500px}
+#count{margin:0;color:var(--soft)}
+#sort{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.away .tools,.away .sum,.away #any{display:none}
+
+/* Poems */
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 clamp(24px,4vw,56px);padding:0 clamp(16px,4vw,40px) 40px;max-width:1500px}
+#list h2{grid-column:1/-1;margin:34px 0 6px;font:400 clamp(2.4rem,9vw,4rem)/1 var(--display);color:var(--accent)}
+.item{padding:18px 0 22px;border-top:1px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 440px}
+.item .dot{margin-inline-start:3px}
+.item h3{margin:4px 0 8px;font:400 1.3rem/1.25 var(--display);overflow-wrap:anywhere}
+.item h3 a{text-decoration:none}
+.item:hover h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.meta{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:.94rem}
+.text{margin:0;white-space:pre-wrap;overflow-wrap:break-word;font:400 1rem/1.75 var(--serif);unicode-bidi:plaintext;text-align:start}
+.hasur{font-family:"Martel","Noto Nastaliq Urdu",serif;line-height:2.2}
+h3.hasur{font-family:"Rozha One","Noto Nastaliq Urdu",serif;line-height:1.9}
+.more{color:var(--accent);font-weight:600}
+.lead{grid-column:1/-1;padding:26px 0 34px;border-top:0;contain-intrinsic-size:auto 640px}
+.lead h3{font-size:clamp(1.9rem,7vw,3rem);line-height:1.12}
+.lead h3.hasur{line-height:1.8}
+.lead .text{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.7}
+mark{background:light-dark(#f3cd74,#7a4b10);color:inherit;border-radius:2px}
+.note{grid-column:1/-1;max-width:56ch;padding:30px 0}
+.note h2{margin:0 0 10px!important;font-size:2rem!important;line-height:1.2!important}
+.note p{margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;min-height:46px;margin-inline-end:8px;padding:0 18px;border:1.5px solid var(--accent);border-radius:3px;background:none;color:var(--accent);font-weight:600;text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+footer{background:var(--madder);color:var(--wool);padding:26px clamp(16px,4vw,40px) 40px}
+footer p{margin:0 0 8px;max-width:64ch}
+
+/* Pictures */
+canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel)}
+.item canvas.pic{margin-bottom:12px}
+.lead canvas.pic{margin-bottom:16px}
+.shelf{padding:18px clamp(16px,4vw,40px) 6px;max-width:1500px}
+.shelf h2{margin:0 0 10px;font:400 1.5rem/1.2 var(--display)}
+#subs{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+#subs button{flex:none;display:block;width:132px;padding:0;border:0;background:none;text-align:start}
+#subs canvas.pic{border:3px solid transparent;margin-bottom:6px}
+#subs button[aria-pressed=true] canvas.pic{border-color:var(--accent)}
+#subs button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
+#subs b{display:block;font-weight:600;line-height:1.3}
+#subs small{font-size:.9rem;color:var(--soft)}
+#capPic{flex:none;width:96px;border:2px solid var(--wool)}
+.away .shelf{display:none}
+@media(min-width:860px){.lead{display:grid;grid-template-columns:1.15fr 1fr;column-gap:clamp(28px,5vw,72px);grid-template-rows:auto auto auto 1fr}.lead canvas.pic{grid-row:1/5;margin:0}}
+
+/* Reader: the arch */
+#reader{width:min(100%,760px);max-width:none;height:100dvh;max-height:none;margin:0 auto;padding:0;border:0;background:var(--panel);color:var(--ink);overscroll-behavior:contain}
+#reader[open]{display:grid;grid-template-rows:1fr auto}
+#reader::backdrop{background:#210711e8}
+.page{overflow-y:auto;overscroll-behavior:contain;outline:0}
+.window{position:relative;background:var(--madder)}
+.window .pic{width:100%}
+.arch{position:absolute;inset:0 0 auto;display:block;width:100%;height:clamp(74px,18vw,120px);color:var(--madder)}
+.drawn{margin:10px clamp(22px,7vw,72px) 0;font-size:.96rem;color:var(--soft)}
+.arch .trim{stroke:#d9a441;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.leaf{padding:22px clamp(22px,7vw,72px) 56px}
+.leaf h2{margin:6px 0 20px;font:400 clamp(1.8rem,7.5vw,2.9rem)/1.15 var(--display);overflow-wrap:anywhere}
+.leaf h2:focus{outline:0}
+.leaf h2.hasur{font-family:"Rozha One","Noto Nastaliq Urdu",serif;line-height:1.8}
+.leaf .text{font-size:var(--poem);line-height:1.85}
+.leaf .text .hasur{line-height:2.4}
+.leaf .text img{display:block;max-width:100%;height:auto;margin:10px 0}
+.leaf .text u{text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:5px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.words button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:3px;background:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.acts .btn{margin:0}
+.foot{display:flex;gap:4px;justify-content:space-between;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--madder);color:var(--wool)}
+.foot button{min-width:48px;min-height:48px;padding:0 10px;border:0;border-radius:3px;background:none;color:inherit;font-weight:500}
+.foot button:disabled{opacity:.35}
+[dir=rtl] .flip{transform:scaleX(-1)}
+#toast{position:fixed;inset-inline:16px;bottom:76px;z-index:20;width:fit-content;max-width:90vw;margin:0 auto;padding:10px 18px;border:0;border-radius:3px;background:var(--ink);color:var(--wall)}
+@media(min-width:760px){#reader{height:min(100dvh,960px);margin-block:auto}}
+@media(max-width:520px){#year{width:108px;padding:0 6px}}
+@media(max-height:520px){.tools{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media print{.top,.tools,footer,.foot,.acts,.words{display:none}}
+</style>
+</head>
+<body>
+<a class="sr" href="#list" id="skip" data-t="skip">Skip to the poems</a>
+<header class="top">
+  <div class="bar">
+    <h1 class="mark"><span>baithak</span><span class="ur" lang="ur" dir="rtl">بیٹھک</span></h1>
+    <button id="lang" lang="ur" class="ur" style="line-height:1.4">اردو</button>
+    <button id="theme" data-l="theme" aria-label="Switch between day and night"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  </div>
+  <p class="lede" data-t="lede">Poems by temporal, gathered from the blog baithak. Every knot in this rug is one post: the newest at the top, 2001 at the bottom edge.</p>
+  <canvas id="rug" role="img" data-l="rug" aria-label="A rug in which every knot is one post from the blog. The list below holds the same posts."></canvas>
+  <div class="fringe" aria-hidden="true"></div>
+  <div class="cap"><canvas class="pic" id="capPic" aria-hidden="true" hidden></canvas><p id="cap" aria-live="off"></p><button id="capGo" hidden data-t="read">Read</button><button id="any" data-t="any">Surprise me</button><button id="keep" data-t="keep" hidden>Save a complete copy</button></div>
+</header>
+
+<div class="tools" role="search">
+  <div class="row main">
+    <label class="sr" for="q" data-t="searchL">Search the poems</label>
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-p="search" placeholder="Search a word, a line, a title">
+    <label class="sr" for="year" data-t="yearL">Year</label>
+    <select id="year"><option value="" data-t="years">All years</option></select>
+  </div>
+  <div class="row chips" id="chips" role="group" data-l="show" aria-label="Show"></div>
+</div>
+<section class="shelf" id="shelf" aria-labelledby="sh" hidden><h2 id="sh" data-t="browse">Browse by picture</h2><div id="subs" role="group" aria-labelledby="sh"></div></section>
+<div class="sum"><p id="count" role="status"></p><button id="sort"></button></div>
+<main id="list" tabindex="-1"></main>
+<div id="end" aria-hidden="true" style="height:1px"></div>
+<footer>
+  <p data-t="rights">The poems belong to temporal. This page reads them live from the blog and links each one back to its original post.</p>
+  <p><a href="https://baithak.blogspot.com/" target="_blank" rel="noopener">baithak.blogspot.com</a></p>
+</footer>
+
+<dialog id="reader" aria-labelledby="rt">
+  <div class="page" id="page" tabindex="-1">
+    <div class="window"><canvas class="pic" id="rp" role="img"></canvas><svg class="arch" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H400V110H386Q388 84 362 82Q362 60 332 60Q330 42 296 42Q290 28 256 28Q236 26 200 8Q164 26 144 28Q110 28 104 42Q70 42 68 60Q38 60 38 82Q12 84 14 110H0Z"/><path class="trim" d="M386 110Q388 84 362 82Q362 60 332 60Q330 42 296 42Q290 28 256 28Q236 26 200 8Q164 26 144 28Q110 28 104 42Q70 42 68 60Q38 60 38 82Q12 84 14 110"/></svg></div>
+    <p class="drawn" id="rd"></p>
+    <article class="leaf">
+      <div class="meta" id="rm"></div>
+      <h2 id="rt" tabindex="-1"></h2>
+      <div class="text" id="rx"></div>
+      <div class="words" id="rw"></div>
+      <div class="acts">
+        <button class="btn solid" id="save"></button>
+        <button class="btn" id="share" data-t="share">Share</button>
+        <button class="btn" id="pic" data-t="pic">Save the picture</button>
+        <button class="btn" id="speak"></button>
+        <a class="btn" id="orig" target="_blank" rel="noopener" data-t="orig">See it on the blog</a>
+      </div>
+    </article>
+  </div>
+  <div class="foot">
+    <button id="prev" data-l="prev" aria-label="Previous poem"><svg class="flip" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <button id="less" data-l="less" aria-label="Smaller text">A−</button>
+    <button id="close" data-t="close">Close</button>
+    <button id="morebig" data-l="bigger" aria-label="Larger text" style="font-size:1.25rem">A+</button>
+    <button id="next" data-l="next" aria-label="Next poem"><svg class="flip" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const PAGE=document.documentElement.outerHTML;   /* this page as it arrived, for the complete copy */
+/* ---------- Settings ---------- */
+const BLOG='https://baithak.blogspot.com', STORE='baithak-reader', VER=1, STEP=250, WORKERS=4;
+
+/* ---------- Words on the page ---------- */
+const T={en:{
+  skip:'Skip to the poems',lede:'Poems by temporal, gathered from the blog baithak. Every knot in this rug is one post: the newest at the top, 2001 at the bottom edge.',
+  theme:'Switch between day and night',rug:'A rug in which every knot is one post from the blog. The list below holds the same posts.',
+  read:'Read',any:'Surprise me',searchL:'Search the poems',search:'Search a word, a line, a title',yearL:'Year',years:'All years',show:'Show',
+  newest:'Newest first',oldest:'Oldest first',poems:'All poems',short:'Short poems',verse:'Longer poems',urdu:'Urdu and bilingual',day:'On this day',saved:'Saved',prose:'Essays and articles',all:'Everything',
+  rights:'The poems belong to temporal. This page reads them live from the blog and links each one back to its original post.',
+  prev:'Previous poem',next:'Next poem',less:'Smaller text',bigger:'Larger text',close:'Close',save:'Save',unsave:'Saved',share:'Share',listen:'Listen',stop:'Stop',orig:'See it on the blog',
+  weaving:(a,b)=>`Weaving in the archive: ${a} of ${b} posts so far. You can read and search while it fills.`,opening:'Opening the archive.',
+  touch:'Touch any knot to see which poem it is.',more:'Keep reading',untitled:'Untitled',copied:'Link copied',browse:'Browse by picture',pic:'Save the picture',keep:'Save a complete copy',keeping:'Putting every post into one file.',kept:(n,mb)=>`Saved. ${fmt(n)} posts are inside the file (${mb} MB).`,
+  drawn:w=>`Drawn from this poem\u2019s words: ${w}. The rosette has a petal for each word and a ring for each line, up to eight lines.`,shape:'Drawn from the shape of this poem: a petal for each word and a ring for each line, up to eight lines.',
+  n:(a)=>a===1?'1 post':`${fmt(a)} posts`,np:(a)=>a===1?'1 poem':`${fmt(a)} poems`,
+  none:'Nothing here yet',noneT:'No poem matches this search. Try fewer words, or look through everything.',noneS:'Open a poem and choose Save. It will be kept here, on this device.',clear:'Clear the search',
+  off:'Open this page in your web browser',offT:'The poems come straight from temporal\u2019s blog, and this preview is not able to reach it. Save the file, then open it in Chrome, Safari, Firefox or Edge with an internet connection.',retry:'Try again',visit:'Go to the blog',
+  part:(a,b)=>`${a} of ${b} posts are here. The rest did not arrive.`,sayWord:'Find poems with this word'
+},ur:{
+  skip:'سیدھا نظموں پر جائیں',lede:'ٹیمپورل کی نظمیں، ان کے بلاگ سے۔ اس قالین کی ہر گرہ ایک تحریر ہے۔ سب سے نئی اوپر، 2001 نیچے۔',
+  theme:'دن اور رات کا رنگ بدلیں',rug:'ایک قالین جس کی ہر گرہ بلاگ کی ایک تحریر ہے۔ یہی تحریریں نیچے فہرست میں ہیں۔',
+  read:'پڑھیں',any:'کوئی بھی نظم',searchL:'نظموں میں تلاش',search:'لفظ، مصرع یا عنوان تلاش کریں',yearL:'سال',years:'تمام سال',show:'دکھائیں',
+  newest:'نئی پہلے',oldest:'پرانی پہلے',poems:'تمام نظمیں',short:'مختصر نظمیں',verse:'طویل نظمیں',urdu:'اردو اور دو زبانی',day:'آج کی تاریخ',saved:'محفوظ',prose:'مضامین',all:'سب کچھ',
+  rights:'نظموں کے حقوق ٹیمپورل کے ہیں۔ یہ صفحہ انھیں براہِ راست ان کے بلاگ سے پڑھتا ہے اور ہر نظم اصل تحریر سے جڑی ہے۔',
+  prev:'پچھلی نظم',next:'اگلی نظم',less:'چھوٹے حروف',bigger:'بڑے حروف',close:'بند کریں',save:'محفوظ کریں',unsave:'محفوظ ہے',share:'بھیجیں',listen:'سنیں',stop:'روکیں',orig:'بلاگ پر دیکھیں',
+  weaving:(a,b)=>`قالین بُنا جا رہا ہے: ${b} میں سے ${a} تحریریں آ چکی ہیں۔ اس دوران آپ پڑھ اور تلاش کر سکتے ہیں۔`,opening:'ذخیرہ کھل رہا ہے۔',
+  touch:'کسی بھی گرہ کو چھو کر نظم دیکھیں۔',more:'مزید پڑھیں',untitled:'بلا عنوان',copied:'لنک نقل ہو گیا',browse:'تصویر سے تلاش',pic:'تصویر محفوظ کریں',keep:'مکمل نقل محفوظ کریں',keeping:'تمام تحریریں ایک فائل میں رکھی جا رہی ہیں۔',kept:(n,mb)=>`محفوظ ہو گیا۔ فائل میں ${fmt(n)} تحریریں ہیں (${mb} MB)۔`,
+  drawn:w=>`اس نظم کے الفاظ سے بنی تصویر: ${w}۔ ہر مصرع ایک دائرہ ہے اور ہر لفظ ایک پنکھڑی۔`,shape:'اس نظم کی شکل سے بنی تصویر: ہر مصرع ایک دائرہ ہے اور ہر لفظ ایک پنکھڑی۔',
+  n:(a)=>`${fmt(a)} تحریریں`,np:(a)=>`${fmt(a)} نظمیں`,
+  none:'یہاں ابھی کچھ نہیں',noneT:'اس تلاش سے کوئی نظم نہیں ملی۔ کم الفاظ آزمائیں یا سب کچھ دیکھیں۔',noneS:'کوئی نظم کھولیں اور محفوظ کریں۔ وہ اسی آلے پر یہاں رہے گی۔',clear:'تلاش صاف کریں',
+  off:'یہ صفحہ اپنے براؤزر میں کھولیں',offT:'نظمیں براہِ راست ٹیمپورل کے بلاگ سے آتی ہیں اور یہ پیش منظر وہاں تک نہیں پہنچ سکتا۔ فائل محفوظ کریں، پھر انٹرنیٹ کے ساتھ کروم، سفاری، فائرفاکس یا ایج میں کھولیں۔',retry:'دوبارہ کوشش',visit:'بلاگ پر جائیں',
+  part:(a,b)=>`${b} میں سے ${a} تحریریں موجود ہیں۔ باقی نہیں پہنچ سکیں۔`,sayWord:'اس لفظ والی نظمیں'
+}};
+
+/* ---------- Small helpers ---------- */
+const $=id=>document.getElementById(id);
+const pref={get(k,d){try{const v=localStorage.getItem('baithak.'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('baithak.'+k,JSON.stringify(v))}catch{}}};
+let lang=pref.get('lang','en'); if(!T[lang])lang='en';
+const t=k=>T[lang][k];
+const fmt=n=>Number(n).toLocaleString('en-CA');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>h.replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[’‘`]/g,"'").toLowerCase();
+const AR=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/;
+const dayOf=d=>new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));
+const dates={en:new Intl.DateTimeFormat('en-CA',{day:'numeric',month:'long',year:'numeric'}),ur:new Intl.DateTimeFormat('ur-PK-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
+const dateText=r=>dates[lang].format(dayOf(r.d));
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let toastT; const toast=m=>{const e=$('toast');e.textContent=m;($('reader').open?$('reader'):document.body).append(e);e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)};
+
+/* ---------- Turning a blog post into clean lines ----------
+   Only text, italics, bold, links and pictures survive, so nothing in a post can run as code. */
+const BLOCK=/^(P|DIV|LI|UL|OL|BLOCKQUOTE|H[1-6]|TR|TABLE|PRE|HR|SECTION|ARTICLE|CENTER)$/;
+const safeUrl=u=>{try{const x=new URL(u,BLOG);return /^https?:$/.test(x.protocol)?x.href:''}catch{return ''}};
+function toLines(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('.blogger-post-footer,script,style,noscript,form,object').forEach(e=>e.remove());
+  const breaks=doc.querySelectorAll('br,p,div,li').length;
+  const loose=(doc.body.textContent.trim().match(/\S[ \t]*\r?\n/g)||[]).length;
+  const keep=loose>breaks;               /* some posts use bare line breaks and no tags at all */
+  const walk=(n,pre)=>{let out='';for(const c of n.childNodes){
+    if(c.nodeType===3){const s=c.data.replace(/\r\n?/g,'\n');out+=esc(pre?s:s.replace(/[ \t\n]+/g,' '));continue}
+    if(c.nodeType!==1)continue;
+    const g=c.tagName;
+    if(g==='BR'){out+='\n';continue}
+    if(g==='IMG'){const u=safeUrl(c.getAttribute('src')||'').replace(/^http:/,'https:');if(u&&c.getAttribute('width')!=='1')out+=`\n<img loading="lazy" alt="${esc(c.getAttribute('alt')||'')}" src="${esc(u)}">\n`;continue}
+    if(g==='IFRAME'||g==='EMBED'){const u=safeUrl(c.getAttribute('src')||'');if(u)out+=`\n<a target="_blank" rel="noopener" href="${esc(u)}">Video</a>\n`;continue}
+    let s=walk(c,pre||g==='PRE');
+    const st=c.getAttribute('style')||'';
+    if(s.trim()){
+      if(g==='A'){const u=safeUrl(c.getAttribute('href')||'');if(c.hasAttribute('href')&&u)s=`<a target="_blank" rel="noopener" href="${esc(u)}">${s}</a>`}
+      else if(g==='I'||g==='EM'||/font-style:\s*italic/i.test(st))s=`<i>${s}</i>`;
+      else if(g==='B'||g==='STRONG'||/font-weight:\s*(bold|[6-9]00)/i.test(st))s=`<b>${s}</b>`;
+    }
+    if(g==='LI')s='• '+s.trimStart();
+    if(BLOCK.test(g))s=(/^(P|BLOCKQUOTE|H[1-6])$/.test(g)?'\n\n':'\n')+s+(/^(P|BLOCKQUOTE|H[1-6])$/.test(g)?'\n\n':'\n');
+    out+=s}
+    return out};
+  return walk(doc.body,keep).replace(/[ \t]*\n[ \t]*/g,'\n').split('\n');
+}
+const ROMAN=new Set('hai hay hain haiN kay ka ko kou mein maiN nahin nahiN nahi tum hum aur yeh woh dil kya kuch meri mera meray teri tera teray ik aik phir jou magar lekin kahan yahan kaheeN hoti hota raha rahi rahay gaya gayi apnay apni apna koi bhi tou kaisay sab zindagi muhabbat ishq khuda sukoon raat khwaab'.toLowerCase().split(' '));
+const MONTH='jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december';
+const only=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function toRecord(e){
+  const id=(e.id.$t.match(/post-(\d+)/)||[])[1]||e.id.$t;
+  const alt=(e.link||[]).find(l=>l.rel==='alternate');
+  const raw=((e.title&&e.title.$t)||'').trim();
+  let title=raw.replace(new RegExp(`\\s*/\\s*(${MONTH})\\.?\\s*\\d{1,2}\\s*$`,'i'),'').trim();
+  const prompts=[];let haiku=false;
+  let rows=toLines((e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'').map(h=>({h,p:plain(h).replace(/\u00a0/g,' ').trim()}));
+  const first=rows.findIndex(r=>r.p);
+  if(first>=0&&raw&&only(rows[first].p)===only(raw)&&rows.filter(r=>r.p).length>1)rows.splice(first,1);
+  rows=rows.filter(r=>{
+    if(/^(https?:\/\/)?(www\.)?(baithuk\.wordpress|baithak\.blogspot)\.com\/?$/i.test(r.p))return false;
+    if(/^#[\p{L}\p{N}_]+/u.test(r.p)&&!r.p.replace(/#[\p{L}\p{N}_]+/gu,'').replace(/\([^)]*\)/g,'').replace(/[\s,.;:|/]/g,'')){
+      for(const m of r.p.matchAll(/#[\p{L}\p{N}_]+\s*\(([^)]+)\)/gu))prompts.push(m[1].trim());
+      if(/#(\w*ku(challenge|feels)?|senryu|micropoetry|bravewrite|tpoem)\b/i.test(r.p))haiku=true;
+      return false}
+    return true});
+  if(!prompts.length&&/\S \/ \S/.test(title)){const w=title.split(/\s+\/\s+/);if(w.length<=5&&w.every(x=>x.length<26))prompts.push(...w)}
+  const h=rows.map(r=>r.h).join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
+  const x=rows.map(r=>r.p).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(!title)title=(x.split('\n').find(Boolean)||'').slice(0,60);
+  return{i:id,t:title,u:safeUrl((alt&&alt.href)||BLOG),d:e.published.$t.slice(0,10),s:e.published.$t,h,x,p:[...new Set(prompts)],k:kindOf(rows,x,haiku)};
+}
+/* Poem or prose: poems are mostly short lines. Prose that holds a run of verse counts as a poem, so none are lost. */
+function kindOf(rows,x,haiku){
+  const L=rows.filter(r=>r.p);
+  if(!L.length)return'prose';
+  const linky=r=>/^(https?:|www\.)/i.test(r.p)||/^\s*(<[ib]>)*<a [^>]*>[^<]*<\/a>(<\/[ib]>)*\W*$/.test(r.h);
+  const short=(r,n)=>r.p.length<=n&&!linky(r)&&!/^[•\-*\d]+[.)]?\s/.test(r.p);
+  let poem=haiku;
+  if(!poem&&L.filter(linky).length<L.length/2){
+    const share=L.filter(r=>short(r,72)).length/L.length;
+    if(L.length>=2&&share>=.7)poem=true;
+    else if(L.length===1&&L[0].p.length<60&&!/<img/.test(L[0].h))poem=true;
+    else{let run=0;for(const r of L){run=short(r,52)?run+1:0;if(run>=5){poem=true;break}}}
+  }
+  if(!poem)return'prose';
+  const letters=x.replace(/[^\p{L}]/gu,''),ar=(letters.match(new RegExp(AR.source,'g'))||[]).length;
+  const words=x.toLowerCase().match(/[a-z']+/g)||[],ro=words.filter(w=>ROMAN.has(w)).length;
+  if(ar>letters.length*.2||(ro>=3&&ro/words.length>.07))return'urdu';
+  return L.length<=7?'short':'verse';
+}
+
+/* ---------- Keeping a copy on this device, so later visits open at once ---------- */
+const db={open(){return this.p||=new Promise((ok,no)=>{const r=indexedDB.open(STORE,VER);r.onupgradeneeded=()=>{const d=r.result;for(const n of[...d.objectStoreNames])d.deleteObjectStore(n);d.createObjectStore('posts',{keyPath:'i'});d.createObjectStore('meta')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  async run(store,mode,f){try{const d=await this.open();return await new Promise((ok,no)=>{const x=d.transaction(store,mode),q=f(x.objectStore(store));x.oncomplete=()=>ok(q&&q.result);x.onerror=x.onabort=()=>no(x.error)})}catch{return undefined}},
+  all(){return this.run('posts','readonly',s=>s.getAll())},
+  put(rs){return this.run('posts','readwrite',s=>{for(const r of rs)s.put({i:r.i,t:r.t,u:r.u,d:r.d,s:r.s,h:r.h,x:r.x,p:r.p,k:r.k})})},
+  drop(ids){return this.run('posts','readwrite',s=>{for(const i of ids)s.delete(i)})},
+  meta(k,v){return v===undefined?this.run('meta','readonly',s=>s.get(k)):this.run('meta','readwrite',s=>{s.put(v,k)})}};
+
+/* ---------- Reading the blog's own feed ---------- */
+let cbN=0;
+function ask(start,n,extra=''){return new Promise((ok,no)=>{
+  const name='baithakFeed'+(++cbN),s=document.createElement('script');
+  const done=()=>{clearTimeout(timer);s.remove();window[name]=()=>{}};
+  const timer=setTimeout(()=>{done();no(Error('slow'))},45000);
+  window[name]=d=>{done();ok({total:+d.feed.openSearch$totalResults.$t,posts:d.feed.entry||[]})};
+  s.onerror=()=>{done();no(Error('blocked'))};
+  s.src=`${BLOG}/feeds/posts/default?alt=json-in-script&callback=${name}&start-index=${start}&max-results=${n}${extra}`;
+  document.head.append(s)})}
+async function askAgain(start,n,tries=3){for(let a=1;;a++){try{return await ask(start,n)}catch(e){if(a>=tries)throw e;await new Promise(r=>setTimeout(r,700*a*a));}}}
+
+const recs=new Map();
+/* ---------- A picture for every poem ----------
+   Each picture is drawn from the poem's own words. Words such as moon, river or lamp choose what appears.
+   The rosette is the shape of the poem itself: one ring for each line, one petal for each word. */
+const SUBJ={
+moon:['Moon','چاند','moon moonlight moonlit fullmoon crescent lunar chaand chand mahtab','چاند چاندنی ماہتاب'],
+sun:['Sun','سورج','sun sunlight sunrise sunset dawn sunshine morning daylight solstice suraj aftab subah sahar','سورج آفتاب صبح سحر دھوپ'],
+stars:['Stars','ستارے','star stars starlight constellation galaxy andromeda cosmos universe sitara sitaray taray tare','ستارہ ستارے تارے کہکشاں'],
+bird:['Birds','پرندے','bird birds sparrow crow dove doves swallow nightingale parrot robin geese goose owl hawk eagle wings wing feather feathers nest bulbul parinda parinday kabootar','پرندہ پرندے بلبل کبوتر پر'],
+rain:['Rain','بارش','rain rains raindrop raindrops rainy monsoon drizzle downpour deluge storm thunder puddle umbrella barish barsaat sawan','بارش برسات ساون'],
+snow:['Snow','برف','snow snows snowflake snowflakes snowy winter frost frosty ice icy blizzard frozen baraf barf','برف سردی'],
+cloud:['Clouds','بادل','cloud clouds cloudy fog foggy mist misty haze badal','بادل دھند'],
+wind:['Wind','ہوا','wind winds windy breeze gust gale hawa sabaa','ہوا صبا آندھی'],
+sea:['Sea','سمندر','sea seas ocean oceans wave waves tide tides beach shore coast coastal island lighthouse samundar samandar saahil lehrain mauj','سمندر ساحل لہریں موج دریا'],
+river:['Rivers','ندی','river rivers stream streams creek brook lake pond waterfall water waters bridge darya nadi pani','ندی پانی جھیل'],
+mountain:['Mountains','پہاڑ','mountain mountains hill hills peak peaks summit valley cliff alpine pahar','پہاڑ وادی'],
+desert:['Desert','صحرا','desert deserts dune dunes sand sands oasis mirage caravan sehra registan','صحرا ریت کارواں'],
+city:['City','شہر','city cities street streets town bazaar karachi lahore delhi toronto mosque masjid temple minaret church downtown skyline shehar shehr gali','شہر گلی بازار کراچی لاہور مسجد'],
+road:['Roads','راستہ','road roads path paths journey travel traveller traveler wander footsteps footprints walk walking highway trail safar musafir raah raasta rasta','راستہ سفر مسافر راہ'],
+tree:['Trees','درخت','tree trees maple oak pine cedar forest woods branch branches evergreen willow banyan cypress orchard sapling roots darakht','درخت پیڑ جنگل شاخ'],
+leaf:['Autumn leaves','پتے','leaf leaves autumn foliage october patta pattay khizaan','پتا پتے خزاں'],
+flower:['Flowers','پھول','flower flowers rose roses blossom blossoms petal petals lotus jasmine tulip lily dahlia zinnia peony bloom blooms garden gardens spring meadow bouquet daisy sunflower phool gulab gul bahar chaman','پھول گلاب گل بہار چمن باغ'],
+lamp:['Lamps','چراغ','lamp lamps candle candles lantern lanterns diya diwali flicker glow chiragh charagh diye shama','چراغ شمع دیا دیے'],
+fire:['Fire','آگ','fire fires flame flames ember embers fireplace bonfire hearth burning ash ashes aag shola raakh','آگ شعلہ راکھ'],
+boat:['Boats','کشتی','boat boats ship ships sail sails sailing sailor ferry harbour harbor anchor canoe raft fishing kashti','کشتی ناؤ جہاز'],
+house:['Home','گھر','home homes house houses roof room family village cottage haveli courtyard mother father grandmother neighbour ghar makaan maaN abba amma','گھر مکان ماں آنگن'],
+door:['Doors and windows','دروازہ','door doors window windows gate threshold knock knocking keyhole key lock unlock curtain curtains darwaza khirki khidki dar','دروازہ کھڑکی در دستک'],
+cup:['Tea','چائے','tea coffee cup cups chai mug kettle samovar brew sip saucer qahwa','چائے پیالی قہوہ'],
+book:['Words and books','کتاب','book books word words poem poems poet poets poetry verse ode pen ink page pages write writes writing written writer letter letters scribe library story stories lexicographer haiku ghazal kitaab kitab qalam lafz alfaaz shair nazm','کتاب قلم لفظ الفاظ شاعر نظم غزل کہانی'],
+music:['Music','موسیقی','music song songs sing singing melody tune sitar guitar piano violin drum drums tabla flute raga rhythm note notes timbre cadence lullaby symphony geet raag naghma saaz','گیت نغمہ راگ ساز سر'],
+clock:['Time','وقت','time clock hour hours minute minutes moment moments yesterday tomorrow forever eternity ephemeral memory memories waqt lamha lamhay lamhe yaad yaadaiN yaadein','وقت لمحہ لمحے یاد یادیں'],
+thread:['Thread and cloth','دھاگا','thread threads weave weaving woven wool yarn knit stitch sew silk quilt shawl fabric cloth tapestry loom needle rug carpet scarf stocking velvet corduroy dhaga','دھاگا دھاگہ کپڑا چادر ریشم'],
+heart:['Love','محبت','heart hearts love loves lover lovers beloved kiss embrace hug hugs romance valentine dil muhabbat mohabbat ishq pyar pyaar','دل محبت عشق پیار'],
+fish:['Fish','مچھلی','fish fishes salmon trout koi whale dolphin machli','مچھلی'],
+cat:['Cats','بلی','cat cats kitten kittens feline paw paws purr meow billi','بلی'],
+fruit:['Fruit and harvest','پھل','fruit fruits apple apples mango mangoes pomegranate orange oranges berry berries grapes harvest feast bread honey nectar sugar anaar','پھل آم انار'],
+kite:['Kites','پتنگ','kite kites patang','پتنگ'],
+gift:['Gifts','تحفہ','gift gifts present presents ribbon wrap wrapped wrapping birthday celebrate celebration festive festoon christmas santa offering tohfa','تحفہ سالگرہ']};
+const WORDMAP=new Map();for(const k in SUBJ){for(const w of(SUBJ[k][2]+' '+SUBJ[k][3]).split(' '))WORDMAP.set(norm(w),k)}
+function subjects(r){const m=new Map();for(const w of norm(r.t+' '+r.x).match(/[\p{L}']+/gu)||[]){const k=WORDMAP.get(w);if(k&&!m.has(k))m.set(k,w)}return m}
+const seedOf=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const dice=a=>()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+/* sky top, sky low, disc, far, mid, near, dark line, accent, second accent, pale */
+const LIGHT={
+night:['#131c45','#3a3b7c','#f6e7bd','#2a2f66','#1d3d5c','#132a3d','#0b1328','#e8b04a','#d5607a','#fbf1d6'],
+dawn:['#f0a58f','#fbdcae','#c8324a','#c98397','#8b6a93','#4c4a74','#33244a','#c8324a','#f3b63f','#fff3dc'],
+day:['#69b9bd','#cfe9da','#e9a62d','#7fb7a0','#3f8f7a','#22635c','#123c40','#d8443f','#f2b632','#fff6e0'],
+dusk:['#7d1c3f','#ef8a4c','#fbd27a','#a53a55','#6c2148','#42143a','#270a24','#f3b63f','#2f8c99','#fdeccb'],
+monsoon:['#2e5562','#8fb2ac','#e6dfc0','#4f7f80','#2f6460','#1d4645','#0f2a2e','#e3a83c','#c9506a','#f1f1dc'],
+winter:['#8fb0ca','#e8edf0','#c8324a','#b5c8d8','#f2f5f5','#ffffff','#2c3e5b','#b8263f','#d79a2e','#ffffff'],
+spring:['#f3c9c9','#f8ecd2','#d8443f','#a9c79b','#6da06f','#3f7a58','#1f4a3c','#c2305a','#e9a62d','#fff8ea'],
+lapis:['#1c4a86','#5fa3bd','#f4d27a','#2f6f9e','#1f5478','#163b57','#0c2338','#e3a83c','#d9574f','#fbf1d6']};
+const TAU=Math.PI*2;
+function paint(cv,r,W=300,H=200){
+  const c=cv.getContext('2d'),q=cv.width/W;c.setTransform(q,0,0,cv.height/H,0,0);c.lineCap=c.lineJoin='round';c.globalAlpha=1;
+  const rnd=dice(seedOf(r.i+r.t)),has=k=>r.m.has(k),pick=a=>a[rnd()*a.length|0],R=(a,b)=>a+rnd()*(b-a);
+  const time=has('snow')?'winter':has('rain')?'monsoon':has('moon')||has('stars')?'night':has('sun')?'dawn':has('lamp')||has('fire')?pick(['night','dusk']):has('leaf')?'dusk':has('flower')?pick(['spring','day']):has('desert')?pick(['dusk','dawn']):has('sea')||has('boat')||has('fish')?pick(['lapis','day','dusk']):pick(Object.keys(LIGHT));
+  const[top,low,disc,far,mid,near,ink,acc,acc2,pale]=LIGHT[time],dark=!/day|spring|winter|dawn/.test(time);
+  const G=(f,d,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.fill(new Path2D(d));c.globalAlpha=1};
+  const S=(f,w,d,a=1)=>{c.globalAlpha=a;c.strokeStyle=f;c.lineWidth=w;c.stroke(new Path2D(d));c.globalAlpha=1};
+  const O=(f,x,y,s,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.arc(x,y,s,0,TAU);c.fill();c.globalAlpha=1};
+  const at=(x,y,s,f,turn=0)=>{c.save();c.translate(x,y);c.rotate(turn);c.scale(s,Math.abs(s));f();c.restore()};
+  const petal=(l,w)=>`M0 0C${w} ${-l*.35} ${w} ${-l*.75} 0 ${-l}C${-w} ${-l*.75} ${-w} ${-l*.35} 0 0Z`;
+  const bloom=(x,y,s,f=acc,g=acc2,n=6)=>at(x,y,s,()=>{for(let i=0;i<n;i++)at(0,0,1,()=>{G(f,petal(9,5));S(pale,.5,'M0 -2V-6',.6)},i/n*TAU);O(g,0,0,2.6);O(ink,0,0,1)});
+  const star=(x,y,s,f=pale)=>at(x,y,s,()=>G(f,'M0 -5L1.2 -1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2 -1.2Z'));
+  /* the poem's own rosette */
+  const lines=r.x.split('\n').map(l=>l.match(/[\p{L}\p{N}'’]+/gu)||[]).filter(l=>l.length).slice(0,8);
+  const rosette=(x,y,rad,cols)=>{const n=Math.max(1,lines.length),core=rad*.16,step=(rad-core)/n;
+    O(cols[0],x,y,rad*1.06);S(cols[1],rad*.018,`M${x-rad*1.13} ${y}a${rad*1.13} ${rad*1.13} 0 1 0 ${rad*2.26} 0a${rad*1.13} ${rad*1.13} 0 1 0 ${-rad*2.26} 0`,.8);
+    for(let j=n-1;j>=0;j--){const w=lines[j]||['o'],m=Math.min(28,w.length),end=core+step*(j+1);
+      for(let i=0;i<m;i++){const l=end*(.8+.2*Math.min(9,w[i].length)/9),wd=Math.min(l*.62,Math.tan(Math.min(1.2,Math.PI/m))*l*.62);
+        at(x,y,1,()=>{G(cols[1+j%3],petal(l,wd));S(cols[4],Math.max(.35,rad*.012),petal(l,wd),.55);S(cols[4],Math.max(.3,rad*.01),`M0 ${-l*.62}V${-l*.86}`,.6)},(i+j*.5)/m*TAU)}}
+    O(cols[4],x,y,core);O(cols[2],x,y,core*.62)};
+  const g=c.createLinearGradient(0,0,0,H*.8);g.addColorStop(0,top);g.addColorStop(1,low);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const GROUND=['sea','desert','mountain','city','river','road'].filter(has),THINGS=['boat','tree','leaf','house','door','lamp','fire','flower','cup','book','music','clock','thread','heart','fish','cat','fruit','gift'].filter(has);
+  const AIR=['moon','sun','stars','bird','rain','snow','cloud','wind','kite'].filter(has);
+
+  if(!GROUND.length&&!THINGS.length&&!AIR.length){                 /* no picture words: the rosette takes the whole page */
+    c.fillStyle=near;c.fillRect(0,0,W,H);const kind=rnd()*3|0,u=pick([25,30]);
+    for(let y=0;y<=H+u;y+=u)for(let x=0;x<=W+u;x+=u){const o=kind===1&&(y/u)%2?u/2:0;at(x+o,y,u/30,()=>{
+      if(kind===0){S(mid,1.6,'M-10 -10H10V10H-10Z');S(mid,1.6,'M0 -14.2L14.2 0L0 14.2L-14.2 0Z');O(far,0,0,2.4)}
+      else if(kind===1){S(mid,1.8,'M0 -15C10 -8 14 -4 15 0C14 4 10 8 0 15C-10 8 -14 4 -15 0C-14 -4 -10 -8 0 -15Z');for(let i=0;i<5;i++)at(0,1,1,()=>G(far,petal(6,2.6)),i/5*TAU)}
+      else{for(let i=0;i<8;i++)at(0,0,1,()=>S(mid,1.4,'M0 -4L3 -9L0 -14L-3 -9Z'),i/8*TAU)}})}
+    for(const[x,y]of[[0,0],[W,0],[0,H],[W,H]]){O(top,x,y,44);O(acc,x,y,40);O(near,x,y,36);for(let i=0;i<16;i++)at(x,y,1,()=>G(i%2?acc:acc2,petal(32,5)),i/16*TAU);O(pale,x,y,8)}
+    rosette(W/2,H/2,78,[top,acc,pale,acc2,ink]);return}
+
+  /* sky */
+  for(let i=0;i<3;i++)G(pale,`M0 ${70+i*24}Q${W*R(.2,.5)} ${50+i*24} ${W*.6} ${68+i*24}T${W} ${60+i*24}V200H0Z`,.07);
+  if(dark||has('stars'))for(let i=0;i<(has('stars')?46:14);i++)star(R(4,W-4),R(4,104),R(.18,has('stars')?.95:.45),i%5?pale:acc);
+  const side=rnd()<.5?-1:1,dx=W/2+side*R(38,78),dy=has('moon')||has('sun')?R(52,62):R(48,58),dr=has('moon')||has('sun')?42:32;
+  O(disc,dx,dy,dr*1.5,.16);O(disc,dx,dy,dr*1.28,.2);
+  rosette(dx,dy,dr,[disc,has('moon')||time==='night'?'#e9cf8c':acc,pale,has('moon')?'#d9b970':acc2,ink]);
+  const cloud=(x,y,s,f=pale,a=.92)=>at(x,y,s,()=>{G(f,'M-34 8C-44 8 -44 -5 -33 -5C-33 -17 -17 -20 -12 -11C-7 -22 12 -21 13 -9C22 -15 33 -7 29 0C40 0 40 8 32 8Z',a);S(ink,.9,'M-27 3C-32 1 -29 -5 -24 -2M-7 -2C-13 -6 -7 -13 -1 -8M18 2C13 0 16 -6 21 -4',.45)});
+  if(has('cloud')||has('rain')||has('snow')){cloud(dx-side*86,34,1.15);cloud(dx+side*6,dy+dr*.72,.95);cloud(dx-side*138,62,.75)}else if(rnd()<.5)cloud(dx-side*96,R(30,52),.7,pale,.75);
+  if(has('wind'))for(let i=0;i<5;i++){const y=26+i*19,x=R(-10,90);S(i%2?pale:acc2,1.6,`M${x} ${y}c40 -12 70 12 ${R(90,130)} 0c14 -5 10 -19 0 -16c-7 2 -5 11 2 9`,.85)}
+
+  /* land and water */
+  const base=138,hill=(y,a,f)=>G(f,`M0 ${y}C${W*.16} ${y-a} ${W*.3} ${y-a*.9} ${W*.46} ${y-2}S${W*.8} ${y-a*1.1} ${W} ${y-a*.3}V200H0Z`);
+  const wet=has('sea')||has('boat')||has('fish');
+  if(has('mountain')){[[40,64,54],[112,88,70],[196,72,62],[266,94,66]].forEach(([x,h,w],i)=>{const f=time==='winter'?(i%2?'#7f98b5':'#9db3ca'):i%2?mid:far;G(f,`M${x-w} 160L${x-w*.35} ${150-h*.62}L${x} ${150-h}L${x+w*.3} ${150-h*.7}L${x+w} 160Z`);G(pale,`M${x-w*.2} ${150-h*.79}L${x} ${150-h}L${x+w*.17} ${150-h*.84}L${x+w*.06} ${150-h*.78}L${x-w*.03} ${150-h*.7}Z`);for(let j=0;j<4;j++)S(ink,.7,`M${x+j*7-6} ${150-h*.6+j*9}l${10} 16`,.3)})}
+  else if(!wet){hill(base-8,34,far)}
+  if(has('city')){let x=-6;while(x<W){const w=R(20,38),h=R(26,58),f=rnd()<.5?mid:far,y=150;
+      if(rnd()<.42){G(f,`M${x} ${y}V${y-h*.6}H${x+w}V${y}Z`);G(f,`M${x+w*.1} ${y-h*.6}C${x-w*.05} ${y-h} ${x+w*.36} ${y-h*1.05} ${x+w*.5} ${y-h*1.38}C${x+w*.64} ${y-h*1.05} ${x+w*1.05} ${y-h} ${x+w*.9} ${y-h*.6}Z`);S(acc,1.2,`M${x+w*.5} ${y-h*1.36}v-7`);const tx=x+w+2;G(f,`M${tx} ${y}V${y-h*1.5}l3 -8l3 8V${y}Z`);x+=8}
+      else{G(f,`M${x} ${y}V${y-h}h${w}V${y}Z`);S(pale,.8,`M${x-1} ${y-h}h${w+2}`,.6)}
+      for(let j=0;j<3;j++)G(rnd()<.6?acc:pale,`M${x+4+j*(w-8)/3} ${y-6}v-6a2.4 3 0 0 1 4.8 0v6Z`,.9);x+=w+1}}
+  if(has('desert')){hill(146,30,acc2);G(far,`M0 160Q90 118 176 158T300 150V200H0Z`);G(acc,`M0 178Q120 138 200 172T300 168V200H0Z`,.92);for(let i=0;i<5;i++)S(ink,.6,`M${12+i*14} ${186-i*4}q50 -16 96 0`,.28)}
+  else if(wet){c.fillStyle=mid;c.fillRect(0,base-10,W,80);for(let y=0;y<6;y++){const yy=base-6+y*12,s=11+y*2;for(let x=-s;x<W+s;x+=s*2){const xx=x+(y%2?s:0);O(y%2?near:mid,xx,yy+s,s);S(pale,.8,`M${xx-s*.94} ${yy+s*.7}A${s} ${s} 0 0 1 ${xx+s*.94} ${yy+s*.7}`,.7);S(pale,.6,`M${xx-s*.5} ${yy+s*.92}A${s*.55} ${s*.55} 0 0 1 ${xx+s*.5} ${yy+s*.92}`,.4)}}}
+  else{hill(base+16,18,mid);G(near,`M0 168Q80 152 160 164T300 158V200H0Z`);
+    if(has('river')){G(time==='winter'?'#9cc3d6':'#5fb0bf','M150 136C176 144 116 152 142 162C176 174 92 182 78 200H214C206 184 232 172 190 160C164 152 190 144 162 136Z');for(let i=0;i<6;i++)S('#ffffff',.9,`M${138+R(-14,14)} ${152+i*8}q7 -4 14 0t14 0`,.75)}
+    if(has('road')){G(time==='winter'?'#d9c9ae':low,'M156 137C146 145 190 150 168 160C142 172 170 184 132 200H196C214 184 186 172 200 160C212 148 158 146 164 137Z');for(let i=0;i<4;i++)S(ink,.8,`M${168-i*2} ${160+i*10}q8 2 14 0`,.3)}
+    if(time!=='winter')for(let i=0;i<(has('flower')?22:11);i++){const x=R(6,294),y=R(170,196);S(ink,.7,`M${x} ${y}q-1 -5 -3 -7M${x} ${y}v-8M${x} ${y}q1 -5 3 -7`,.6);O(i%2?acc:acc2,x,y-9,1.7);if(has('flower')){O(pale,x-3,y-7,1.2);O(i%2?acc2:acc,x+3,y-7,1.4)}}}
+
+  /* things the poem names, up to three */
+  const draw={
+  tree(){const n=rnd()<.4;if(n){for(const[x,s]of[[-14,.86],[12,1.08]])at(x,0,s,()=>{S(ink,4,'M0 0V-14');G(near===pale||time==='winter'?'#3d6b5c':'#1f5a48','M0 -6C-20 -16 -17 -70 0 -104C17 -70 20 -16 0 -6Z');for(let i=0;i<9;i++)S('#7fb08a',1,`M${-9+i%3*7} ${-20-i*8}q4 -5 8 -1`,.75)})}
+    else crown(time==='winter'?['#ffffff','#d7e4ea','#b9ccd8']:['#2f7a5a','#4a9668','#1f5d4b'],time==='winter'?acc:acc2)},
+  leaf(){crown(['#c8452f','#e58a2c','#a02a35'],'#f6c75a');for(let i=0;i<9;i++)at(R(-58,58),R(-46,8),R(.5,.9),()=>{G(i%2?'#e58a2c':'#c8452f',petal(12,5));S(pale,.6,'M0 0V-9',.7)},R(0,6))},
+  flower(){[[-26,-54,.95,-10],[0,-76,1.35,4],[27,-50,1,12]].forEach(([x,y,s,b],i)=>{S(time==='winter'?ink:'#2c6b4c',2,`M${x*.3} 0Q${b} ${y*.5} ${x} ${y}`);at(x*.6,y*.45,1,()=>{G('#4a9668',petal(18,5))},i%2?.9:-.9);bloom(x,y,s*1.35,i===1?acc:acc2,i===1?acc2:acc,i===1?8:6)})},
+  lamp(){O('#ffd76e',0,-34,44,.16);O('#ffd76e',0,-34,30,.22);O('#fff0b8',0,-34,18,.3);G('#b4502f','M-32 -14Q-24 8 0 8Q24 8 34 -16Q14 -9 0 -10Q-16 -9 -32 -14Z');S('#f0c069',1.4,'M-26 -7Q0 3 27 -9');for(let i=-2;i<3;i++)O('#f0c069',i*8,2-Math.abs(i)*1.5,1.4);G('#f08a2c','M0 -12C-13 -24 -4 -38 1 -58C5 -40 14 -26 0 -12Z');G('#ffe9a0','M0 -14C-6 -22 -2 -30 1 -42C3 -31 7 -22 0 -14Z')},
+  fire(){O('#ffb347',0,-26,48,.18);S('#5b3322',7,'M-26 -2L24 -10M-24 -11L26 -1');for(const[x,s,f]of[[-13,.8,'#d9442c'],[13,.86,'#d9442c'],[0,1.25,'#f08a2c'],[0,.75,'#ffe08a']])at(x,-6,s,()=>G(f,'M0 0C-18 -10 -12 -28 -5 -38C-5 -30 0 -30 2 -52C14 -36 18 -10 0 0Z'));for(let i=0;i<7;i++)O('#ffd76e',R(-26,26),R(-88,-56),R(.8,1.8))},
+  boat(){G('#6d2b22','M-46 -14Q0 2 48 -18Q38 10 0 11Q-34 10 -46 -14Z');S(acc2,2,'M-41 -6Q0 8 43 -9');S('#4a2119',2.4,'M0 -4V-78');G(pale,'M3 -76C30 -60 34 -36 34 -18Q18 -12 3 -14Z');G(acc,'M-3 -70C-22 -54 -27 -34 -28 -17Q-14 -12 -3 -14Z');S(acc2,1.2,'M9 -58Q24 -46 27 -26M-9 -52Q-19 -40 -21 -24',.9);G(acc2,'M0 -78l14 4l-14 5Z');S(pale,1,'M-50 15q10 -5 20 0t20 0t20 0t20 0t20 0',.8)},
+  house(){G('#e7d3ae','M-38 0V-46H38V0Z');G(acc,'M-42 -46H42V-52H-42Z');for(const x of[-24,0,24]){G('#e7d3ae',`M${x-9} -52V-60H${x+9}V-52Z`);G(x?acc2:acc,`M${x-10} -60C${x-12} -72 ${x-4} -74 ${x} -82C${x+4} -74 ${x+12} -72 ${x+10} -60Z`);S(ink,1,`M${x} -82v-5`)}G(ink,'M-9 0V-22Q-9 -32 0 -36Q9 -32 9 -22V0Z');G('#ffd76e','M-6 0V-21Q-6 -28 0 -31Q6 -28 6 -21V0Z');for(const x of[-25,25]){G(ink,`M${x-7} -14V-28Q${x-7} -34 ${x} -37Q${x+7} -34 ${x+7} -28V-14Z`);G('#ffd76e',`M${x-4.5} -16V-27Q${x-4.5} -31 ${x} -33.500Q${x+4.500} -31 ${x+4.500} -27V-16Z`)}},
+  door(){G(acc2,'M-36 0V-62Q-36 -78 -22 -80Q-14 -92 0 -98Q14 -92 22 -80Q36 -78 36 -62V0Z');G('#e7d3ae','M-30 0V-60Q-30 -72 -18 -74Q-11 -84 0 -90Q11 -84 18 -74Q30 -72 30 -60V0Z');G('#1f6d73','M-23 0V-56Q-23 -65 -13 -67Q-8 -75 0 -79V0Z');G('#ffd76e','M0 0V-79Q8 -75 13 -67Q23 -65 23 -56V0Z');G('#2f8c99','M0 0V-79L10 -68V6Z');for(let i=0;i<4;i++){O(acc2,-16,-12-i*13,1.6);O(acc2,-7,-12-i*13,1.6)}O(acc2,6,-32,2);for(let i=0;i<7;i++)bloom(-27+i*9,-98+Math.abs(i-3)*8,.42,acc,pale,5)},
+  cup(){for(const x of[-10,2,13])S(pale,2,`M${x} -50c-9 -10 8 -15 0 -26c-5 -8 4 -11 3 -17`,.75);G(acc2,'M-42 0Q0 14 42 0Q30 -6 0 -6Q-30 -6 -42 0Z');G(pale,'M-27 -44H27Q27 -4 8 -3H-8Q-27 -4 -27 -44Z');S(pale,5,'M26 -36Q44 -38 40 -23Q36 -13 21 -14');G('#a4502a','M-27 -44Q0 -36 27 -44Q0 -51 -27 -44Z');S(acc,2,'M-25 -31Q0 -23 25 -31');for(let i=-1;i<2;i++)bloom(i*14,-18+Math.abs(i)*-3,.55,acc,acc2,6)},
+  book(){G('#6d1230','M-52 -4Q-26 -12 0 -2Q26 -12 52 -4V-46Q26 -54 0 -43Q-26 -54 -52 -46Z');G('#fff6e0','M-48 -9Q-24 -16 0 -6V-44Q-24 -54 -48 -46Z');G('#f4e4c1','M48 -9Q24 -16 0 -6V-44Q24 -54 48 -46Z');for(let i=0;i<5;i++){S('#53303a',1.1,`M-42 ${-40+i*6}q16 -5 ${i%2?28:36} 3`,.75);S('#53303a',1.1,`M7 ${-37+i*6}q18 -7 ${i%2?26:34} -3`,.75)}S('#b4742c',3,'M20 -20L52 -76');G('#2b0b17','M20 -20l1 -8l5 3Z');G(acc,'M50 -72Q66 -84 62 -100Q46 -92 46 -76Z')},
+  music(){at(0,0,1,()=>{S('#5a2a1c',7,'M0 -22L0 -106');O('#b4602f',0,-18,21);O('#e2a357',0,-18,16.500);O('#5a2a1c',0,-22,4.500);G('#5a2a1c','M-5 -106H5L8 -120Q0 -127 -8 -120Z');for(let i=0;i<5;i++)S(acc2,1.8,`M-7 ${-98+i*13}H7`);for(const x of[-2,0,2])S(pale,.7,`M${x} -112V-8`,.95);S(acc,2,'M-13 -10Q0 -2 13 -10')},.42);for(let i=0;i<5;i++)at(-44+i*9,-52-i%2*13-i*6,.9,()=>{O(i%2?acc2:pale,0,0,3.6);S(i%2?acc2:pale,1.5,'M3.300 0V-14q6 1 7 7')})},
+  clock(){G('#7b3a22','M-26 0H26V-7H-26ZM-26 -84H26V-91H-26Z');S('#7b3a22',3,'M-21 -6V-85M21 -6V-85');G(pale,'M-16 -83H16C16 -62 4 -52 3 -45C4 -38 16 -28 16 -8H-16C-16 -28 -4 -38 -3 -45C-4 -52 -16 -62 -16 -83Z',.85);G(acc2,'M-12 -70Q0 -66 12 -70C9 -58 3 -52 0 -46C-3 -52 -9 -58 -12 -70ZM-14 -9Q-8 -22 0 -27Q8 -22 14 -9Z');S(acc2,1.3,'M0 -46V-22');for(let i=0;i<4;i++)O(acc,-18+i*12,-87.500,1.6)},
+  thread(){S(acc,2.4,'M-24 -34C-70 -60 -64 -4 -36 -6C-10 -8 -18 12 24 4C62 -4 70 -40 44 -52C28 -58 22 -34 42 -30');for(const[x,f]of[[-8,acc],[18,acc2]]){G('#a8683a',`M${x-13} 0h26v-6h-26ZM${x-13} -50h26v-6h-26Z`);G(f,`M${x-10} -6h20v-44h-20Z`);for(let i=0;i<8;i++)S(pale,.8,`M${x-10} ${-9-i*5}l20 -3`,.55)}S('#eef0ea',2,'M44 -30L62 -6')},
+  heart(){const h='M0 -4C-46 -34 -44 -72 -20 -74C-8 -75 -2 -66 0 -60C2 -66 8 -75 20 -74C44 -72 46 -34 0 -4Z';G(acc2,h);at(0,-6,.86,()=>G(acc,h));at(0,-13,.62,()=>G(pale,h));at(0,-18,.44,()=>G(acc,h));bloom(0,-38,.62,acc2,pale,8);for(const s of[-1,1]){S('#3f8a62',2,`M${s*30} -18Q${s*56} -30 ${s*52} -58`);for(let i=0;i<4;i++)at(s*(44+i*3),-26-i*9,1,()=>G('#3f8a62',petal(11,3.500)),s*(i%2?1.2:.2));bloom(s*52,-62,.7,acc,acc2,6)}},
+  fish(){for(const[s,f,g]of[[1,acc,acc2],[-1,acc2,acc]])at(s*6,-30-s*15,s,()=>{G(f,'M-34 0C-18 -20 14 -18 32 0C14 16 -18 16 -34 0Z');G(g,'M-30 0L-52 -14Q-46 0 -52 14Z');G(g,'M-6 -13Q6 -26 16 -12Z');O(pale,22,-3,3.4);O(ink,23,-3,1.6);for(let i=0;i<8;i++)S(pale,.9,`M${8-i%4*9} ${-6+(i>>2)*7}a4 4 0 0 0 0 7`,.8)})},
+  cat(){G(dark?'#0d1020':'#2b1a24','M-20 0C-24 -30 -14 -42 -11 -50C-16 -58 -15 -70 -14 -78L-5 -70H6L15 -78C17 -68 17 -56 11 -49C22 -36 24 -14 21 0Z');S(dark?'#0d1020':'#2b1a24',6,'M18 -4C44 0 46 -26 33 -30');O('#f2c14e',-5,-62,2.6);O('#f2c14e',6,-62,2.6);O('#111',-5,-62,1);O('#111',6,-62,1);S(acc,3,'M-10 -49Q0 -44 11 -49');O(acc2,0,-44,2.8)},
+  fruit(){for(const[x,y,f]of[[-19,-30,'#b8263f'],[17,-31,'#e58a2c'],[-1,-45,'#c8324a']]){O(f,x,y,15);O('#ffffff',x-5,y-5,3.4,.4);G('#6d1230',`M${x-4} ${y-13}l-2 -7l4 3l2 -5l2 5l4 -3l-2 7Z`)}G('#1f6d73','M-42 -26H42Q36 0 12 0H-12Q-36 0 -42 -26Z');S(pale,1.5,'M-38 -19H38');for(let i=-2;i<3;i++)bloom(i*13,-10,.5,acc2,pale,6);S('#3f8a62',2,'M4 -58Q14 -68 24 -62')},
+  gift(){G(acc,'M-32 0V-38H32V0Z');G(acc,'M-36 -38H36V-50H-36Z');G(ink,'M-32 -38H32V-35H-32Z',.3);G(acc2,'M-6 0V-50H6V0Z');G(acc2,'M0 -50C-30 -48 -34 -76 -16 -74C-6 -72 -2 -58 0 -50C2 -58 6 -72 16 -74C34 -76 30 -48 0 -50Z');O(pale,0,-52,4);for(const x of[-20,20])for(const y of[-24,-10])star(x,y,.9,pale)}};
+  function crown(f,dot){S('#4e2c22',7,'M0 2C-4 -18 5 -26 0 -46');S('#4e2c22',3.4,'M0 -30Q-14 -40 -22 -52M1 -36Q14 -44 22 -56');[[-24,-56,19],[23,-60,20],[-2,-50,17],[-12,-78,20],[13,-82,19],[0,-66,20]].forEach(([x,y,s],i)=>O(f[i%3],x,y,s));for(let i=0;i<34;i++){const a=R(0,TAU),d=R(0,36);const x=Math.cos(a)*d,y=-67+Math.sin(a)*d*.72;if(i%3)S(f[1],1.5,`M${x} ${y}q3 -4 6 0`,.9);else O(dot,x,y,1.8)}}
+  const show=THINGS.filter(k=>!(k==='leaf'&&THINGS.includes('tree')&&THINGS.length>2)).slice(0,3).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),x0=W/2-side*R(34,52);
+  const spots=show.length===1?[[x0,188,1.12]]:show.length===2?[[W/2-72,184,.98],[W/2+68,188,1]]:[[54,180,.84],[150,190,.92],[246,182,.84]];
+  show.forEach((k,i)=>{const[x,y,s]=spots[i];if(wet&&k!=='boat'&&k!=='fish'){G('#c9a66b',`M${x-58*s} ${y+5}Q${x-40*s} ${y-13} ${x} ${y-13}T${x+58*s} ${y+5}Q${x} ${y+15} ${x-58*s} ${y+5}Z`);G('#3f7a58',`M${x-50*s} ${y+1}Q${x-34*s} ${y-13} ${x} ${y-14}T${x+50*s} ${y+1}Q${x} ${y+8} ${x-50*s} ${y+1}Z`)}at(x,k==='boat'?y-8:y,s,draw[k])});
+  if(!show.length&&!GROUND.length&&time!=='winter')at(W/2-side*82,186,.8,draw.tree);
+  if(has('bird'))for(let i=0;i<5;i++)at(W/2-side*(R(20,60)+i*14),R(24,40)+i*12,(.95-i*.11)*side,()=>{G(i%2?pale:acc2,'M0 0C-8 -13 -21 -15 -30 -9C-18 -7 -12 -1 -8 4C-15 6 -19 10 -21 13C-11 14 0 11 7 4C12 4 15 2 18 0C14 -1 12 -3 9 -3C15 -9 21 -20 19 -28C10 -22 3 -12 0 0Z');O(ink,11,-.500,.9)});
+  if(has('kite')){const x=W/2-side*70;S(pale,.8,`M${x} 44Q${x+side*30} 110 ${W/2} 190`,.8);at(x,42,1.2,()=>{G(acc,'M0 -26L19 0L0 24L-19 0Z');G(acc2,'M0 -26L19 0H0ZM0 24L-19 0H0Z');S(ink,1,'M0 -26V24M-19 0Q0 -12 19 0');for(let i=0;i<4;i++)G(i%2?acc:acc2,`M0 ${27+i*7}l-5 6h10Z`)},.3)}
+  if(has('rain'))for(let i=0;i<95;i++){const x=R(-10,W+20),y=R(-10,H);S('#eaf6f4',.9,`M${x} ${y}l-3.500 11`,.62)}
+  if(has('snow'))for(let i=0;i<95;i++)O('#ffffff',R(0,W),R(0,H),R(.7,2.300),.95);
+}
+/* paint pictures only while they are near the screen, to keep phones quick */
+const canvasSize=(cv,w)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*q);cv.height=Math.round(w*q*2/3)};
+const nearby=new IntersectionObserver(es=>{for(const e of es){const cv=e.target,r=cv.poem||recs.get(cv.dataset.p);if(!r||!r.m)continue;
+  if(e.isIntersecting){if(!cv.done){canvasSize(cv,cv.clientWidth||300);paint(cv,r);cv.done=true}}else if(cv.done){cv.width=cv.height=1;cv.done=false}}},{rootMargin:'500px'});
+
+let order=[],total=0,state='opening',busy=false;
+const live=r=>{r.n=norm(r.t+'\n'+r.x+'\n'+r.p.join(' '));r.a=AR.test(r.t+r.x);r.at=AR.test(r.t);r.m=r.k==='prose'?null:subjects(r);return r};
+function take(posts,start){const got=[];posts.forEach((e,j)=>{try{const r=live(toRecord(e));if(start)r.f=start+j;recs.set(r.i,r);got.push(r)}catch(err){console.warn('Skipped a post',err)}});db.put(got);return got}
+function settle(){order=[...recs.values()].sort((a,b)=>a.s<b.s?1:a.s>b.s?-1:0)}
+let refreshT; const later=()=>{refreshT||=setTimeout(()=>{refreshT=0;settle();years();refresh()},250)};
+
+async function loadAll(){
+  if(busy)return;busy=true;state=recs.size?state:'opening';status();
+  let head;
+  try{head=await askAgain(1,40,2)}
+  catch{busy=false;state=recs.size?'ready':'off';status();refresh();return}
+  total=head.total;state='weaving';
+  const seen=new Set(take(head.posts,1).map(r=>r.i));later();shelf();
+  const todo=[];for(let s=1+head.posts.length;s<=total;s+=STEP)todo.push([s,Math.min(STEP,total-s+1)]);
+  let lost=0;
+  const work=async()=>{while(todo.length){const[s,n]=todo.shift();try{
+      const r=await askAgain(s,n);take(r.posts,s).forEach(p=>seen.add(p.i));total=Math.max(total,r.total);
+      if(r.posts.length&&r.posts.length<n&&s+r.posts.length<=total)todo.unshift([s+r.posts.length,n-r.posts.length]);
+    }catch{if(n>50){const h=n>>1;todo.push([s,h],[s+h,n-h])}else lost+=n}
+    status();later()}};
+  await Promise.all(Array.from({length:WORKERS},work));
+  if(!lost&&seen.size>=total*.98){const gone=[...recs.keys()].filter(i=>!seen.has(i));gone.forEach(i=>recs.delete(i));if(gone.length)db.drop(gone);db.meta('full',{at:Date.now(),total})}
+  busy=false;state=lost?'part':'ready';settle();years();refresh();status();shelf();
+}
+async function start(){
+  const own=await inside(),kept=await db.all();let full=await db.meta('full');
+  if(own){own.posts.forEach(r=>recs.set(r.i,live(r)));if(!full||own.full.at>full.at)full=own.full}
+  if(kept)kept.forEach(r=>recs.set(r.i,live(r)));
+  if(recs.size){total=recs.size;settle();state='ready';years();refresh();status();shelf();route()}
+  if(!full){await loadAll();route();return}
+  try{                                     /* returning visit: fetch only what is new or edited */
+    for(let s=1;s<2000;s+=50){const r=await ask(s,50,'&orderby=updated');total=r.total;
+      const fresh=r.posts.filter(e=>{const i=(e.id.$t.match(/post-(\d+)/)||[])[1];return!recs.has(i)||e.updated.$t>new Date(full.at-864e5).toISOString()});
+      take(fresh);if(fresh.length<50)break}
+    settle();years();refresh();status();
+    if(total!==recs.size&&(total!==full.total||Date.now()-full.at>6048e5))loadAll();
+  }catch{}
+}
+
+/* ---------- The rug ---------- */
+const rug=$('rug'),cx=rug.getContext('2d');
+const DYE={short:['#a3203a','#cf4a55','#7a1530'],verse:['#d9a441','#f2d48e','#ab7420'],urdu:['#2f8c99','#6fc0c2','#1d6273'],prose:['#614855','#7a606d','#4c3441'],off:['#551026','#65172f','#4a0d20']};
+let R={cell:4,cols:90,rows:1,pad:0},lit=null,held=-1;
+function tone(x,y){
+  const c=R.cols-1,ax=Math.abs(x-c/2)|0,bx=Math.min(x,c-x),by=Math.min(y,R.rows-1-y),b=Math.min(bx,by);
+  if(b===0)return 2;if(b<4)return((bx<=by?y:ax)+b)%6<2?1:(b===2?0:2);if(b===4)return 1;
+  const d=Math.abs(ax%26-13)+Math.abs((y+4)%26-13);
+  return d<3?1:d<5?2:d<8?0:d===8?1:d<12?0:d<14?2:(ax+y)%9===0?1:0}
+function sizeRug(){
+  const w=rug.clientWidth||360,cell=w<600?4:w<1000?5:w<1500?7:8,n=Math.max(total,recs.size,6000);
+  R={cell,cols:Math.floor(w/cell)};R.pad=(w-R.cols*cell)/2;R.rows=Math.ceil(n/R.cols);
+  const h=R.rows*cell+8,q=Math.min(devicePixelRatio||1,3);
+  rug.style.height=h+'px';rug.width=Math.round(w*q);rug.height=Math.round(h*q);cx.setTransform(q,0,0,q,0,0);drawRug()}
+function slot(k){return busy?(byF.get(k+1)||null):order[k]||null}
+let byF=new Map(),drawT;
+function drawRug(){cancelAnimationFrame(drawT);drawT=requestAnimationFrame(()=>{
+  if(busy){byF=new Map();for(const r of recs.values())if(r.f)byF.set(r.f,r)}
+  const{cell,cols,rows,pad}=R;cx.clearRect(0,0,rug.width,rug.height);
+  const g=cell>5?1:.6;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const k=y*cols+x,r=slot(k),on=r&&(!lit||lit.has(r.i));
+    cx.globalAlpha=r&&!on?.16:1;cx.fillStyle=(r?DYE[r.k]:DYE.off)[tone(x,y)];
+    cx.fillRect(pad+x*cell,4+y*cell,cell-g,cell-g)}
+  cx.globalAlpha=1;
+  if(held>=0){const x=held%cols,y=held/cols|0,s=cell+8;cx.fillStyle='#fff8e6';cx.fillRect(pad+x*cell-4,4+y*cell-4,s,s);const r=slot(held);if(r){cx.fillStyle=DYE[r.k][0];cx.fillRect(pad+x*cell-1.5,4+y*cell-1.5,s-5,s-5)}}
+})}
+function point(ev){const b=rug.getBoundingClientRect(),x=Math.floor((ev.clientX-b.left-R.pad)/R.cell),y=Math.floor((ev.clientY-b.top-4)/R.cell);
+  if(x<0||y<0||x>=R.cols||y>=R.rows)return;const k=y*R.cols+x;if(k===held)return;if(!slot(k))return;held=k;drawRug();caption()}
+rug.addEventListener('pointermove',point);rug.addEventListener('pointerdown',point);
+rug.addEventListener('click',e=>{point(e);if(e.pointerType==='mouse'&&slot(held))open(slot(held).i)});
+$('capGo').onclick=()=>{const r=slot(held);if(r)open(r.i)};
+function caption(){const r=held>=0&&slot(held),c=$('cap');$('capGo').hidden=!r;const cp=$('capPic');cp.hidden=!(r&&r.m);if(r&&r.m&&cp.poem!==r){cp.poem=r;canvasSize(cp,96);paint(cp,r)}$('keep').hidden=!recs.size||busy||state==='opening';
+  if(r){c.innerHTML=`<bdi>${esc(r.t||t('untitled'))}</bdi><br>${esc(dateText(r))}`;return}
+  c.textContent=state==='weaving'?T[lang].weaving(fmt(recs.size),fmt(total)):state==='opening'?t('opening'):state==='off'?'':t('touch')}
+new ResizeObserver(()=>{if(Math.abs(rug.clientWidth-(R.w||0))>1){held=-1;sizeRug();R.w=rug.clientWidth;caption()}}).observe(rug);
+
+/* ---------- Finding poems ---------- */
+const F={q:'',kind:'poems',year:'',old:false,sub:''};
+const saved=new Set(pref.get('saved',[]));
+const KINDS=['poems','short','verse','urdu','day','saved','prose','all'];
+const today=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let view=[],shown=0,lastYear='',keys=[];
+function match(){
+  const words=[];norm(F.q).replace(/"([^"]+)"|(\S+)/g,(_,a,b)=>words.push(a||b));keys=words;
+  const md=today();
+  let v=order.filter(r=>{
+    if(F.kind==='saved'){if(!saved.has(r.i))return false}
+    else if(F.kind==='day'){if(r.k==='prose'||r.d.slice(5)!==md)return false}
+    else if(F.kind==='poems'){if(r.k==='prose')return false}
+    else if(F.kind!=='all'&&r.k!==F.kind)return false;
+    if(F.sub&&!(r.m&&r.m.has(F.sub)))return false;
+    if(F.year&&r.d.slice(0,4)!==F.year)return false;
+    return words.every(w=>r.n.includes(w))});
+  if(F.old)v=v.reverse();
+  return v}
+const filtered=()=>F.q||F.year||F.sub||F.kind!=='poems';
+function refresh(force){
+  const v=match(),same=!force&&shown&&v.length>=shown&&view.slice(0,shown).every((r,i)=>r.i===v[i].i);
+  view=v;lit=filtered()?new Set(v.map(r=>r.i)):null;
+  if(R.rows!==Math.ceil(Math.max(total,recs.size,6000)/R.cols))sizeRug();else drawRug();
+  $('count').textContent=!recs.size?'':(F.kind==='all'||F.kind==='prose'||F.kind==='saved'?t('n'):t('np'))(v.length);
+  if(!same){const keep=force?0:shown;shown=0;lastYear='';$('list').querySelectorAll('canvas').forEach(cv=>nearby.unobserve(cv));$('list').textContent='';if(v.length)more(Math.max(30,keep));else empty()}
+  else if(shown<30)more(30-shown);
+  caption()}
+function hl(s){let h=esc(s);if(!keys.length)return h;
+  const re=new RegExp('('+keys.map(k=>esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![^&]{0,5};)','giu');return h.replace(re,'<mark>$1</mark>')}
+function snippet(r,max){let L=r.x.split('\n');
+  if(r.k==='prose'){const s=r.x.replace(/\n+/g,' ');return[s.slice(0,220),s.length>220]}
+  if(keys.length){const at=L.findIndex(l=>keys.some(k=>norm(l).includes(k)));if(at>max-2)L=L.slice(Math.max(0,at-2))}
+  const cut=L.length>max;return[L.slice(0,max).join('\n').trim(),cut||L.length<r.x.split('\n').length]}
+function card(r,lead){const[s,cut]=snippet(r,lead?14:8);
+  return`<article class="item${lead?' lead':''}" data-i="${esc(r.i)}">${r.m?`<canvas class="pic" data-p="${esc(r.i)}" aria-hidden="true"></canvas>`:''}<div class="meta"><span class="dot ${r.k}"></span><time datetime="${esc(r.d)}">${esc(dateText(r))}</time></div><h3 dir="auto"${r.at?' class="hasur"':''}><a href="#p${esc(r.i)}">${hl(r.t||t('untitled'))}</a></h3><p class="text${r.a?' hasur':''}" dir="auto">${hl(s)}</p>${cut?`<span class="more">${esc(t('more'))}</span>`:''}</article>`}
+function more(n){let h='';const end=Math.min(view.length,shown+n);
+  for(;shown<end;shown++){const r=view[shown],y=r.d.slice(0,4),lead=shown===0&&!filtered()&&!F.old;
+    if(!lead&&y!==lastYear){h+=`<h2>${esc(y)}</h2>`;lastYear=y}h+=card(r,lead)}
+  $('list').insertAdjacentHTML('beforeend',h);$('list').querySelectorAll('canvas.pic:not([data-w])').forEach(cv=>{cv.dataset.w=1;nearby.observe(cv)})}
+function empty(){const L=$('list');
+  if(state==='opening'||(state==='weaving'&&busy&&!F.q))return;
+  const off=state==='off';
+  L.innerHTML=off?`<div class="note"><h2>${esc(t('off'))}</h2><p>${esc(t('offT'))}</p><button class="btn solid" data-do="retry">${esc(t('retry'))}</button><a class="btn" href="${BLOG}/" target="_blank" rel="noopener">${esc(t('visit'))}</a></div>`
+   :`<div class="note"><h2>${esc(t('none'))}</h2><p>${esc(F.kind==='saved'&&!F.q?t('noneS'):t('noneT'))}</p><button class="btn solid" data-do="clear">${esc(t('clear'))}</button></div>`}
+function status(){document.body.classList.toggle('away',state==='off'&&!recs.size);caption();if(state==='part'){$('count').innerHTML=`${esc(T[lang].part(fmt(recs.size),fmt(total)))} <button class="btn" data-do="retry">${esc(t('retry'))}</button>`}}
+function years(){const s=$('year'),ys=[...new Set(order.map(r=>r.d.slice(0,4)))];if(s.options.length-1===ys.length)return;
+  s.length=1;for(const y of ys)s.add(new Option(y,y));s.value=F.year}
+const swap=f=>document.startViewTransition&&!calm()?document.startViewTransition(f):f();
+const toList=()=>{const y=$('count').getBoundingClientRect().top+scrollY-document.querySelector('.tools').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+function chips(){$('chips').innerHTML=KINDS.map(k=>`<button data-k="${k}" aria-pressed="${F.kind===k}">${DYE[k]?`<span class="dot ${k}"></span>`:''}${esc(t(k))}</button>`).join('');$('sort').textContent=t(F.old?'oldest':'newest')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.kind=b.dataset.k;if(F.kind==='prose')F.sub='';for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);refresh(true);toList()};
+let qT;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=$('q').value.trim();refresh(true);toList()},160)};
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('year').onchange=e=>{F.year=e.target.value;refresh(true);toList()};
+$('sort').onclick=()=>{F.old=!F.old;chips();refresh(true);toList()};
+$('any').onclick=()=>{const p=view.length?view:order.filter(r=>r.k!=='prose');if(p.length)open(p[Math.random()*p.length|0].i)};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-do]');if(!d)return;
+  if(d.dataset.do==='retry'){state='opening';$('list').textContent='';loadAll()}
+  else{F.q='';F.year='';F.sub='';F.kind='poems';$('q').value='';$('year').value='';chips();refresh(true)}});
+$('list').addEventListener('click',e=>{const a=e.target.closest('.item');if(!a||e.ctrlKey||e.metaKey)return;if(String(getSelection()))return;e.preventDefault();open(a.dataset.i)});
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<view.length)more(36)},{rootMargin:'1200px'}).observe($('end'));
+
+/* ---------- Reading one poem ---------- */
+const dlg=$('reader');let now=null,size=pref.get('size',1.12),back=null;
+function markWords(root,words){                       /* underline the day's prompt words inside the poem */
+  const w=words.filter(x=>x.length>2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!w.length)return;
+  const re=new RegExp('(?<![\\p{L}])('+w.join('|')+')(?![\\p{L}])','giu'),tw=document.createTreeWalker(root,4),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  for(const n of nodes){if(!re.test(n.data)){re.lastIndex=0;continue}re.lastIndex=0;const f=document.createDocumentFragment();n.data.split(re).forEach((s,i)=>{if(i%2){const u=document.createElement('u');u.textContent=s;f.append(u)}else f.append(s)});n.replaceWith(f)}}
+function fill(r){now=r;hush();
+  const w=document.querySelector('.window'),pv=$('rp');pv.hidden=$('rd').hidden=$('pic').hidden=!r.m;w.style.minHeight=r.m?'':'clamp(74px,18vw,120px)';w.style.background=r.m?'':'var(--panel)';
+  if(r.m){canvasSize(pv,Math.min(innerWidth,760));paint(pv,r);const says=r.m.size?T[lang].drawn([...r.m.values()].slice(0,8).join(lang==='ur'?'، ':', ')):t('shape');$('rd').textContent=says;pv.setAttribute('aria-label',r.m.size?[...r.m.keys()].map(k=>SUBJ[k][lang==='ur'?1:0]).join(', '):t('shape'))}
+  $('rm').innerHTML=`<span class="dot ${r.k}"></span><time datetime="${esc(r.d)}">${esc(dateText(r))}</time>`;
+  $('rt').textContent=r.t||t('untitled');$('rt').dir='auto';$('rt').className=r.at?'hasur':'';
+  const x=$('rx');x.className='text';x.replaceChildren();
+  for(const part of r.h.split(/\n\n+/)){const p=document.createElement('p');p.dir='auto';p.style.cssText='margin:0 0 1.3em;unicode-bidi:plaintext';p.innerHTML=part;if(AR.test(p.textContent))p.className='hasur';if(p.textContent.trim()||p.querySelector('img'))x.append(p)}
+  x.querySelectorAll('img').forEach(i=>i.onerror=()=>i.remove());
+  markWords(x,r.p);
+  $('rw').innerHTML=r.p.map(w=>`<button title="${esc(t('sayWord'))}"><bdi>${esc(w)}</bdi></button>`).join('');
+  $('orig').href=r.u;$('page').scrollTop=0;marks();
+  const at=view.indexOf(r);$('prev').disabled=at<=0;$('next').disabled=at<0||at>=view.length-1}
+const marks=()=>{const on=saved.has(now?.i);$('save').textContent=t(on?'unsave':'save');$('save').setAttribute('aria-pressed',on);$('speak').textContent=t(speaking?'stop':'listen');$('speak').hidden=!('speechSynthesis'in window)};
+function open(i){const r=recs.get(i);if(!r)return;if(!dlg.open)back=document.activeElement;
+  swap(()=>{fill(r);if(!dlg.open)dlg.showModal();$('rt').focus({preventScroll:true})});
+  try{history.replaceState(null,'','#p'+i)}catch{}}
+function step(n){const at=view.indexOf(now)+n;if(view[at])open(view[at].i)}
+dlg.addEventListener('close',()=>{hush();now=null;document.body.append($('toast'));try{history.replaceState(null,'','#')}catch{}back?.focus?.({preventScroll:true})});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('close').onclick=()=>dlg.close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const big=n=>{size=Math.min(2,Math.max(.95,size+n));document.documentElement.style.setProperty('--poem',size+'rem');pref.set('size',size)};big(0);
+$('less').onclick=()=>big(-.12);$('morebig').onclick=()=>big(.12);
+$('save').onclick=()=>{saved.has(now.i)?saved.delete(now.i):saved.add(now.i);pref.set('saved',[...saved]);marks();if(F.kind==='saved')refresh(true)};
+$('share').onclick=async()=>{const d={title:now.t,text:`${now.t}, temporal`,url:now.u};
+  try{if(navigator.share)return await navigator.share(d)}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(now.u);toast(t('copied'))}catch{toast(now.u)}};
+$('pic').onclick=()=>{const cv=document.createElement('canvas');cv.width=1800;cv.height=1200;paint(cv,now);cv.toBlob(b=>give(b,(now.t.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'poem')+'.png'),'image/png')};
+$('rw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent;dlg.close();F.q=w.includes(' ')?`"${w}"`:w;F.year='';F.sub='';F.kind='poems';$('year').value='';$('q').value=F.q;chips();refresh(true);toList()};
+let speaking=false;
+function hush(){if(speaking){speaking=false;speechSynthesis.cancel()}if(now)marks()}
+$('speak').onclick=()=>{if(speaking)return hush();speechSynthesis.cancel();
+  const stanzas=now.x.split(/\n\n+/).filter(s=>/\p{L}/u.test(s));if(!stanzas.length)return;speaking=true;marks();
+  stanzas.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s.replace(/\n/g,',\n'));u.lang=AR.test(s)?'ur-PK':'en-CA';u.rate=.88;if(i===stanzas.length-1)u.onend=()=>{speaking=false;if(now)marks()};speechSynthesis.speak(u)})};
+let sx=0,sy=0;$('page').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('page').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2.2&&!String(getSelection()))step((dx<0?1:-1)*(document.dir==='rtl'?-1:1))},{passive:true});
+document.addEventListener('keydown',e=>{const typing=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if(dlg.open&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();step((e.key==='ArrowRight'?1:-1)*(document.dir==='rtl'?-1:1))}
+  else if(!typing&&!dlg.open&&e.key==='/'){e.preventDefault();$('q').focus()}});
+const route=()=>{const m=location.hash.match(/^#p(\d+)$/);if(m&&recs.has(m[1])&&now?.i!==m[1])open(m[1])};
+addEventListener('hashchange',route);
+
+/* ---------- Browse by picture ---------- */
+function shelf(){const n={};for(const r of recs.values())if(r.m)for(const k of r.m.keys())n[k]=(n[k]||0)+1;
+  const ks=Object.keys(n).sort((a,b)=>n[b]-n[a]);$('shelf').hidden=!ks.length;const box=$('subs'),had=box.scrollLeft;
+  box.querySelectorAll('canvas').forEach(c=>nearby.unobserve(c));
+  box.innerHTML=ks.map(k=>`<button data-s="${k}" aria-pressed="${F.sub===k}"><canvas class="pic" aria-hidden="true"></canvas><b>${esc(SUBJ[k][lang==='ur'?1:0])}</b><small>${esc(T[lang].np(n[k]))}</small></button>`).join('');
+  box.querySelectorAll('button').forEach(b=>{const k=b.dataset.s,cv=b.firstChild;cv.poem={i:k,t:k,x:SUBJ[k][2],m:new Map([[k,k]])};cv.poem.x=SUBJ[k][2].split(' ').slice(0,12).join(' ').replace(/((?:\S+ ){4})/g,'$1\n');nearby.observe(cv)});box.scrollLeft=had}
+$('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.sub=F.sub===b.dataset.s?'':b.dataset.s;if(F.kind==='prose')F.kind='poems';for(const c of $('subs').children)c.setAttribute('aria-pressed',c.dataset.s===F.sub);chips();refresh(true)};
+
+/* ---------- One file with everything inside ---------- */
+const give=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const base64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.slice(f.result.indexOf(',')+1));f.onerror=no;f.readAsDataURL(b)});
+$('keep').onclick=async()=>{const b=$('keep');b.disabled=true;toast(t('keeping'));await new Promise(r=>setTimeout(r,60));
+  try{const full=(await db.meta('full'))||{at:Date.now(),total:recs.size};
+    const data=JSON.stringify({full,posts:order.map(r=>({i:r.i,t:r.t,u:r.u,d:r.d,s:r.s,h:r.h,x:r.x,p:r.p,k:r.k}))});
+    const zip=await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    const page=PAGE.replace(/<script type="text\/plain" id="inside">[^<]*<\/script>/,'').replace('<div id="toast"',()=>'<div id="toast"'),cut=page.lastIndexOf('<script>\n{');
+    const out=new Blob(['<!DOCTYPE html>\n',page.slice(0,cut),'<script type="text/plain" id="inside">',await base64(zip),'<\/script>\n',page.slice(cut)],{type:'text/html'});
+    give(out,'baithak-complete.html');toast(T[lang].kept(order.length,(out.size/1048576).toFixed(1)))}
+  catch(e){console.warn('Copy failed',e);toast(String(e.message||e))}b.disabled=false};
+async function inside(){const e=$('inside');if(!e)return null;try{const raw=atob(e.textContent.trim()),u=Uint8Array.from(raw,c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(err){console.warn('Could not read the posts inside this file',err);return null}}
+
+/* ---------- Language and light ---------- */
+function speakPage(){const h=document.documentElement;h.lang=lang;h.dir=document.dir=lang==='ur'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.l)));
+  $('q').placeholder=t('search');const b=$('lang');b.textContent=lang==='ur'?'English':'اردو';b.lang=lang==='ur'?'en':'ur';b.className=lang==='ur'?'':'ur';
+  chips();refresh(true);status();if(recs.size)shelf()}
+$('lang').onclick=()=>{lang=lang==='en'?'ur':'en';pref.set('lang',lang);speakPage()};
+const th=pref.get('theme','');if(th)document.documentElement.dataset.theme=th;
+$('theme').onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;const n=dark?'light':'dark';swap(()=>{h.dataset.theme=n});pref.set('theme',n)};
+
+sizeRug();speakPage();start();
+}
+</script>
+</body>
+</html>
