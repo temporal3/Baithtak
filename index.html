@@ -29,7 +29,10 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:400 1rem/1.55 var(--ui);overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 1rem/1.55 var(--ui);overflow-x:clip;background:
+  radial-gradient(1100px 520px at 85% -120px,light-dark(#f3d9a455,#7d1c3f66),transparent 65%),
+  radial-gradient(900px 600px at -180px 32%,light-dark(#9fc6b355,#1f547855),transparent 60%),
+  linear-gradient(180deg,var(--wall),light-dark(#cfe0c6,#180510) 70%)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
@@ -40,29 +43,34 @@ a{color:inherit}
 :root[lang=ur] body{font-family:var(--urdu);line-height:2.1}
 
 /* Header and rug */
-.top{background:var(--madder);color:var(--wool)}
-.bar{display:flex;align-items:center;gap:10px;padding:12px clamp(16px,4vw,40px) 10px}
-.mark{margin:0;margin-inline-end:auto;display:flex;align-items:baseline;gap:.35em;font:400 clamp(2.1rem,9vw,3.6rem)/1.05 var(--display)}
+.top{color:var(--wool);background:
+  radial-gradient(760px 340px at 88% -80px,#f3b63f3d,transparent 62%),
+  radial-gradient(560px 300px at 4% 0,#2f8c9940,transparent 60%),
+  repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 14px),
+  linear-gradient(155deg,#8f1a35,var(--madder) 45%,var(--madder-deep));box-shadow:0 18px 44px #2b0b1738}
+.bar{display:flex;align-items:center;gap:10px;padding:20px clamp(16px,4vw,40px) 10px}
+.mark{margin:0;margin-inline-end:auto;display:flex;align-items:baseline;gap:.35em;font:400 clamp(2.6rem,10vw,4.4rem)/1.02 var(--display);letter-spacing:.01em;text-shadow:0 3px 22px #00000055}
 .mark .ur{font-size:.56em;line-height:1.7}
-.bar button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #f7ead055;border-radius:3px;background:none;color:inherit}
+.bar button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid #f7ead066;border-radius:999px;background:#ffffff14;color:inherit;backdrop-filter:blur(4px)}
 .bar button svg{display:block;margin:auto}
-.lede{margin:0;padding:0 clamp(16px,4vw,40px) 16px;max-width:64ch;font-size:1.02rem}
-#rug{display:block;width:100%;touch-action:pan-y;cursor:pointer;background:var(--madder-deep)}
+.lede{margin:0;padding:2px clamp(16px,4vw,40px) 18px;max-width:58ch;font-size:1.08rem;line-height:1.65;color:#f7ead0e8}
+#rug{display:block;width:100%;touch-action:pan-y;cursor:pointer;background:var(--madder-deep);border-block:3px solid #d9a44188}
 .fringe{height:14px;background:repeating-linear-gradient(90deg,var(--wool) 0 2px,transparent 2px 7px);opacity:.75;mask:linear-gradient(#000 55%,transparent)}
 .cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:62px;padding:8px clamp(16px,4vw,40px) 12px}
 .cap p{margin:0;flex:1 1 230px}
-.cap button{min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--wool);color:var(--madder);font-weight:600}
+.cap button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(180deg,#fff6e0,var(--wool));color:var(--madder);font-weight:600;box-shadow:0 6px 18px #00000040}
 
 /* Controls */
-.tools{position:sticky;top:0;z-index:5;background:var(--wall);border-block-end:1px solid var(--line);padding:10px clamp(16px,4vw,40px) 8px}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--wall) 86%,transparent);backdrop-filter:blur(14px) saturate(1.3);border-block-end:1px solid var(--line);padding:12px clamp(16px,4vw,40px) 10px}
 .row{display:flex;gap:8px;align-items:center}
 .row+.row{margin-top:8px}
-#q{flex:1;min-height:46px;padding:0 14px;border:1.5px solid var(--soft);border-radius:3px;background:var(--panel);font-size:1rem}
+#q{flex:1;min-height:48px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font-size:1rem;box-shadow:inset 0 2px 8px #2b0b1714,0 4px 14px #2b0b1712}
 #q::placeholder{color:var(--soft);opacity:1}
-.tools select{min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel)}
+.tools select{min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel)}
 .chips{overflow-x:auto;scrollbar-width:none;margin-inline:calc(clamp(16px,4vw,40px)*-1);padding-inline:clamp(16px,4vw,40px);padding-block:2px}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:3px;background:none;white-space:nowrap}
+.chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 72%,transparent);white-space:nowrap;transition:transform .18s ease,background .18s ease}
+.chips button:hover{transform:translateY(-1px)}
 .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .dot{flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 0 1.5px var(--panel)}
 .short{--c:#c43d4b}.verse{--c:#d9a441}.urdu{--c:#2f8c99}.prose{--c:#8b7280}
@@ -72,9 +80,11 @@ a{color:inherit}
 .away .tools,.away .sum,.away #any{display:none}
 
 /* Poems */
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 clamp(24px,4vw,56px);padding:0 clamp(16px,4vw,40px) 40px;max-width:1500px}
-#list h2{grid-column:1/-1;margin:34px 0 6px;font:400 clamp(2.4rem,9vw,4rem)/1 var(--display);color:var(--accent)}
-.item{padding:18px 0 22px;border-top:1px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 440px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:clamp(18px,3vw,30px);padding:6px clamp(16px,4vw,40px) 48px;max-width:1500px;margin-inline:auto}
+#list h2{grid-column:1/-1;margin:38px 0 2px;font:400 clamp(2.4rem,9vw,4rem)/1 var(--display);color:var(--accent)}
+.item{padding:16px 18px 20px;border:1px solid color-mix(in srgb,var(--line) 72%,transparent);border-radius:20px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 480px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--panel) 92%,#ffffff),var(--panel));box-shadow:0 10px 30px #2b0b171c,0 2px 6px #2b0b1714;transition:transform .22s ease,box-shadow .22s ease}
+.item:hover{transform:translateY(-4px);box-shadow:0 20px 42px #2b0b172b,0 4px 10px #2b0b171a}
 .item .dot{margin-inline-start:3px}
 .item h3{margin:4px 0 8px;font:400 1.3rem/1.25 var(--display);overflow-wrap:anywhere}
 .item h3 a{text-decoration:none}
@@ -84,7 +94,7 @@ a{color:inherit}
 .hasur{font-family:"Martel","Noto Nastaliq Urdu",serif;line-height:2.2}
 h3.hasur{font-family:"Rozha One","Noto Nastaliq Urdu",serif;line-height:1.9}
 .more{color:var(--accent);font-weight:600}
-.lead{grid-column:1/-1;padding:26px 0 34px;border-top:0;contain-intrinsic-size:auto 640px}
+.lead{grid-column:1/-1;padding:clamp(18px,3vw,30px);border-radius:26px;contain-intrinsic-size:auto 640px}
 .lead h3{font-size:clamp(1.9rem,7vw,3rem);line-height:1.12}
 .lead h3.hasur{line-height:1.8}
 .lead .text{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.7}
@@ -92,20 +102,21 @@ mark{background:light-dark(#f3cd74,#7a4b10);color:inherit;border-radius:2px}
 .note{grid-column:1/-1;max-width:56ch;padding:30px 0}
 .note h2{margin:0 0 10px!important;font-size:2rem!important;line-height:1.2!important}
 .note p{margin:0 0 16px}
-.btn{display:inline-flex;align-items:center;min-height:46px;margin-inline-end:8px;padding:0 18px;border:1.5px solid var(--accent);border-radius:3px;background:none;color:var(--accent);font-weight:600;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:46px;margin-inline-end:8px;padding:0 20px;border:1.5px solid var(--accent);border-radius:999px;background:none;color:var(--accent);font-weight:600;text-decoration:none}
 .btn.solid{background:var(--accent);color:var(--on-accent)}
 footer{background:var(--madder);color:var(--wool);padding:26px clamp(16px,4vw,40px) 40px}
 footer p{margin:0 0 8px;max-width:64ch}
 
 /* Pictures */
-canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel)}
-.item canvas.pic{margin-bottom:12px}
-.lead canvas.pic{margin-bottom:16px}
+canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);border-radius:14px;box-shadow:inset 0 0 0 1px #2b0b1726,0 8px 22px #2b0b1726}
+.item canvas.pic{margin-bottom:14px}
+.lead canvas.pic{margin-bottom:18px;border-radius:18px}
 .shelf{padding:18px clamp(16px,4vw,40px) 6px;max-width:1500px}
 .shelf h2{margin:0 0 10px;font:400 1.5rem/1.2 var(--display)}
 #subs{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
-#subs button{flex:none;display:block;width:132px;padding:0;border:0;background:none;text-align:start}
-#subs canvas.pic{border:3px solid transparent;margin-bottom:6px}
+#subs button{flex:none;display:block;width:142px;padding:8px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:16px;background:var(--panel);box-shadow:0 8px 20px #2b0b171a;text-align:start;transition:transform .2s ease}
+#subs button:hover{transform:translateY(-3px)}
+#subs canvas.pic{border:3px solid transparent;margin-bottom:8px;border-radius:10px}
 #subs button[aria-pressed=true] canvas.pic{border-color:var(--accent)}
 #subs button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
 #subs b{display:block;font-weight:600;line-height:1.3}
@@ -224,7 +235,7 @@ const T={en:{
   prev:'Previous poem',next:'Next poem',less:'Smaller text',bigger:'Larger text',close:'Close',save:'Save',unsave:'Saved',share:'Share',listen:'Listen',stop:'Stop',orig:'See it on the blog',
   weaving:(a,b)=>`Weaving in the archive: ${a} of ${b} posts so far. You can read and search while it fills.`,opening:'Opening the archive.',
   touch:'Touch any knot to see which poem it is.',more:'Keep reading',untitled:'Untitled',copied:'Link copied',browse:'Browse by picture',pic:'Save the picture',keep:'Save a complete copy',keeping:'Putting every post into one file.',kept:(n,mb)=>`Saved. ${fmt(n)} posts are inside the file (${mb} MB).`,
-  drawn:w=>`Drawn from this poem\u2019s words: ${w}. The rosette has a petal for each word and a ring for each line, up to eight lines.`,shape:'Drawn from the shape of this poem: a petal for each word and a ring for each line, up to eight lines.',
+  drawn:w=>`Painted from this poem\u2019s words: ${w}. Each poem is painted in its own style \u2014 watercolour, gouache, ink, woodblock, miniature or photographic.`,shape:'Painted for this poem in its own style \u2014 watercolour, gouache, ink, woodblock, miniature or photographic.',
   n:(a)=>a===1?'1 post':`${fmt(a)} posts`,np:(a)=>a===1?'1 poem':`${fmt(a)} poems`,
   none:'Nothing here yet',noneT:'No poem matches this search. Try fewer words, or look through everything.',noneS:'Open a poem and choose Save. It will be kept here, on this device.',clear:'Clear the search',
   off:'Open this page in your web browser',offT:'The poems come straight from temporal\u2019s blog, and this preview is not able to reach it. Save the file, then open it in Chrome, Safari, Firefox or Edge with an internet connection.',retry:'Try again',visit:'Go to the blog',
@@ -411,7 +422,10 @@ lapis:['#1c4a86','#5fa3bd','#f4d27a','#2f6f9e','#1f5478','#163b57','#0c2338','#e
 const TAU=Math.PI*2;
 function paint(cv,r,W=300,H=200){
   const c=cv.getContext('2d'),q=cv.width/W;c.setTransform(q,0,0,cv.height/H,0,0);c.lineCap=c.lineJoin='round';c.globalAlpha=1;
-  const rnd=dice(seedOf(r.i+r.t)),has=k=>r.m.has(k),pick=a=>a[rnd()*a.length|0],R=(a,b)=>a+rnd()*(b-a);
+  const extra=new Set(),rnd=dice(seedOf(r.i+r.t)),has=k=>r.m.has(k)||extra.has(k),pick=a=>a[rnd()*a.length|0],R=(a,b)=>a+rnd()*(b-a);
+  /* Six distinct picture styles, chosen by the poem itself so neighbouring poems rarely look alike:
+     watercolour, gouache, ink wash, woodblock, miniature painting, and a soft photographic look. */
+  const STYLE=['watercolour','gouache','ink','woodblock','miniature','photo'][seedOf(r.i+'|style')%6];
   const time=has('snow')?'winter':has('rain')?'monsoon':has('moon')||has('stars')?'night':has('sun')?'dawn':has('lamp')||has('fire')?pick(['night','dusk']):has('leaf')?'dusk':has('flower')?pick(['spring','day']):has('desert')?pick(['dusk','dawn']):has('sea')||has('boat')||has('fish')?pick(['lapis','day','dusk']):pick(Object.keys(LIGHT));
   const[top,low,disc,far,mid,near,ink,acc,acc2,pale]=LIGHT[time],dark=!/day|spring|winter|dawn/.test(time);
   const G=(f,d,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.fill(new Path2D(d));c.globalAlpha=1};
@@ -421,6 +435,64 @@ function paint(cv,r,W=300,H=200){
   const petal=(l,w)=>`M0 0C${w} ${-l*.35} ${w} ${-l*.75} 0 ${-l}C${-w} ${-l*.75} ${-w} ${-l*.35} 0 0Z`;
   const bloom=(x,y,s,f=acc,g=acc2,n=6)=>at(x,y,s,()=>{for(let i=0;i<n;i++)at(0,0,1,()=>{G(f,petal(9,5));S(pale,.5,'M0 -2V-6',.6)},i/n*TAU);O(g,0,0,2.6);O(ink,0,0,1)});
   const star=(x,y,s,f=pale)=>at(x,y,s,()=>G(f,'M0 -5L1.2 -1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2 -1.2Z'));
+  const ellipse=(f,x,y,rx,ry,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();c.globalAlpha=1};
+  /* a real sun or moon: soft glow, shaded disc, craters on the moon, rays on the sun.
+     The poem's rosette stays only as a faint watermark, except in miniature style where it is the medallion. */
+  const orb=(x,y,rad)=>{
+    const moon=has('moon')||time==='night';
+    const glow=c.createRadialGradient(x,y,rad*.4,x,y,rad*2.6);
+    glow.addColorStop(0,moon?'#f6e7bd55':'#ffd76e66');glow.addColorStop(1,'#ffd76e00');
+    c.fillStyle=glow;c.fillRect(x-rad*2.6,y-rad*2.6,rad*5.2,rad*5.2);
+    if(!moon&&STYLE!=='ink')for(let i=0;i<12;i++){const a=i/12*TAU+R(-.06,.06),l=rad*R(1.35,1.75);
+      S('#ffdf8e',rad*.09,`M${x+Math.cos(a)*rad*1.08} ${y+Math.sin(a)*rad*1.08}L${x+Math.cos(a)*l} ${y+Math.sin(a)*l}`,.35)}
+    const discG=c.createRadialGradient(x-rad*.38,y-rad*.42,rad*.15,x,y,rad*1.05);
+    if(moon){discG.addColorStop(0,'#fff8e2');discG.addColorStop(.65,'#f0dfae');discG.addColorStop(1,'#cdb37e')}
+    else{discG.addColorStop(0,'#fff3c4');discG.addColorStop(.55,disc);discG.addColorStop(1,acc)}
+    c.fillStyle=discG;c.beginPath();c.arc(x,y,rad,0,TAU);c.fill();
+    if(moon){const cr=dice(seedOf(r.i+'moon'));
+      for(let i=0;i<9;i++){const a=cr()*TAU,d=cr()*rad*.68,cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d,s=rad*(.06+cr()*.13);
+        ellipse('#b89b62',cx,cy,s,s*.82,.4);ellipse('#fff8e2',cx-s*.25,cy-s*.3,s*.55,s*.42,.5)}
+      if(cr()<.45){c.save();c.beginPath();c.arc(x,y,rad,0,TAU);c.clip();
+        const sh=c.createRadialGradient(x+rad*.62,y-rad*.24,rad*.2,x+rad*.62,y-rad*.24,rad*1.1);
+        sh.addColorStop(0,top);sh.addColorStop(.8,top);sh.addColorStop(1,top+'00');
+        c.globalAlpha=.94;c.fillStyle=sh;c.fillRect(x-rad,y-rad,rad*2,rad*2);c.restore()}}
+    c.save();c.globalAlpha=STYLE==='miniature'?.92:.16;
+    rosette(x,y,STYLE==='miniature'?rad:rad*.94,[disc,moon?'#e9cf8c':acc,pale,moon?'#d9b970':acc2,ink]);c.restore()};
+  /* finishing pass: this is what makes the six styles read differently */
+  const finish=()=>{
+    const fr=dice(seedOf(r.i+'|finish'));
+    if(STYLE==='watercolour'){                       /* translucent washes pooling at the edges */
+      for(let i=0;i<26;i++){const x=fr()*W,y=fr()*H,s=18+fr()*54;
+        const wg=c.createRadialGradient(x,y,2,x,y,s);
+        wg.addColorStop(0,i%2?'#ffffff14':'#2b0b1712');wg.addColorStop(1,'#ffffff00');
+        c.fillStyle=wg;c.fillRect(x-s,y-s,s*2,s*2)}
+      for(let i=0;i<420;i++)O(fr()<.5?'#ffffff':'#3a2418',fr()*W,fr()*H,.55,.07)}
+    else if(STYLE==='gouache'){                      /* opaque, visible brush strokes */
+      for(let i=0;i<210;i++){const x=fr()*W,y=fr()*H,l=8+fr()*22,a=(fr()-.5)*.7;
+        S(fr()<.55?'#ffffff':'#1d0a14',2.6+fr()*3.4,`M${x} ${y}l${Math.cos(a)*l} ${Math.sin(a)*l}`,.075)}}
+    else if(STYLE==='ink'){                          /* ink wash: pale bleed, dark accents, lots of air */
+      c.fillStyle='#f4ead2';c.globalAlpha=.34;c.fillRect(0,0,W,H);c.globalAlpha=1;
+      for(let i=0;i<16;i++){const x=fr()*W,y=fr()*H,s=26+fr()*70;
+        const ig=c.createRadialGradient(x,y,2,x,y,s);
+        ig.addColorStop(0,'#22303a18');ig.addColorStop(1,'#22303a00');
+        c.fillStyle=ig;c.fillRect(x-s,y-s,s*2,s*2)}
+      S('#22303a',1.1,`M6 8H${W-6}V${H-8}H6Z`,.5)}
+    else if(STYLE==='woodblock'){                    /* flat colour, carved line, printed grain */
+      for(let y=3;y<H;y+=5)S('#1d0a14',.7,`M0 ${y}q${W/2} ${((y*7)%9)-4} ${W} 0`,.06);
+      for(let i=0;i<260;i++)O('#ffffff',fr()*W,fr()*H,.6,.08);
+      S(ink,3,`M4 4H${W-4}V${H-4}H4Z`,.75)}
+    else if(STYLE==='miniature'){                    /* jewel colour inside a ruled, gilded border */
+      S('#d9a441',5,`M7 7H${W-7}V${H-7}H7Z`,.95);S(pale,1.4,`M14 14H${W-14}V${H-14}H14Z`,.9);
+      for(let x=22;x<W-16;x+=17){O('#d9a441',x,10.5,1.7);O('#d9a441',x,H-10.5,1.7)}
+      for(let i=0;i<180;i++)O('#ffffff',fr()*W,fr()*H,.5,.06)}
+    else{                                            /* photo: warm light, soft depth, gentle vignette */
+      const lg=c.createLinearGradient(0,0,W,H);
+      lg.addColorStop(0,'#fff2cf2e');lg.addColorStop(.55,'#ffffff00');lg.addColorStop(1,'#1d0a1426');
+      c.fillStyle=lg;c.fillRect(0,0,W,H);
+      for(let i=0;i<130;i++)O('#ffffff',fr()*W,fr()*H,.5,.05)}
+    const vg=c.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);
+    vg.addColorStop(0,'#00000000');vg.addColorStop(1,STYLE==='ink'?'#22303a22':'#14060fcc');
+    c.fillStyle=vg;c.fillRect(0,0,W,H)};
   /* the poem's own rosette */
   const lines=r.x.split('\n').map(l=>l.match(/[\p{L}\p{N}'’]+/gu)||[]).filter(l=>l.length).slice(0,8);
   const rosette=(x,y,rad,cols)=>{const n=Math.max(1,lines.length),core=rad*.16,step=(rad-core)/n;
@@ -433,22 +505,24 @@ function paint(cv,r,W=300,H=200){
   const GROUND=['sea','desert','mountain','city','river','road'].filter(has),THINGS=['boat','tree','leaf','house','door','lamp','fire','flower','cup','book','music','clock','thread','heart','fish','cat','fruit','gift'].filter(has);
   const AIR=['moon','sun','stars','bird','rain','snow','cloud','wind','kite'].filter(has);
 
-  if(!GROUND.length&&!THINGS.length&&!AIR.length){                 /* no picture words: the rosette takes the whole page */
-    c.fillStyle=near;c.fillRect(0,0,W,H);const kind=rnd()*3|0,u=pick([25,30]);
-    for(let y=0;y<=H+u;y+=u)for(let x=0;x<=W+u;x+=u){const o=kind===1&&(y/u)%2?u/2:0;at(x+o,y,u/30,()=>{
-      if(kind===0){S(mid,1.6,'M-10 -10H10V10H-10Z');S(mid,1.6,'M0 -14.2L14.2 0L0 14.2L-14.2 0Z');O(far,0,0,2.4)}
-      else if(kind===1){S(mid,1.8,'M0 -15C10 -8 14 -4 15 0C14 4 10 8 0 15C-10 8 -14 4 -15 0C-14 -4 -10 -8 0 -15Z');for(let i=0;i<5;i++)at(0,1,1,()=>G(far,petal(6,2.6)),i/5*TAU)}
-      else{for(let i=0;i<8;i++)at(0,0,1,()=>S(mid,1.4,'M0 -4L3 -9L0 -14L-3 -9Z'),i/8*TAU)}})}
-    for(const[x,y]of[[0,0],[W,0],[0,H],[W,H]]){O(top,x,y,44);O(acc,x,y,40);O(near,x,y,36);for(let i=0;i<16;i++)at(x,y,1,()=>G(i%2?acc:acc2,petal(32,5)),i/16*TAU);O(pale,x,y,8)}
-    rosette(W/2,H/2,78,[top,acc,pale,acc2,ink]);return}
+  if(!GROUND.length&&!THINGS.length&&!AIR.length){                 /* no picture words: give the poem a real place instead of a pattern */
+    const scene=pick([['river','tree','bird'],['mountain','house','tree'],['sea','boat','bird'],['road','tree','flower'],
+      ['city','lamp','cat'],['desert','house','bird'],['river','house','flower'],['mountain','tree','bird']]);
+    for(const k of scene){extra.add(k);
+      if(['sea','desert','mountain','city','river','road'].includes(k))GROUND.push(k);
+      else if(k==='bird')AIR.push(k);else THINGS.push(k)}}
 
   /* sky */
   for(let i=0;i<3;i++)G(pale,`M0 ${70+i*24}Q${W*R(.2,.5)} ${50+i*24} ${W*.6} ${68+i*24}T${W} ${60+i*24}V200H0Z`,.07);
   if(dark||has('stars'))for(let i=0;i<(has('stars')?46:14);i++)star(R(4,W-4),R(4,104),R(.18,has('stars')?.95:.45),i%5?pale:acc);
   const side=rnd()<.5?-1:1,dx=W/2+side*R(38,78),dy=has('moon')||has('sun')?R(52,62):R(48,58),dr=has('moon')||has('sun')?42:32;
-  O(disc,dx,dy,dr*1.5,.16);O(disc,dx,dy,dr*1.28,.2);
-  rosette(dx,dy,dr,[disc,has('moon')||time==='night'?'#e9cf8c':acc,pale,has('moon')?'#d9b970':acc2,ink]);
-  const cloud=(x,y,s,f=pale,a=.92)=>at(x,y,s,()=>{G(f,'M-34 8C-44 8 -44 -5 -33 -5C-33 -17 -17 -20 -12 -11C-7 -22 12 -21 13 -9C22 -15 33 -7 29 0C40 0 40 8 32 8Z',a);S(ink,.9,'M-27 3C-32 1 -29 -5 -24 -2M-7 -2C-13 -6 -7 -13 -1 -8M18 2C13 0 16 -6 21 -4',.45)});
+  orb(dx,dy,dr);
+  const cloud=(x,y,s,f=pale,a=.92)=>at(x,y,s,()=>{
+    ellipse('#5a6a7a',2,7,34,9,a*.34);                                   /* shaded underside */
+    for(const[cx,cy,rx,ry]of[[-24,2,17,10],[-8,-6,20,13],[10,-8,19,12],[24,1,16,9],[0,3,30,10]])
+      ellipse(f,cx,cy,rx,ry,a);
+    for(const[cx,cy,rx,ry]of[[-14,-10,13,7],[6,-13,14,7]])ellipse('#ffffff',cx,cy,rx,ry,a*.75);
+    ellipse('#8a9aa8',4,7,27,6,a*.4)});
   if(has('cloud')||has('rain')||has('snow')){cloud(dx-side*86,34,1.15);cloud(dx+side*6,dy+dr*.72,.95);cloud(dx-side*138,62,.75)}else if(rnd()<.5)cloud(dx-side*96,R(30,52),.7,pale,.75);
   if(has('wind'))for(let i=0;i<5;i++){const y=26+i*19,x=R(-10,90);S(i%2?pale:acc2,1.6,`M${x} ${y}c40 -12 70 12 ${R(90,130)} 0c14 -5 10 -19 0 -16c-7 2 -5 11 2 9`,.85)}
 
@@ -467,6 +541,12 @@ function paint(cv,r,W=300,H=200){
     if(has('river')){G(time==='winter'?'#9cc3d6':'#5fb0bf','M150 136C176 144 116 152 142 162C176 174 92 182 78 200H214C206 184 232 172 190 160C164 152 190 144 162 136Z');for(let i=0;i<6;i++)S('#ffffff',.9,`M${138+R(-14,14)} ${152+i*8}q7 -4 14 0t14 0`,.75)}
     if(has('road')){G(time==='winter'?'#d9c9ae':low,'M156 137C146 145 190 150 168 160C142 172 170 184 132 200H196C214 184 186 172 200 160C212 148 158 146 164 137Z');for(let i=0;i<4;i++)S(ink,.8,`M${168-i*2} ${160+i*10}q8 2 14 0`,.3)}
     if(time!=='winter')for(let i=0;i<(has('flower')?22:11);i++){const x=R(6,294),y=R(170,196);S(ink,.7,`M${x} ${y}q-1 -5 -3 -7M${x} ${y}v-8M${x} ${y}q1 -5 3 -7`,.6);O(i%2?acc:acc2,x,y-9,1.7);if(has('flower')){O(pale,x-3,y-7,1.2);O(i%2?acc2:acc,x+3,y-7,1.4)}}}
+
+  /* depth: a soft distant treeline and broken light on the ground or water */
+  if(!has('city')&&!has('desert')&&STYLE!=='woodblock'){
+    for(let x=-8;x<W+10;x+=R(9,17)){const h=R(7,17);ellipse(wet?far:mid,x,142-h*.32,h*.62,h*.5,.5)}
+    for(let i=0;i<70;i++){const x=R(0,W),y=R(150,197),l=R(5,17);
+      S(y<168?pale:ink,.9,`M${x} ${y}l${l} ${R(-1.5,1.5)}`,wet?.34:.16)}}
 
   /* things the poem names, up to three */
   const draw={
@@ -489,15 +569,26 @@ function paint(cv,r,W=300,H=200){
   cat(){G(dark?'#0d1020':'#2b1a24','M-20 0C-24 -30 -14 -42 -11 -50C-16 -58 -15 -70 -14 -78L-5 -70H6L15 -78C17 -68 17 -56 11 -49C22 -36 24 -14 21 0Z');S(dark?'#0d1020':'#2b1a24',6,'M18 -4C44 0 46 -26 33 -30');O('#f2c14e',-5,-62,2.6);O('#f2c14e',6,-62,2.6);O('#111',-5,-62,1);O('#111',6,-62,1);S(acc,3,'M-10 -49Q0 -44 11 -49');O(acc2,0,-44,2.8)},
   fruit(){for(const[x,y,f]of[[-19,-30,'#b8263f'],[17,-31,'#e58a2c'],[-1,-45,'#c8324a']]){O(f,x,y,15);O('#ffffff',x-5,y-5,3.4,.4);G('#6d1230',`M${x-4} ${y-13}l-2 -7l4 3l2 -5l2 5l4 -3l-2 7Z`)}G('#1f6d73','M-42 -26H42Q36 0 12 0H-12Q-36 0 -42 -26Z');S(pale,1.5,'M-38 -19H38');for(let i=-2;i<3;i++)bloom(i*13,-10,.5,acc2,pale,6);S('#3f8a62',2,'M4 -58Q14 -68 24 -62')},
   gift(){G(acc,'M-32 0V-38H32V0Z');G(acc,'M-36 -38H36V-50H-36Z');G(ink,'M-32 -38H32V-35H-32Z',.3);G(acc2,'M-6 0V-50H6V0Z');G(acc2,'M0 -50C-30 -48 -34 -76 -16 -74C-6 -72 -2 -58 0 -50C2 -58 6 -72 16 -74C34 -76 30 -48 0 -50Z');O(pale,0,-52,4);for(const x of[-20,20])for(const y of[-24,-10])star(x,y,.9,pale)}};
-  function crown(f,dot){S('#4e2c22',7,'M0 2C-4 -18 5 -26 0 -46');S('#4e2c22',3.4,'M0 -30Q-14 -40 -22 -52M1 -36Q14 -44 22 -56');[[-24,-56,19],[23,-60,20],[-2,-50,17],[-12,-78,20],[13,-82,19],[0,-66,20]].forEach(([x,y,s],i)=>O(f[i%3],x,y,s));for(let i=0;i<34;i++){const a=R(0,TAU),d=R(0,36);const x=Math.cos(a)*d,y=-67+Math.sin(a)*d*.72;if(i%3)S(f[1],1.5,`M${x} ${y}q3 -4 6 0`,.9);else O(dot,x,y,1.8)}}
+  function crown(f,dot){
+    S('#3d241a',8,'M0 2C-3 -16 4 -28 0 -46');S('#54301f',3.6,'M0 -30Q-15 -40 -24 -54M1 -36Q15 -44 24 -58M0 -42Q-6 -56 -4 -70M1 -44Q8 -58 6 -72');
+    const blobs=[[-26,-58,20],[24,-62,21],[-3,-52,18],[-14,-80,21],[14,-84,20],[0,-68,22],[-30,-74,15],[30,-76,15]];
+    blobs.forEach(([x,y,s],i)=>O(f[2],x,y+3,s));                        /* shadowed underside first */
+    blobs.forEach(([x,y,s],i)=>O(f[i%3],x,y,s));
+    for(let i=0;i<150;i++){const a=R(0,TAU),d=Math.sqrt(rnd())*40,x=Math.cos(a)*d,y=-68+Math.sin(a)*d*.74;
+      const lit=y<-76||x<-14;O(lit?f[1]:f[2],x,y,R(2.2,5.2),.85)}        /* leaf clusters, light from upper left */
+    for(let i=0;i<26;i++){const a=R(0,TAU),d=Math.sqrt(rnd())*36;O(dot,Math.cos(a)*d,-68+Math.sin(a)*d*.72,1.7,.9)}}
   const show=THINGS.filter(k=>!(k==='leaf'&&THINGS.includes('tree')&&THINGS.length>2)).slice(0,3).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),x0=W/2-side*R(34,52);
   const spots=show.length===1?[[x0,188,1.12]]:show.length===2?[[W/2-72,184,.98],[W/2+68,188,1]]:[[54,180,.84],[150,190,.92],[246,182,.84]];
-  show.forEach((k,i)=>{const[x,y,s]=spots[i];if(wet&&k!=='boat'&&k!=='fish'){G('#c9a66b',`M${x-58*s} ${y+5}Q${x-40*s} ${y-13} ${x} ${y-13}T${x+58*s} ${y+5}Q${x} ${y+15} ${x-58*s} ${y+5}Z`);G('#3f7a58',`M${x-50*s} ${y+1}Q${x-34*s} ${y-13} ${x} ${y-14}T${x+50*s} ${y+1}Q${x} ${y+8} ${x-50*s} ${y+1}Z`)}at(x,k==='boat'?y-8:y,s,draw[k])});
+  show.forEach((k,i)=>{const[x,y,s]=spots[i];if(wet&&k!=='boat'&&k!=='fish'){G('#c9a66b',`M${x-58*s} ${y+5}Q${x-40*s} ${y-13} ${x} ${y-13}T${x+58*s} ${y+5}Q${x} ${y+15} ${x-58*s} ${y+5}Z`);G('#3f7a58',`M${x-50*s} ${y+1}Q${x-34*s} ${y-13} ${x} ${y-14}T${x+50*s} ${y+1}Q${x} ${y+8} ${x-50*s} ${y+1}Z`)}
+    if(k!=='fish')ellipse('#14060f',x+(wet?0:7*s),y+3,44*s,6.5*s,wet?.2:.3);   /* contact shadow / reflection */
+    if(wet&&(k==='boat'))for(let j=0;j<5;j++)S(pale,1.1,`M${x-34*s+j*5} ${y+8+j*4}q16 3 34 0t34 0`,.4);
+    at(x,k==='boat'?y-8:y,s,draw[k])});
   if(!show.length&&!GROUND.length&&time!=='winter')at(W/2-side*82,186,.8,draw.tree);
   if(has('bird'))for(let i=0;i<5;i++)at(W/2-side*(R(20,60)+i*14),R(24,40)+i*12,(.95-i*.11)*side,()=>{G(i%2?pale:acc2,'M0 0C-8 -13 -21 -15 -30 -9C-18 -7 -12 -1 -8 4C-15 6 -19 10 -21 13C-11 14 0 11 7 4C12 4 15 2 18 0C14 -1 12 -3 9 -3C15 -9 21 -20 19 -28C10 -22 3 -12 0 0Z');O(ink,11,-.500,.9)});
   if(has('kite')){const x=W/2-side*70;S(pale,.8,`M${x} 44Q${x+side*30} 110 ${W/2} 190`,.8);at(x,42,1.2,()=>{G(acc,'M0 -26L19 0L0 24L-19 0Z');G(acc2,'M0 -26L19 0H0ZM0 24L-19 0H0Z');S(ink,1,'M0 -26V24M-19 0Q0 -12 19 0');for(let i=0;i<4;i++)G(i%2?acc:acc2,`M0 ${27+i*7}l-5 6h10Z`)},.3)}
   if(has('rain'))for(let i=0;i<95;i++){const x=R(-10,W+20),y=R(-10,H);S('#eaf6f4',.9,`M${x} ${y}l-3.500 11`,.62)}
   if(has('snow'))for(let i=0;i<95;i++)O('#ffffff',R(0,W),R(0,H),R(.7,2.300),.95);
+  finish();
 }
 /* paint pictures only while they are near the screen, to keep phones quick */
 const canvasSize=(cv,w)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*q);cv.height=Math.round(w*q*2/3)};
