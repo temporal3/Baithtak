@@ -299,6 +299,52 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
       <path d="M592 252q-6 -9 0 -16M608 252q6 -9 0 -16" fill="none" stroke="#f7ead0" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/>
       <g fill="#f7ead0"><path d="M522 306h30q-2 10 -15 10q-13 0 -15 -10Z"/><path d="M650 306h30q-2 10 -15 10q-13 0 -15 -10Z"/></g>
       <path d="M560 306Q580 298 600 304Q620 298 640 306L640 314Q620 308 600 312Q580 308 560 314Z" fill="#fff6e0" stroke="#b4742c" stroke-width="1.6"/></g>
+    <!-- the carpet made a beautiful sitting area: medallion, floor cushions, hookah, tabla, books, fruit -->
+    <g>
+      <ellipse cx="600" cy="322" rx="230" ry="17" fill="none" stroke="#d9a441" stroke-width="3" opacity=".8"/>
+      <ellipse cx="600" cy="322" rx="168" ry="12" fill="none" stroke="#f7ead0" stroke-width="2" opacity=".55"/>
+      <path d="M600 306 668 322 600 338 532 322Z" fill="none" stroke="#2f8c99" stroke-width="3" opacity=".8"/>
+      <circle cx="600" cy="322" r="6" fill="#d9a441"/>
+      <g stroke="#f7ead0" stroke-opacity=".7" stroke-width="2">
+        <path d="M150 340l-8 0M190 340l-6 0M230 340l-5 0M970 340l5 0M1010 340l6 0M1050 340l8 0"/></g>
+      <!-- floor cushions in front, ready for guests -->
+      <g>
+        <ellipse cx="430" cy="334" rx="76" ry="11" fill="#000" opacity=".25"/>
+        <rect x="362" y="318" width="136" height="22" rx="11" fill="#c2305a"/>
+        <rect x="362" y="318" width="136" height="22" rx="11" fill="url(#jaaliP)" opacity=".45"/>
+        <ellipse cx="770" cy="334" rx="76" ry="11" fill="#000" opacity=".25"/>
+        <rect x="702" y="318" width="136" height="22" rx="11" fill="#1f6d73"/>
+        <rect x="702" y="318" width="136" height="22" rx="11" fill="url(#jaaliP)" opacity=".45"/>
+        <rect x="398" y="300" width="58" height="28" rx="9" fill="#e58a2c" transform="rotate(-6 427 314)"/>
+        <rect x="748" y="300" width="58" height="28" rx="9" fill="#d9a441" transform="rotate(6 777 314)"/></g>
+      <!-- hookah beside the left bolster -->
+      <g>
+        <path d="M196 326Q188 302 204 296Q220 302 212 326Z" fill="#2f8c99"/>
+        <rect x="201" y="262" width="6" height="38" fill="#b4742c"/>
+        <path d="M192 262h24l-4 -12h-16Z" fill="#8a5a0c"/><circle cx="204" cy="246" r="5" fill="#ffb347"/>
+        <path d="M207 282Q246 292 262 314" fill="none" stroke="#6c2148" stroke-width="4" stroke-linecap="round"/>
+        <path d="M204 238q-7 -10 0 -19M214 240q7 -10 0 -19" fill="none" stroke="#f7ead0" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round"/></g>
+      <!-- tabla pair beside the right bolster -->
+      <g>
+        <path d="M986 326Q978 300 994 292H1014Q1030 300 1022 326Z" fill="#8a4a2a"/>
+        <ellipse cx="1004" cy="293" rx="15" ry="5" fill="#f7ead0"/><circle cx="1004" cy="293" r="5" fill="#2b1a24"/>
+        <path d="M1032 326Q1026 306 1038 300H1054Q1066 306 1060 326Z" fill="#b4742c"/>
+        <ellipse cx="1046" cy="301" rx="12" ry="4.4" fill="#f7ead0"/><circle cx="1046" cy="301" r="4" fill="#2b1a24"/></g>
+      <!-- a stack of books and a bowl of fruit by the table -->
+      <g>
+        <rect x="470" y="316" width="54" height="10" rx="2" fill="#6c2148"/><rect x="476" y="306" width="46" height="10" rx="2" fill="#1f6d73"/>
+        <rect x="482" y="297" width="38" height="9" rx="2" fill="#c2305a"/>
+        <path d="M676 318h56q-6 12 -28 12q-22 0 -28 -12Z" fill="#b4742c"/>
+        <circle cx="692" cy="314" r="8" fill="#e58a2c"/><circle cx="708" cy="312" r="8.6" fill="#b8263f"/><circle cx="720" cy="315" r="7.4" fill="#f3b63f"/>
+        <path d="M708 304q4 -8 12 -8" fill="none" stroke="#3f8a62" stroke-width="3"/></g>
+      <!-- marigold garlands along the arch -->
+      <g fill="#e58a2c">
+        <circle cx="452" cy="84" r="5"/><circle cx="492" cy="58" r="5"/><circle cx="540" cy="42" r="5"/><circle cx="600" cy="36" r="5.4"/>
+        <circle cx="660" cy="42" r="5"/><circle cx="708" cy="58" r="5"/><circle cx="748" cy="84" r="5"/></g>
+      <g fill="#c2305a">
+        <circle cx="472" cy="70" r="4.2"/><circle cx="516" cy="49" r="4.2"/><circle cx="570" cy="38" r="4.2"/>
+        <circle cx="630" cy="38" r="4.2"/><circle cx="684" cy="49" r="4.2"/><circle cx="728" cy="70" r="4.2"/></g>
+    </g>
   </svg>
   <p class="stats" id="stats" aria-live="polite"></p>
   <canvas id="rug" role="img" data-l="rug" aria-label="A rug in which every knot is one post from the blog. The list below holds the same posts."></canvas>
@@ -372,7 +418,7 @@ const T={en:{
   prev:'Previous poem',next:'Next poem',less:'Smaller text',bigger:'Larger text',close:'Close',save:'Save',unsave:'Saved',share:'Share',listen:'Listen',stop:'Stop',orig:'See it on the blog',
   weaving:(a,b)=>`Weaving in the archive: ${a} of ${b} posts so far. You can read and search while it fills.`,opening:'Opening the archive.',
   touch:'Touch any knot to see which poem it is.',more:'Keep reading',untitled:'Untitled',copied:'Link copied',browse:'Browse by picture',pic:'Save the picture',keep:'Save a complete copy',keeping:'Putting every post into one file.',kept:(n,mb)=>`Saved. ${fmt(n)} posts are inside the file (${mb} MB).`,
-  drawn:w=>`Painted from this poem\u2019s words: ${w}. Each poem is painted in its own style \u2014 watercolour, gouache, ink, woodblock, miniature or photographic.`,shape:'Painted for this poem in its own style \u2014 watercolour, gouache, ink, woodblock, miniature or photographic.',
+  drawn:w=>`Painted from this poem\u2019s words: ${w}. Painted as if in 1800s India \u2014 Mughal, Rajput, Pahari, Deccan, Company School or Tanjore, with the baithak carpet in front.`,shape:'Painted for this poem as if in 1800s India, with the baithak carpet in front.',
   n:(a)=>a===1?'1 post':`${fmt(a)} posts`,np:(a)=>a===1?'1 poem':`${fmt(a)} poems`,
   none:'Nothing here yet',noneT:'No poem matches this search. Try fewer words, or look through everything.',noneS:'Open a poem and choose Save. It will be kept here, on this device.',clear:'Clear the search',
   off:'Open this page in your web browser',offT:'The poems come straight from temporal\u2019s blog, and this preview is not able to reach it. Save the file, then open it in Chrome, Safari, Firefox or Edge with an internet connection.',retry:'Try again',visit:'Go to the blog',
@@ -564,9 +610,9 @@ const TAU=Math.PI*2;
 function paint(cv,r,W=300,H=200){
   const c=cv.getContext('2d'),q=cv.width/W;c.setTransform(q,0,0,cv.height/H,0,0);c.lineCap=c.lineJoin='round';c.globalAlpha=1;
   const extra=new Set(),rnd=dice(seedOf(r.i+r.t)),has=k=>r.m.has(k)||extra.has(k),pick=a=>a[rnd()*a.length|0],R=(a,b)=>a+rnd()*(b-a);
-  /* Six distinct picture styles, chosen by the poem itself so neighbouring poems rarely look alike:
-     watercolour, gouache, ink wash, woodblock, miniature painting, and a soft photographic look. */
-  const STYLE=['watercolour','gouache','ink','woodblock','miniature','photo'][seedOf(r.i+'|style')%6];
+  /* Every picture is painted as if in 1800s India, in one of six schools of that century,
+     chosen by the poem itself: Mughal, Rajput, Pahari, Deccan, Company School and Tanjore. */
+  const STYLE=['mughal','rajput','pahari','deccan','company','tanjore'][seedOf(r.i+'|1800s')%6];
   const time=has('snow')?'winter':has('rain')?'monsoon':has('moon')||has('stars')?'night':has('sun')?'dawn':has('lamp')||has('fire')?pick(['night','dusk']):has('leaf')?'dusk':has('flower')?pick(['spring','day']):has('desert')?pick(['dusk','dawn']):has('sea')||has('boat')||has('fish')?pick(['lapis','day','dusk']):pick(Object.keys(LIGHT));
   const[top,low,disc,far,mid,near,ink,acc,acc2,pale]=LIGHT[time],dark=!/day|spring|winter|dawn/.test(time);
   const G=(f,d,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.fill(new Path2D(d));c.globalAlpha=1};
@@ -584,7 +630,7 @@ function paint(cv,r,W=300,H=200){
     const glow=c.createRadialGradient(x,y,rad*.4,x,y,rad*2.6);
     glow.addColorStop(0,moon?'#f6e7bd55':'#ffd76e66');glow.addColorStop(1,'#ffd76e00');
     c.fillStyle=glow;c.fillRect(x-rad*2.6,y-rad*2.6,rad*5.2,rad*5.2);
-    if(!moon&&STYLE!=='ink')for(let i=0;i<12;i++){const a=i/12*TAU+R(-.06,.06),l=rad*R(1.35,1.75);
+    if(!moon)for(let i=0;i<12;i++){const a=i/12*TAU+R(-.06,.06),l=rad*R(1.35,1.75);
       S('#ffdf8e',rad*.09,`M${x+Math.cos(a)*rad*1.08} ${y+Math.sin(a)*rad*1.08}L${x+Math.cos(a)*l} ${y+Math.sin(a)*l}`,.35)}
     const discG=c.createRadialGradient(x-rad*.38,y-rad*.42,rad*.15,x,y,rad*1.05);
     if(moon){discG.addColorStop(0,'#fff8e2');discG.addColorStop(.65,'#f0dfae');discG.addColorStop(1,'#cdb37e')}
@@ -597,49 +643,71 @@ function paint(cv,r,W=300,H=200){
         const sh=c.createRadialGradient(x+rad*.62,y-rad*.24,rad*.2,x+rad*.62,y-rad*.24,rad*1.1);
         sh.addColorStop(0,top);sh.addColorStop(.8,top);sh.addColorStop(1,top+'00');
         c.globalAlpha=.94;c.fillStyle=sh;c.fillRect(x-rad,y-rad,rad*2,rad*2);c.restore()}}
-    c.save();c.globalAlpha=STYLE==='miniature'?.92:.16;
-    rosette(x,y,STYLE==='miniature'?rad:rad*.94,[disc,moon?'#e9cf8c':acc,pale,moon?'#d9b970':acc2,ink]);c.restore()};
-  /* finishing pass: this is what makes the six styles read differently */
+    /* a halo of gold leaf, the way the court painters ringed a sun or moon */
+    S('#d9a441',2.2,`M${x-rad*1.14} ${y}a${rad*1.14} ${rad*1.14} 0 1 0 ${rad*2.28} 0a${rad*1.14} ${rad*1.14} 0 1 0 ${-rad*2.28} 0`,.85);
+    for(let i=0;i<24;i++){const a=i/24*TAU;O('#d9a441',x+Math.cos(a)*rad*1.14,y+Math.sin(a)*rad*1.14,1.5,.9)}
+    c.save();c.globalAlpha=.14;
+    rosette(x,y,rad*.94,[disc,moon?'#e9cf8c':acc,pale,moon?'#d9b970':acc2,ink]);c.restore()};
+  /* finishing pass: aged paper, mineral colour and gold, in the manner of each 1800s school */
   const finish=()=>{
     const fr=dice(seedOf(r.i+'|finish'));
-    if(STYLE==='watercolour'){                       /* translucent washes pooling at the edges */
-      for(let i=0;i<26;i++){const x=fr()*W,y=fr()*H,s=18+fr()*54;
+    /* the sitting area in the foreground of every painting: carpet, bolsters, a brass lamp */
+    const sitY=H-30;
+    G('#5c0f24',`M10 ${H}L44 ${sitY}H${W-44}L${W-10} ${H}Z`);
+    G('#8f1a35',`M30 ${H}L58 ${sitY+7}H${W-58}L${W-30} ${H}Z`);
+    ellipse('#d9a441',W/2,sitY+20,52,9,.5);ellipse('#1f6d73',W/2,sitY+20,38,6.4,.75);ellipse('#f3d9a4',W/2,sitY+20,16,3.4,.9);
+    for(let x=52;x<W-44;x+=17){O('#f3d9a4',x,sitY+8,1.7,.85);O('#2f8c99',x+8,H-6,1.5,.85)}
+    for(const[bx,bf]of[[52,'#1f6d73'],[W-52,'#6c2148']]){          /* bolsters, left and right */
+      ellipse('#14060f',bx,H-8,34,6,.35);
+      G(bf,`M${bx-32} ${H-22}h64a9 9 0 0 1 0 18h-64a9 9 0 0 1 0-18Z`);
+      O(bf==='#1f6d73'?'#2f8c99':'#8f1a35',bx-32,H-13,9);O(bf==='#1f6d73'?'#2f8c99':'#8f1a35',bx+32,H-13,9);
+      for(let i=-2;i<3;i++)S('#f3d9a4',1,`M${bx+i*13} ${H-21}v16`,.5)}
+    ellipse('#ffb347',W/2,sitY+2,30,20,.28);                        /* lamp glow on the carpet */
+    G('#b4502f',`M${W/2-13} ${sitY+8}Q${W/2} ${sitY+15} ${W/2+13} ${sitY+8}L${W/2+8} ${sitY+16}Q${W/2} ${sitY+20} ${W/2-8} ${sitY+16}Z`);
+    G('#ffb347',`M${W/2} ${sitY-12}C${W/2-6} ${sitY-2} ${W/2-3} ${sitY+4} ${W/2} ${sitY+8}C${W/2+3} ${sitY+4} ${W/2+6} ${sitY-2} ${W/2} ${sitY-12}Z`);
+    G('#ffe9a0',`M${W/2} ${sitY-4}C${W/2-3} ${sitY+1} ${W/2-1.5} ${sitY+5} ${W/2} ${sitY+7}C${W/2+1.5} ${sitY+5} ${W/2+3} ${sitY+1} ${W/2} ${sitY-4}Z`);
+    /* aged paper over everything */
+    c.fillStyle='#e8d3a0';c.globalAlpha=STYLE==='company'?.13:.19;c.fillRect(0,0,W,H);c.globalAlpha=1;
+    for(let i=0;i<520;i++)O(fr()<.5?'#fff6e0':'#6b4a1e',fr()*W,fr()*H,.55,.07);
+    for(let i=0;i<7;i++){const x=fr()*W,y=fr()*H,s=14+fr()*40;        /* foxing spots, two centuries old */
+      const fg=c.createRadialGradient(x,y,1,x,y,s);
+      fg.addColorStop(0,'#8a5a0c14');fg.addColorStop(1,'#8a5a0c00');c.fillStyle=fg;c.fillRect(x-s,y-s,s*2,s*2)}
+    if(STYLE==='mughal'){                                            /* jewel colour, fine gold work */
+      for(let i=0;i<90;i++)O('#d9a441',fr()*W,fr()*H*.8,1,.5)}
+    else if(STYLE==='rajput'){                                       /* bold flat colour, patterned margin */
+      c.fillStyle='#c2305a';c.globalAlpha=.1;c.fillRect(0,0,W,H);c.globalAlpha=1;
+      for(let x=16;x<W-10;x+=16){at(x,9,.62,()=>G('#f3d9a4',petal(9,4)));at(x,H-9,.62,()=>G('#f3d9a4',petal(9,4)),Math.PI)}}
+    else if(STYLE==='pahari'){                                       /* lyrical hills, flowering trees, soft air */
+      c.fillStyle='#f8ecd2';c.globalAlpha=.16;c.fillRect(0,0,W,H);c.globalAlpha=1;
+      for(let i=0;i<70;i++)O(i%2?'#e58a9a':'#fff6e0',fr()*W,H*.42+fr()*H*.4,1.5,.65)}
+    else if(STYLE==='deccan'){                                       /* deep lapis and emerald, arched niches */
+      c.fillStyle='#1c4a86';c.globalAlpha=.13;c.fillRect(0,0,W,H);c.globalAlpha=1;
+      for(const nx of[26,W-26])S('#d9a441',1.6,`M${nx-11} 96V48Q${nx-11} 34 ${nx} 28Q${nx+11} 34 ${nx+11} 48V96`,.7)}
+    else if(STYLE==='company'){                                      /* soft watercolour on paper, gentle shadow */
+      for(let i=0;i<22;i++){const x=fr()*W,y=fr()*H,s=20+fr()*52;
         const wg=c.createRadialGradient(x,y,2,x,y,s);
-        wg.addColorStop(0,i%2?'#ffffff14':'#2b0b1712');wg.addColorStop(1,'#ffffff00');
-        c.fillStyle=wg;c.fillRect(x-s,y-s,s*2,s*2)}
-      for(let i=0;i<420;i++)O(fr()<.5?'#ffffff':'#3a2418',fr()*W,fr()*H,.55,.07)}
-    else if(STYLE==='gouache'){                      /* opaque, visible brush strokes */
-      for(let i=0;i<210;i++){const x=fr()*W,y=fr()*H,l=8+fr()*22,a=(fr()-.5)*.7;
-        S(fr()<.55?'#ffffff':'#1d0a14',2.6+fr()*3.4,`M${x} ${y}l${Math.cos(a)*l} ${Math.sin(a)*l}`,.075)}}
-    else if(STYLE==='ink'){                          /* ink wash: pale bleed, dark accents, lots of air */
-      c.fillStyle='#f4ead2';c.globalAlpha=.34;c.fillRect(0,0,W,H);c.globalAlpha=1;
-      for(let i=0;i<16;i++){const x=fr()*W,y=fr()*H,s=26+fr()*70;
-        const ig=c.createRadialGradient(x,y,2,x,y,s);
-        ig.addColorStop(0,'#22303a18');ig.addColorStop(1,'#22303a00');
-        c.fillStyle=ig;c.fillRect(x-s,y-s,s*2,s*2)}
-      S('#22303a',1.1,`M6 8H${W-6}V${H-8}H6Z`,.5)}
-    else if(STYLE==='woodblock'){                    /* flat colour, carved line, printed grain */
-      for(let y=3;y<H;y+=5)S('#1d0a14',.7,`M0 ${y}q${W/2} ${((y*7)%9)-4} ${W} 0`,.06);
-      for(let i=0;i<260;i++)O('#ffffff',fr()*W,fr()*H,.6,.08);
-      S(ink,3,`M4 4H${W-4}V${H-4}H4Z`,.75)}
-    else if(STYLE==='miniature'){                    /* jewel colour inside a ruled, gilded border */
-      S('#d9a441',5,`M7 7H${W-7}V${H-7}H7Z`,.95);S(pale,1.4,`M14 14H${W-14}V${H-14}H14Z`,.9);
-      for(let x=22;x<W-16;x+=17){O('#d9a441',x,10.5,1.7);O('#d9a441',x,H-10.5,1.7)}
-      for(let i=0;i<180;i++)O('#ffffff',fr()*W,fr()*H,.5,.06)}
-    else{                                            /* photo: warm light, soft depth, gentle vignette */
-      const lg=c.createLinearGradient(0,0,W,H);
-      lg.addColorStop(0,'#fff2cf2e');lg.addColorStop(.55,'#ffffff00');lg.addColorStop(1,'#1d0a1426');
-      c.fillStyle=lg;c.fillRect(0,0,W,H);
-      for(let i=0;i<130;i++)O('#ffffff',fr()*W,fr()*H,.5,.05)}
+        wg.addColorStop(0,i%2?'#ffffff16':'#4a2c1412');wg.addColorStop(1,'#ffffff00');
+        c.fillStyle=wg;c.fillRect(x-s,y-s,s*2,s*2)}}
+    else{                                                            /* Tanjore: gold foil, deep red and green */
+      const gg=c.createLinearGradient(0,0,W,H);
+      gg.addColorStop(0,'#d9a44130');gg.addColorStop(.5,'#d9a44108');gg.addColorStop(1,'#8f1a3526');
+      c.fillStyle=gg;c.fillRect(0,0,W,H);
+      for(let i=0;i<150;i++)O('#f3d9a4',fr()*W,fr()*H,1.1,.55)}
+    /* hashiya: the decorated margin every folio painting carries */
+    S('#8f1a35',7,`M3.5 3.5H${W-3.5}V${H-3.5}H3.5Z`,.92);
+    S('#d9a441',2.2,`M9 9H${W-9}V${H-9}H9Z`,.95);
+    S(pale,1,`M13 13H${W-13}V${H-13}H13Z`,.75);
+    for(let x=20;x<W-14;x+=17){O('#f3d9a4',x,3.5,1.6);O('#f3d9a4',x,H-3.5,1.6)}
+    for(let y=20;y<H-14;y+=17){O('#f3d9a4',3.5,y,1.6);O('#f3d9a4',W-3.5,y,1.6)}
     /* you are looking into the baithak: a cusped arch frames the scene, a carpet edge runs along the floor */
-    if(STYLE!=='ink'){
+    {
       const arch=`M0 0H${W}V${H}H${W-13}V64Q${W-13} 34 ${W*.8} 30Q${W*.68} 8 ${W/2} 5Q${W*.32} 8 ${W*.2} 30Q13 34 13 64V${H}H0Z`;
-      G(ink,arch,STYLE==='miniature'?.34:.2);
+      G(ink,arch,STYLE==='tanjore'?.34:.2);
       S('#d9a441',1.6,`M13 ${H}V64Q13 34 ${W*.2} 30Q${W*.32} 8 ${W/2} 5Q${W*.68} 8 ${W*.8} 30Q${W-13} 34 ${W-13} 64V${H}`,.55);
       c.fillStyle='#6b1129';c.globalAlpha=.5;c.fillRect(13,H-13,W-26,13);c.globalAlpha=1;
       for(let x=24;x<W-18;x+=18){O('#d9a441',x,H-6.5,2.1,.9);O('#2f8c99',x+9,H-6.5,1.5,.9)}}
     const vg=c.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);
-    vg.addColorStop(0,'#00000000');vg.addColorStop(1,STYLE==='ink'?'#22303a22':'#14060fcc');
+    vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#14060fbb');
     c.fillStyle=vg;c.fillRect(0,0,W,H)};
   /* the poem's own rosette */
   const lines=r.x.split('\n').map(l=>l.match(/[\p{L}\p{N}'’]+/gu)||[]).filter(l=>l.length).slice(0,8);
@@ -690,8 +758,16 @@ function paint(cv,r,W=300,H=200){
     if(has('road')){G(time==='winter'?'#d9c9ae':low,'M156 137C146 145 190 150 168 160C142 172 170 184 132 200H196C214 184 186 172 200 160C212 148 158 146 164 137Z');for(let i=0;i<4;i++)S(ink,.8,`M${168-i*2} ${160+i*10}q8 2 14 0`,.3)}
     if(time!=='winter')for(let i=0;i<(has('flower')?22:11);i++){const x=R(6,294),y=R(170,196);S(ink,.7,`M${x} ${y}q-1 -5 -3 -7M${x} ${y}v-8M${x} ${y}q1 -5 3 -7`,.6);O(i%2?acc:acc2,x,y-9,1.7);if(has('flower')){O(pale,x-3,y-7,1.2);O(i%2?acc2:acc,x+3,y-7,1.4)}}}
 
+  /* 1800s India on the horizon: a domed pavilion, minarets and cypress trees, far away */
+  if(!has('sea')&&!has('desert')){const hx=W/2-side*R(86,112);
+    G(far,`M${hx-34} 146V122H${hx+34}V146Z`,.8);
+    G(far,`M${hx-24} 122C${hx-26} 104 ${hx-10} 100 ${hx} 88C${hx+10} 100 ${hx+26} 104 ${hx+24} 122Z`,.85);
+    S(acc2,1.6,`M${hx} 88V78`,.9);O(acc2,hx,76,2.2,.9);
+    for(const mx of[hx-46,hx+46]){G(far,`M${mx-3} 146V102l3 -10l3 10V146Z`,.8);O(acc2,mx,90,1.8,.85)}
+    for(let i=0;i<4;i++){const cx2=hx-72+i*48+R(-6,6);
+      G(near,`M${cx2} 146C${cx2-7} 126 ${cx2-4} 106 ${cx2} 94C${cx2+4} 106 ${cx2+7} 126 ${cx2+5} 146Z`,.75)}}
   /* depth: a soft distant treeline and broken light on the ground or water */
-  if(!has('city')&&!has('desert')&&STYLE!=='woodblock'){
+  if(!has('city')&&!has('desert')){
     for(let x=-8;x<W+10;x+=R(9,17)){const h=R(7,17);ellipse(wet?far:mid,x,142-h*.32,h*.62,h*.5,.5)}
     for(let i=0;i<70;i++){const x=R(0,W),y=R(150,197),l=R(5,17);
       S(y<168?pale:ink,.9,`M${x} ${y}l${l} ${R(-1.5,1.5)}`,wet?.34:.16)}}
