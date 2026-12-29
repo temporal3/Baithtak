@@ -4,7 +4,26 @@
 <meta charset="utf-8">
 <title>baithak, poems by temporal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A reading room for baithak, the poetry blog of temporal. Every post since 2001, searchable, in English and Urdu.">
+<meta name="description" content="Come in and sit a while. baithak is a reading room for the poetry of temporal — every post since 2001, searchable, in English and Urdu, each poem painted in its own style.">
+<meta name="author" content="temporal">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#6b1129">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://temporal3.github.io/Baithtak/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="baithak">
+<meta property="og:title" content="baithak, poems by temporal">
+<meta property="og:description" content="A reading room for the poetry of temporal. Every post since 2001, in English and Urdu, each poem painted in its own style.">
+<meta property="og:url" content="https://temporal3.github.io/Baithtak/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="ur_PK">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="baithak, poems by temporal">
+<meta name="twitter:description" content="Come in and sit a while — poems in English and Urdu since 2001, each painted in its own style.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%236b1129'/%3E%3Cpath d='M14 54V30Q14 20 22 18Q26 9 32 6Q38 9 42 18Q50 20 50 30V54Z' fill='none' stroke='%23d9a441' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='34' r='7' fill='%23f3b63f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"baithak, poems by temporal","url":"https://temporal3.github.io/Baithtak/","inLanguage":["en","ur"],"author":{"@type":"Person","name":"temporal"},"isPartOf":{"@type":"WebSite","name":"baithak","url":"https://baithak.blogspot.com/"},"description":"A reading room for the poetry of temporal: every post since 2001, searchable, in English and Urdu."}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Martel:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
@@ -15,7 +34,7 @@
   --wall:light-dark(#dbe7d6,#210711);
   --panel:light-dark(#edf4e9,#310c1b);
   --ink:light-dark(#2b0b17,#f4e4c6);
-  --soft:light-dark(#5d3a44,#cfb39a);
+  --soft:light-dark(#4e2c38,#e2c8a8);
   --line:light-dark(#b3c6ad,#5a2434);
   --madder:#6b1129; --madder-deep:#430a1b; --wool:#f7ead0;
   --brass:light-dark(#8a5a0c,#e3b04b);
@@ -32,6 +51,8 @@ html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:400 1rem/1.55 var(--ui);overflow-x:clip;background:
   radial-gradient(1100px 520px at 85% -120px,light-dark(#f3d9a455,#7d1c3f66),transparent 65%),
   radial-gradient(900px 600px at -180px 32%,light-dark(#9fc6b355,#1f547855),transparent 60%),
+  /* jaali: a pierced lattice, barely there, the way light falls through a screen */
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%238f1a35' stroke-opacity='.10' stroke-width='1.6'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Ccircle cx='28' cy='28' r='9'/%3E%3Cpath d='M28 0v10M28 46v10M0 28h10M46 28h10'/%3E%3C/g%3E%3C/svg%3E"),
   linear-gradient(180deg,var(--wall),light-dark(#cfe0c6,#180510) 70%)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -59,6 +80,20 @@ a{color:inherit}
 .cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:62px;padding:8px clamp(16px,4vw,40px) 12px}
 .cap p{margin:0;flex:1 1 230px}
 .cap button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(180deg,#fff6e0,var(--wool));color:var(--madder);font-weight:600;box-shadow:0 6px 18px #00000040}
+
+/* The baithak itself: arches, jaali screens, hanging brass lamps, a carpet to sit on */
+.welcome{margin:0;padding:0 clamp(16px,4vw,40px) 4px;font:400 clamp(1.15rem,3.4vw,1.5rem)/1.5 var(--display);color:#f3d9a4}
+.welcome .ur{font-size:.92em;color:#f7ead0}
+.scene{display:block;width:100%;height:auto;max-height:340px}
+.lamp-glow{animation:flicker 3.6s ease-in-out infinite alternate;transform-origin:center}
+.lamp-glow.b{animation-duration:4.7s;animation-delay:-1.6s}
+.lamp-glow.c{animation-duration:3.1s;animation-delay:-.8s}
+@keyframes flicker{from{opacity:.72}to{opacity:1}}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:10px clamp(16px,4vw,40px) 2px;color:#f7ead0d9;font-size:.98rem}
+.stats b{font-family:var(--display);font-size:1.25rem;color:#f3d9a4;font-weight:400}
+.carpet-edge{height:22px;background:
+  repeating-linear-gradient(90deg,#d9a441 0 10px,#8f1a35 10px 20px,#1f6d73 20px 30px,#f7ead0 30px 34px);
+  border-block:2px solid #d9a441;opacity:.92}
 
 /* Controls */
 .tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--wall) 86%,transparent);backdrop-filter:blur(14px) saturate(1.3);border-block-end:1px solid var(--line);padding:12px clamp(16px,4vw,40px) 10px}
@@ -110,7 +145,8 @@ footer p{margin:0 0 8px;max-width:64ch}
 /* Pictures */
 canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);border-radius:14px;box-shadow:inset 0 0 0 1px #2b0b1726,0 8px 22px #2b0b1726}
 .item canvas.pic{margin-bottom:14px}
-.lead canvas.pic{margin-bottom:18px;border-radius:18px}
+.lead canvas.pic{margin-bottom:18px;border-radius:50% 50% 18px 18px/16% 16% 18px 18px;box-shadow:0 0 0 3px #d9a44166,0 14px 34px #2b0b1730}
+.item{border-top:4px solid color-mix(in srgb,#d9a441 62%,transparent)}
 .shelf{padding:18px clamp(16px,4vw,40px) 6px;max-width:1500px}
 .shelf h2{margin:0 0 10px;font:400 1.5rem/1.2 var(--display)}
 #subs{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
@@ -135,7 +171,17 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
 .arch{position:absolute;inset:0 0 auto;display:block;width:100%;height:clamp(74px,18vw,120px);color:var(--madder)}
 .drawn{margin:10px clamp(22px,7vw,72px) 0;font-size:.96rem;color:var(--soft)}
 .arch .trim{stroke:#d9a441;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
-.leaf{padding:22px clamp(22px,7vw,72px) 56px}
+.leaf{padding:22px clamp(22px,7vw,72px) 56px;max-width:72ch;margin-inline:auto}
+.progress{position:sticky;top:0;z-index:3;height:4px;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a441,#c2305a);border-radius:0 4px 4px 0}
+.related{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.related h3{margin:0 0 12px;font:400 1.3rem/1.25 var(--display)}
+.related button{display:block;width:100%;text-align:start;margin:0 0 8px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 80%,#ffffff);color:inherit;font:inherit;cursor:pointer}
+.related button:hover{border-color:var(--accent)}
+.related small{display:block;color:var(--soft);margin-top:2px}
+#top{position:fixed;inset-inline-end:18px;bottom:22px;z-index:6;min-width:52px;min-height:52px;border:0;border-radius:50%;
+  background:linear-gradient(160deg,#8f1a35,var(--madder-deep));color:var(--wool);font-size:1.25rem;box-shadow:0 12px 28px #2b0b1740;cursor:pointer}
+#top[hidden]{display:none}
 .leaf h2{margin:6px 0 20px;font:400 clamp(1.8rem,7.5vw,2.9rem)/1.15 var(--display);overflow-wrap:anywhere}
 .leaf h2:focus{outline:0}
 .leaf h2.hasur{font-family:"Rozha One","Noto Nastaliq Urdu",serif;line-height:1.8}
@@ -156,7 +202,8 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
 @media(max-width:520px){#year{width:108px;padding:0 6px}}
 @media(max-height:520px){.tools{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-@media print{.top,.tools,footer,.foot,.acts,.words{display:none}}
+@media print{.top,.tools,footer,.foot,.acts,.words,.shelf,.sum,#top,.progress{display:none!important}
+  body{background:#fff;color:#111}.item{box-shadow:none;border:0;break-inside:avoid}#list{display:block}.leaf{max-width:none}}
 </style>
 </head>
 <body>
@@ -167,9 +214,96 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
     <button id="lang" lang="ur" class="ur" style="line-height:1.4">اردو</button>
     <button id="theme" data-l="theme" aria-label="Switch between day and night"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </div>
+  <p class="welcome">Come in, sit a while <span class="ur" lang="ur" dir="rtl">— تشریف رکھیے، کچھ دیر بیٹھیے</span></p>
   <p class="lede" data-t="lede">Poems by temporal, gathered from the blog baithak. Every knot in this rug is one post: the newest at the top, 2001 at the bottom edge.</p>
+  <svg class="scene" viewBox="0 0 1200 340" role="img" aria-label="An old baithak sitting room at night: cusped arches, jaali lattice screens, hanging brass lamps, cushions and bolsters on a patterned carpet, a low table with chai and books, and the moon through the central arch." preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1c3f"/><stop offset=".62" stop-color="#5c1230"/><stop offset="1" stop-color="#430a1b"/></linearGradient>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131c45"/><stop offset=".7" stop-color="#3a3b7c"/><stop offset="1" stop-color="#7d4a6e"/></linearGradient>
+      <linearGradient id="carpetG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f1a35"/><stop offset="1" stop-color="#5c0f24"/></linearGradient>
+      <radialGradient id="glowG"><stop offset="0" stop-color="#ffd76e" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".32"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      <pattern id="jaaliP" width="34" height="34" patternUnits="userSpaceOnUse">
+        <path d="M17 2 32 17 17 32 2 17Z" fill="none" stroke="#e8c98a" stroke-opacity=".5" stroke-width="2"/>
+        <circle cx="17" cy="17" r="5" fill="none" stroke="#e8c98a" stroke-opacity=".5" stroke-width="2"/></pattern>
+      <pattern id="carpetP" width="72" height="36" patternUnits="userSpaceOnUse">
+        <path d="M36 4 56 18 36 32 16 18Z" fill="none" stroke="#f3d9a4" stroke-opacity=".55" stroke-width="2.4"/>
+        <circle cx="36" cy="18" r="5" fill="#2f8c99" fill-opacity=".8"/><circle cx="0" cy="18" r="3.4" fill="#d9a441"/><circle cx="72" cy="18" r="3.4" fill="#d9a441"/></pattern>
+    </defs>
+    <rect width="1200" height="340" fill="url(#wallG)"/>
+    <!-- jaali screens at both sides -->
+    <g><rect x="0" y="0" width="150" height="262" fill="#310c1b"/><rect x="0" y="0" width="150" height="262" fill="url(#jaaliP)"/>
+       <rect x="1050" y="0" width="150" height="262" fill="#310c1b"/><rect x="1050" y="0" width="150" height="262" fill="url(#jaaliP)"/>
+       <rect x="146" y="0" width="7" height="262" fill="#d9a441"/><rect x="1047" y="0" width="7" height="262" fill="#d9a441"/></g>
+    <!-- niche walls with lamps and vases -->
+    <g fill="#4a0e28" stroke="#d9a441" stroke-opacity=".65" stroke-width="2">
+      <path d="M196 238V118Q196 92 222 88Q230 66 252 58Q274 66 282 88Q308 92 308 118V238Z"/>
+      <path d="M892 238V118Q892 92 918 88Q926 66 948 58Q970 66 978 88Q1004 92 1004 118V238Z"/></g>
+    <g>
+      <ellipse cx="252" cy="168" rx="52" ry="58" fill="url(#glowG)" class="lamp-glow b"/>
+      <path d="M226 196Q252 208 278 196L270 214Q252 222 234 214Z" fill="#b4502f"/>
+      <path d="M252 160C242 178 246 190 252 198C258 190 262 178 252 160Z" fill="#ffb347"/>
+      <path d="M252 176C247 186 249 193 252 197C255 193 257 186 252 176Z" fill="#ffe9a0"/>
+      <path d="M236 238Q232 216 244 210H260Q272 216 268 238Z" fill="#1f6d73"/><path d="M244 210Q252 196 260 210" fill="none" stroke="#7fb7a0" stroke-width="3"/>
+      <ellipse cx="948" cy="168" rx="52" ry="58" fill="url(#glowG)" class="lamp-glow c"/>
+      <path d="M922 196Q948 208 974 196L966 214Q948 222 930 214Z" fill="#b4502f"/>
+      <path d="M948 160C938 178 942 190 948 198C954 190 958 178 948 160Z" fill="#ffb347"/>
+      <path d="M948 176C943 186 945 193 948 197C951 193 953 186 948 176Z" fill="#ffe9a0"/>
+      <path d="M932 238Q928 216 940 210H956Q968 216 964 238Z" fill="#8f1a35"/><path d="M940 210Q948 196 956 210" fill="none" stroke="#e58a9a" stroke-width="3"/></g>
+    <!-- central cusped arch: night garden beyond -->
+    <path d="M398 262V128Q398 84 452 76Q470 34 600 18Q730 34 748 76Q802 84 802 128V262Z" fill="url(#skyG)"/>
+    <g fill="#fbf1d6"><circle cx="486" cy="70" r="2.4"/><circle cx="540" cy="44" r="1.8"/><circle cx="688" cy="58" r="2.2"/><circle cx="726" cy="104" r="1.7"/><circle cx="452" cy="118" r="1.6"/><circle cx="640" cy="36" r="1.6"/></g>
+    <circle cx="662" cy="92" r="34" fill="url(#glowG)"/><circle cx="662" cy="92" r="21" fill="#f6e7bd"/>
+    <circle cx="655" cy="86" r="4.4" fill="#d9c08a" opacity=".7"/><circle cx="670" cy="99" r="3.2" fill="#d9c08a" opacity=".7"/>
+    <path d="M398 262Q500 208 600 226Q700 208 802 262Z" fill="#1d3d3a"/>
+    <g fill="#123c2e"><path d="M470 238C452 196 458 140 474 104C490 140 496 196 486 238Z"/>
+      <path d="M724 240C708 202 714 152 728 120C742 152 748 202 740 240Z"/></g>
+    <path d="M398 262V128Q398 84 452 76Q470 34 600 18Q730 34 748 76Q802 84 802 128V262" fill="none" stroke="#d9a441" stroke-width="5"/>
+    <path d="M416 262V132Q416 96 462 88Q480 50 600 36Q720 50 738 88Q784 96 784 132V262" fill="none" stroke="#f7ead0" stroke-opacity=".55" stroke-width="2.4"/>
+    <!-- hanging brass lamps -->
+    <g stroke="#d9a441" stroke-width="2.4">
+      <path d="M352 0V64M848 0V64M600 0V40"/></g>
+    <g>
+      <ellipse cx="352" cy="96" rx="58" ry="62" fill="url(#glowG)" class="lamp-glow"/>
+      <ellipse cx="848" cy="96" rx="58" ry="62" fill="url(#glowG)" class="lamp-glow b"/>
+      <ellipse cx="600" cy="66" rx="46" ry="48" fill="url(#glowG)" class="lamp-glow c"/>
+      <g fill="#8a5a0c"><path d="M330 74Q352 62 374 74L366 112Q352 122 338 112Z"/><path d="M826 74Q848 62 870 74L862 112Q848 122 834 112Z"/>
+      <path d="M584 48Q600 38 616 48L610 78Q600 86 590 78Z"/></g>
+      <g fill="#ffe9a0"><circle cx="352" cy="94" r="7"/><circle cx="848" cy="94" r="7"/><circle cx="600" cy="63" r="5.6"/></g></g>
+    <!-- the carpet, in perspective, with its border -->
+    <path d="M60 340 330 262H870L1140 340Z" fill="url(#carpetG)"/>
+    <path d="M60 340 330 262H870L1140 340Z" fill="url(#carpetP)" opacity=".85"/>
+    <path d="M118 340 362 274H838L1082 340" fill="none" stroke="#d9a441" stroke-width="4"/>
+    <path d="M196 340 404 288H796L1004 340" fill="none" stroke="#f7ead0" stroke-opacity=".6" stroke-width="2.4"/>
+    <!-- bolsters and cushions: sit here -->
+    <g>
+      <ellipse cx="330" cy="318" rx="118" ry="17" fill="#000" opacity=".28"/>
+      <rect x="238" y="292" width="188" height="34" rx="17" fill="#1f6d73"/>
+      <rect x="238" y="292" width="188" height="34" rx="17" fill="url(#jaaliP)" opacity=".5"/>
+      <circle cx="240" cy="309" r="17" fill="#2f8c99"/><circle cx="424" cy="309" r="17" fill="#2f8c99"/>
+      <rect x="300" y="272" width="74" height="34" rx="10" fill="#c2305a" transform="rotate(-5 337 289)"/>
+      <rect x="382" y="276" width="66" height="32" rx="10" fill="#e58a2c" transform="rotate(4 415 292)"/>
+      <ellipse cx="872" cy="318" rx="118" ry="17" fill="#000" opacity=".28"/>
+      <rect x="778" y="292" width="188" height="34" rx="17" fill="#6c2148"/>
+      <rect x="778" y="292" width="188" height="34" rx="17" fill="url(#jaaliP)" opacity=".5"/>
+      <circle cx="780" cy="309" r="17" fill="#8f1a35"/><circle cx="964" cy="309" r="17" fill="#8f1a35"/>
+      <rect x="828" y="272" width="74" height="34" rx="10" fill="#2f8c99" transform="rotate(5 865 289)"/>
+      <rect x="756" y="276" width="66" height="32" rx="10" fill="#d9a441" transform="rotate(-4 789 292)"/></g>
+    <!-- low table: chai, cups, an open book -->
+    <g>
+      <ellipse cx="600" cy="326" rx="112" ry="14" fill="#000" opacity=".3"/>
+      <path d="M506 306H694L676 322H524Z" fill="#4e2c22"/><rect x="540" y="320" width="12" height="14" fill="#3d241a"/><rect x="648" y="320" width="12" height="14" fill="#3d241a"/>
+      <path d="M574 306Q566 282 588 276Q584 264 600 262Q616 264 612 276Q634 282 626 306Z" fill="#b4742c"/>
+      <path d="M626 286Q646 282 644 296Q642 306 628 304" fill="none" stroke="#b4742c" stroke-width="5"/>
+      <path d="M574 290Q556 286 552 298Q566 300 576 298" fill="#8a5a0c"/>
+      <circle cx="600" cy="260" r="5" fill="#d9a441"/>
+      <path d="M592 252q-6 -9 0 -16M608 252q6 -9 0 -16" fill="none" stroke="#f7ead0" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/>
+      <g fill="#f7ead0"><path d="M522 306h30q-2 10 -15 10q-13 0 -15 -10Z"/><path d="M650 306h30q-2 10 -15 10q-13 0 -15 -10Z"/></g>
+      <path d="M560 306Q580 298 600 304Q620 298 640 306L640 314Q620 308 600 312Q580 308 560 314Z" fill="#fff6e0" stroke="#b4742c" stroke-width="1.6"/></g>
+  </svg>
+  <p class="stats" id="stats" aria-live="polite"></p>
   <canvas id="rug" role="img" data-l="rug" aria-label="A rug in which every knot is one post from the blog. The list below holds the same posts."></canvas>
   <div class="fringe" aria-hidden="true"></div>
+  <div class="carpet-edge" aria-hidden="true"></div>
   <div class="cap"><canvas class="pic" id="capPic" aria-hidden="true" hidden></canvas><p id="cap" aria-live="off"></p><button id="capGo" hidden data-t="read">Read</button><button id="any" data-t="any">Surprise me</button><button id="keep" data-t="keep" hidden>Save a complete copy</button></div>
 </header>
 
@@ -193,6 +327,7 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
 
 <dialog id="reader" aria-labelledby="rt">
   <div class="page" id="page" tabindex="-1">
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
     <div class="window"><canvas class="pic" id="rp" role="img"></canvas><svg class="arch" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H400V110H386Q388 84 362 82Q362 60 332 60Q330 42 296 42Q290 28 256 28Q236 26 200 8Q164 26 144 28Q110 28 104 42Q70 42 68 60Q38 60 38 82Q12 84 14 110H0Z"/><path class="trim" d="M386 110Q388 84 362 82Q362 60 332 60Q330 42 296 42Q290 28 256 28Q236 26 200 8Q164 26 144 28Q110 28 104 42Q70 42 68 60Q38 60 38 82Q12 84 14 110"/></svg></div>
     <p class="drawn" id="rd"></p>
     <article class="leaf">
@@ -207,6 +342,7 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
         <button class="btn" id="speak"></button>
         <a class="btn" id="orig" target="_blank" rel="noopener" data-t="orig">See it on the blog</a>
       </div>
+      <section class="related" id="related" hidden><h3 id="relH"></h3><div id="relList"></div></section>
     </article>
   </div>
   <div class="foot">
@@ -217,6 +353,7 @@ canvas.pic{display:block;width:100%;aspect-ratio:3/2;background:var(--panel);bor
     <button id="next" data-l="next" aria-label="Next poem"><svg class="flip" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   </div>
 </dialog>
+<button id="top" hidden aria-label="Back to the top of the baithak">↑</button>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -239,7 +376,9 @@ const T={en:{
   n:(a)=>a===1?'1 post':`${fmt(a)} posts`,np:(a)=>a===1?'1 poem':`${fmt(a)} poems`,
   none:'Nothing here yet',noneT:'No poem matches this search. Try fewer words, or look through everything.',noneS:'Open a poem and choose Save. It will be kept here, on this device.',clear:'Clear the search',
   off:'Open this page in your web browser',offT:'The poems come straight from temporal\u2019s blog, and this preview is not able to reach it. Save the file, then open it in Chrome, Safari, Firefox or Edge with an internet connection.',retry:'Try again',visit:'Go to the blog',
-  part:(a,b)=>`${a} of ${b} posts are here. The rest did not arrive.`,sayWord:'Find poems with this word'
+  part:(a,b)=>`${a} of ${b} posts are here. The rest did not arrive.`,sayWord:'Find poems with this word',
+  stats:(n,y1,y2,u)=>`<span><b>${fmt(n)}</b> posts on the carpet</span><span><b>${y1}–${y2}</b> years of evenings</span><span><b>${fmt(u)}</b> in Urdu &amp; bilingual</span>`,
+  related:'Sit with these next',mins:m=>m<=1?'a minute’s read':`${m} minutes’ read`,lines:n=>`${fmt(n)} lines`
 },ur:{
   skip:'سیدھا نظموں پر جائیں',lede:'ٹیمپورل کی نظمیں، ان کے بلاگ سے۔ اس قالین کی ہر گرہ ایک تحریر ہے۔ سب سے نئی اوپر، 2001 نیچے۔',
   theme:'دن اور رات کا رنگ بدلیں',rug:'ایک قالین جس کی ہر گرہ بلاگ کی ایک تحریر ہے۔ یہی تحریریں نیچے فہرست میں ہیں۔',
@@ -249,11 +388,13 @@ const T={en:{
   prev:'پچھلی نظم',next:'اگلی نظم',less:'چھوٹے حروف',bigger:'بڑے حروف',close:'بند کریں',save:'محفوظ کریں',unsave:'محفوظ ہے',share:'بھیجیں',listen:'سنیں',stop:'روکیں',orig:'بلاگ پر دیکھیں',
   weaving:(a,b)=>`قالین بُنا جا رہا ہے: ${b} میں سے ${a} تحریریں آ چکی ہیں۔ اس دوران آپ پڑھ اور تلاش کر سکتے ہیں۔`,opening:'ذخیرہ کھل رہا ہے۔',
   touch:'کسی بھی گرہ کو چھو کر نظم دیکھیں۔',more:'مزید پڑھیں',untitled:'بلا عنوان',copied:'لنک نقل ہو گیا',browse:'تصویر سے تلاش',pic:'تصویر محفوظ کریں',keep:'مکمل نقل محفوظ کریں',keeping:'تمام تحریریں ایک فائل میں رکھی جا رہی ہیں۔',kept:(n,mb)=>`محفوظ ہو گیا۔ فائل میں ${fmt(n)} تحریریں ہیں (${mb} MB)۔`,
-  drawn:w=>`اس نظم کے الفاظ سے بنی تصویر: ${w}۔ ہر مصرع ایک دائرہ ہے اور ہر لفظ ایک پنکھڑی۔`,shape:'اس نظم کی شکل سے بنی تصویر: ہر مصرع ایک دائرہ ہے اور ہر لفظ ایک پنکھڑی۔',
+  drawn:w=>`اس نظم کے الفاظ سے بنی تصویر: ${w}۔ ہر نظم اپنے انداز میں مصور ہے۔`,shape:'اس نظم کے لیے اس کے اپنے انداز میں بنی تصویر۔',
   n:(a)=>`${fmt(a)} تحریریں`,np:(a)=>`${fmt(a)} نظمیں`,
   none:'یہاں ابھی کچھ نہیں',noneT:'اس تلاش سے کوئی نظم نہیں ملی۔ کم الفاظ آزمائیں یا سب کچھ دیکھیں۔',noneS:'کوئی نظم کھولیں اور محفوظ کریں۔ وہ اسی آلے پر یہاں رہے گی۔',clear:'تلاش صاف کریں',
   off:'یہ صفحہ اپنے براؤزر میں کھولیں',offT:'نظمیں براہِ راست ٹیمپورل کے بلاگ سے آتی ہیں اور یہ پیش منظر وہاں تک نہیں پہنچ سکتا۔ فائل محفوظ کریں، پھر انٹرنیٹ کے ساتھ کروم، سفاری، فائرفاکس یا ایج میں کھولیں۔',retry:'دوبارہ کوشش',visit:'بلاگ پر جائیں',
-  part:(a,b)=>`${b} میں سے ${a} تحریریں موجود ہیں۔ باقی نہیں پہنچ سکیں۔`,sayWord:'اس لفظ والی نظمیں'
+  part:(a,b)=>`${b} میں سے ${a} تحریریں موجود ہیں۔ باقی نہیں پہنچ سکیں۔`,sayWord:'اس لفظ والی نظمیں',
+  stats:(n,y1,y2,u)=>`<span><b>${fmt(n)}</b> تحریریں قالین پر</span><span><b>${y1}–${y2}</b> شاموں کے سال</span><span><b>${fmt(u)}</b> اردو اور دو زبانی</span>`,
+  related:'اب ان کے ساتھ بیٹھیے',mins:m=>m<=1?'ایک منٹ کی قرأت':`${fmt(m)} منٹ کی قرأت`,lines:n=>`${fmt(n)} مصرعے`
 }};
 
 /* ---------- Small helpers ---------- */
@@ -490,6 +631,13 @@ function paint(cv,r,W=300,H=200){
       lg.addColorStop(0,'#fff2cf2e');lg.addColorStop(.55,'#ffffff00');lg.addColorStop(1,'#1d0a1426');
       c.fillStyle=lg;c.fillRect(0,0,W,H);
       for(let i=0;i<130;i++)O('#ffffff',fr()*W,fr()*H,.5,.05)}
+    /* you are looking into the baithak: a cusped arch frames the scene, a carpet edge runs along the floor */
+    if(STYLE!=='ink'){
+      const arch=`M0 0H${W}V${H}H${W-13}V64Q${W-13} 34 ${W*.8} 30Q${W*.68} 8 ${W/2} 5Q${W*.32} 8 ${W*.2} 30Q13 34 13 64V${H}H0Z`;
+      G(ink,arch,STYLE==='miniature'?.34:.2);
+      S('#d9a441',1.6,`M13 ${H}V64Q13 34 ${W*.2} 30Q${W*.32} 8 ${W/2} 5Q${W*.68} 8 ${W*.8} 30Q${W-13} 34 ${W-13} 64V${H}`,.55);
+      c.fillStyle='#6b1129';c.globalAlpha=.5;c.fillRect(13,H-13,W-26,13);c.globalAlpha=1;
+      for(let x=24;x<W-18;x+=18){O('#d9a441',x,H-6.5,2.1,.9);O('#2f8c99',x+9,H-6.5,1.5,.9)}}
     const vg=c.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);
     vg.addColorStop(0,'#00000000');vg.addColorStop(1,STYLE==='ink'?'#22303a22':'#14060fcc');
     c.fillStyle=vg;c.fillRect(0,0,W,H)};
@@ -716,7 +864,10 @@ function empty(){const L=$('list');
   const off=state==='off';
   L.innerHTML=off?`<div class="note"><h2>${esc(t('off'))}</h2><p>${esc(t('offT'))}</p><button class="btn solid" data-do="retry">${esc(t('retry'))}</button><a class="btn" href="${BLOG}/" target="_blank" rel="noopener">${esc(t('visit'))}</a></div>`
    :`<div class="note"><h2>${esc(t('none'))}</h2><p>${esc(F.kind==='saved'&&!F.q?t('noneS'):t('noneT'))}</p><button class="btn solid" data-do="clear">${esc(t('clear'))}</button></div>`}
-function status(){document.body.classList.toggle('away',state==='off'&&!recs.size);caption();if(state==='part'){$('count').innerHTML=`${esc(T[lang].part(fmt(recs.size),fmt(total)))} <button class="btn" data-do="retry">${esc(t('retry'))}</button>`}}
+function stats(){const el=$('stats');if(!el||!order.length)return;
+  const ys=order.map(r=>+r.d.slice(0,4)),u=order.filter(r=>r.k==='urdu').length;
+  el.innerHTML=T[lang].stats(recs.size,Math.min(...ys),Math.max(...ys),u)}
+function status(){document.body.classList.toggle('away',state==='off'&&!recs.size);caption();stats();if(state==='part'){$('count').innerHTML=`${esc(T[lang].part(fmt(recs.size),fmt(total)))} <button class="btn" data-do="retry">${esc(t('retry'))}</button>`}}
 function years(){const s=$('year'),ys=[...new Set(order.map(r=>r.d.slice(0,4)))];if(s.options.length-1===ys.length)return;
   s.length=1;for(const y of ys)s.add(new Option(y,y));s.value=F.year}
 const swap=f=>document.startViewTransition&&!calm()?document.startViewTransition(f):f();
@@ -743,29 +894,41 @@ function markWords(root,words){                       /* underline the day's pro
 function fill(r){now=r;hush();
   const w=document.querySelector('.window'),pv=$('rp');pv.hidden=$('rd').hidden=$('pic').hidden=!r.m;w.style.minHeight=r.m?'':'clamp(74px,18vw,120px)';w.style.background=r.m?'':'var(--panel)';
   if(r.m){canvasSize(pv,Math.min(innerWidth,760));paint(pv,r);const says=r.m.size?T[lang].drawn([...r.m.values()].slice(0,8).join(lang==='ur'?'، ':', ')):t('shape');$('rd').textContent=says;pv.setAttribute('aria-label',r.m.size?[...r.m.keys()].map(k=>SUBJ[k][lang==='ur'?1:0]).join(', '):t('shape'))}
-  $('rm').innerHTML=`<span class="dot ${r.k}"></span><time datetime="${esc(r.d)}">${esc(dateText(r))}</time>`;
+  const words=(r.x.match(/[\p{L}\p{N}'’]+/gu)||[]).length,lineCount=r.x.split('\n').filter(l=>l.trim()).length;
+  $('rm').innerHTML=`<span class="dot ${r.k}"></span><time datetime="${esc(r.d)}">${esc(dateText(r))}</time><span aria-hidden="true">·</span><span>${esc(t('lines')(lineCount))}</span><span aria-hidden="true">·</span><span>${esc(t('mins')(Math.max(1,Math.round(words/130))))}</span>`;
+  document.title=`${r.t||t('untitled')} — baithak, poems by temporal`;
   $('rt').textContent=r.t||t('untitled');$('rt').dir='auto';$('rt').className=r.at?'hasur':'';
   const x=$('rx');x.className='text';x.replaceChildren();
   for(const part of r.h.split(/\n\n+/)){const p=document.createElement('p');p.dir='auto';p.style.cssText='margin:0 0 1.3em;unicode-bidi:plaintext';p.innerHTML=part;if(AR.test(p.textContent))p.className='hasur';if(p.textContent.trim()||p.querySelector('img'))x.append(p)}
-  x.querySelectorAll('img').forEach(i=>i.onerror=()=>i.remove());
+  x.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.decoding='async';if(!i.alt)i.alt='';i.onerror=()=>i.remove()});
   markWords(x,r.p);
   $('rw').innerHTML=r.p.map(w=>`<button title="${esc(t('sayWord'))}"><bdi>${esc(w)}</bdi></button>`).join('');
-  $('orig').href=r.u;$('page').scrollTop=0;marks();
+  $('orig').href=r.u;$('page').scrollTop=0;$('prog').style.width='0';marks();
+  /* related poems: shared picture-words first, then the same year */
+  const rel=[...recs.values()].filter(o=>o.i!==r.i&&o.k!=='prose')
+    .map(o=>[o.m&&r.m?[...o.m.keys()].filter(k=>r.m.has(k)).length:0,o])
+    .filter(([s,o])=>s>0||o.d.slice(0,4)===r.d.slice(0,4))
+    .sort((a,b)=>b[0]-a[0]||(a[1].s<b[1].s?1:-1)).slice(0,3).map(([,o])=>o);
+  $('related').hidden=!rel.length;$('relH').textContent=t('related');
+  $('relList').innerHTML=rel.map(o=>`<button data-rel="${esc(o.i)}"><bdi>${esc(o.t||t('untitled'))}</bdi><small>${esc(dateText(o))}</small></button>`).join('');
   const at=view.indexOf(r);$('prev').disabled=at<=0;$('next').disabled=at<0||at>=view.length-1}
 const marks=()=>{const on=saved.has(now?.i);$('save').textContent=t(on?'unsave':'save');$('save').setAttribute('aria-pressed',on);$('speak').textContent=t(speaking?'stop':'listen');$('speak').hidden=!('speechSynthesis'in window)};
 function open(i){const r=recs.get(i);if(!r)return;if(!dlg.open)back=document.activeElement;
   swap(()=>{fill(r);if(!dlg.open)dlg.showModal();$('rt').focus({preventScroll:true})});
   try{history.replaceState(null,'','#p'+i)}catch{}}
 function step(n){const at=view.indexOf(now)+n;if(view[at])open(view[at].i)}
-dlg.addEventListener('close',()=>{hush();now=null;document.body.append($('toast'));try{history.replaceState(null,'','#')}catch{}back?.focus?.({preventScroll:true})});
+dlg.addEventListener('close',()=>{hush();now=null;document.title='baithak, poems by temporal';document.body.append($('toast'));try{history.replaceState(null,'','#')}catch{}back?.focus?.({preventScroll:true})});
+$('relList').onclick=e=>{const b=e.target.closest('[data-rel]');if(b)open(b.dataset.rel)};
+$('page').addEventListener('scroll',()=>{const p=$('page'),max=p.scrollHeight-p.clientHeight;
+  $('prog').style.width=(max>0?Math.min(100,p.scrollTop/max*100):0)+'%'},{passive:true});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('close').onclick=()=>dlg.close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 const big=n=>{size=Math.min(2,Math.max(.95,size+n));document.documentElement.style.setProperty('--poem',size+'rem');pref.set('size',size)};big(0);
 $('less').onclick=()=>big(-.12);$('morebig').onclick=()=>big(.12);
 $('save').onclick=()=>{saved.has(now.i)?saved.delete(now.i):saved.add(now.i);pref.set('saved',[...saved]);marks();if(F.kind==='saved')refresh(true)};
-$('share').onclick=async()=>{const d={title:now.t,text:`${now.t}, temporal`,url:now.u};
+$('share').onclick=async()=>{const url=location.href.split('#')[0]+'#p'+now.i,d={title:now.t,text:`${now.t} — baithak, poems by temporal`,url};
   try{if(navigator.share)return await navigator.share(d)}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(now.u);toast(t('copied'))}catch{toast(now.u)}};
+  try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch{toast(url)}};
 $('pic').onclick=()=>{const cv=document.createElement('canvas');cv.width=1800;cv.height=1200;paint(cv,now);cv.toBlob(b=>give(b,(now.t.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'poem')+'.png'),'image/png')};
 $('rw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent;dlg.close();F.q=w.includes(' ')?`"${w}"`:w;F.year='';F.sub='';F.kind='poems';$('year').value='';$('q').value=F.q;chips();refresh(true);toList()};
 let speaking=false;
@@ -780,6 +943,8 @@ document.addEventListener('keydown',e=>{const typing=/INPUT|SELECT|TEXTAREA/.tes
   else if(!typing&&!dlg.open&&e.key==='/'){e.preventDefault();$('q').focus()}});
 const route=()=>{const m=location.hash.match(/^#p(\d+)$/);if(m&&recs.has(m[1])&&now?.i!==m[1])open(m[1])};
 addEventListener('hashchange',route);
+addEventListener('scroll',()=>{$('top').hidden=scrollY<900},{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:calm()?'auto':'smooth'});
 
 /* ---------- Browse by picture ---------- */
 function shelf(){const n={};for(const r of recs.values())if(r.m)for(const k of r.m.keys())n[k]=(n[k]||0)+1;
